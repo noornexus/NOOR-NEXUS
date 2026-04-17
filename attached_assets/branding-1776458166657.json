@@ -1,0 +1,117 @@
+{
+  "colorScheme": "dark",
+  "fonts": [
+    {
+      "family": "JetBrains Mono",
+      "role": "monospace"
+    },
+    {
+      "family": "Fira Code",
+      "role": "monospace"
+    },
+    {
+      "family": "Inter",
+      "role": "body"
+    },
+    {
+      "family": "Orbitron",
+      "role": "heading"
+    }
+  ],
+  "colors": {
+    "primary": "#99A1AF",
+    "secondary": "#004182",
+    "accent": "#00F0FF",
+    "background": "#05070A",
+    "textPrimary": "#05070A",
+    "link": "#00F0FF"
+  },
+  "typography": {
+    "fontFamilies": {
+      "primary": "Inter",
+      "heading": "Orbitron"
+    },
+    "fontStacks": {
+      "heading": [
+        "JetBrains Mono",
+        "Fira Code",
+        "monospace"
+      ],
+      "body": [
+        "JetBrains Mono",
+        "Fira Code",
+        "monospace"
+      ],
+      "paragraph": [
+        "Inter",
+        "sans-serif"
+      ]
+    },
+    "fontSizes": {
+      "h1": "128px",
+      "h2": "48px",
+      "body": "24px"
+    }
+  },
+  "spacing": {
+    "baseUnit": 4,
+    "borderRadius": "0px"
+  },
+  "components": {
+    "buttonPrimary": {
+      "background": "#05070A",
+      "textColor": "#000000",
+      "borderRadius": "33554400px",
+      "borderRadiusCorners": {
+        "topLeft": "33554400px",
+        "topRight": "33554400px",
+        "bottomRight": "33554400px",
+        "bottomLeft": "33554400px"
+      },
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.1) 0px 4px 6px -4px"
+    }
+  },
+  "images": {
+    "logo": null,
+    "favicon": "https://41458d79-050d-4ada-8615-7d69596712ee-00-3mkxqo5cmf2l7.janeway.replit.dev/favicon.svg",
+    "ogImage": null
+  },
+  "__llm_button_reasoning": {
+    "primary": {
+      "index": 1,
+      "text": "Explore Technology",
+      "reasoning": "The 'Explore Technology' button is styled with a gradient and bold text, indicating a primary call-to-action. It uses the btn-primary-grad class, suggesting it's intended as the main CTA."
+    },
+    "secondary": {
+      "index": 0,
+      "text": "Join Mission",
+      "reasoning": "The 'Join Mission' button has a border and a more subtle style, making it suitable as a secondary action. It contrasts with the primary button by having a different text color and border."
+    },
+    "confidence": 0.95
+  },
+  "personality": {
+    "tone": "modern",
+    "energy": "high",
+    "targetAudience": "tech-savvy professionals"
+  },
+  "designSystem": {
+    "framework": "tailwind",
+    "componentLibrary": ""
+  },
+  "confidence": {
+    "buttons": 0.95,
+    "colors": 0.9,
+    "overall": 0.925
+  },
+  "__llm_metadata": {
+    "logoSelection": {
+      "llmCalled": false,
+      "llmSucceeded": false,
+      "finalSource": "none"
+    },
+    "buttonClassification": {
+      "llmCalled": true,
+      "llmSucceeded": true
+    }
+  }
+}
