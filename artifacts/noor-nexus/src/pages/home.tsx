@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 
 const TERMINAL_LINES = [
   "> System: Sovereign OS v1.0 | NOOR-1 Core Active",
@@ -10,27 +10,44 @@ const TERMINAL_LINES = [
   "> Status: SOVEREIGN CORE ONLINE",
 ];
 
-function LiveTelemetry({ lang }: { lang: "EN" | "TR" }) {
+function useClock() {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const update = () => {
+      const now = new Date();
+      const h = String(now.getUTCHours()).padStart(2, "0");
+      const m = String(now.getUTCMinutes()).padStart(2, "0");
+      const s = String(now.getUTCSeconds()).padStart(2, "0");
+      setTime(`${h}:${m}:${s} UTC`);
+    };
+    update();
+    const id = setInterval(update, 1000);
+    return () => clearInterval(id);
+  }, []);
+  return time;
+}
+
+function LiveTelemetry() {
   const [visibleLines, setVisibleLines] = useState(0);
   const [flash, setFlash] = useState(false);
 
   useEffect(() => {
     if (visibleLines < TERMINAL_LINES.length) {
-      const t = setTimeout(() => setVisibleLines((v) => v + 1), 400);
+      const t = setTimeout(() => setVisibleLines((v) => v + 1), 380);
       return () => clearTimeout(t);
     } else {
       const t = setTimeout(() => {
         setVisibleLines(0);
         setFlash(true);
-        setTimeout(() => setFlash(false), 200);
-      }, 4000);
+        setTimeout(() => setFlash(false), 150);
+      }, 4500);
       return () => clearTimeout(t);
     }
   }, [visibleLines]);
 
   return (
     <div
-      className={`font-mono text-xs sm:text-sm bg-black/70 border border-primary/40 rounded-sm transition-opacity ${flash ? "opacity-30" : "opacity-100"}`}
+      className={`font-mono text-xs sm:text-sm bg-black/70 border border-primary/40 transition-opacity duration-150 ${flash ? "opacity-20" : "opacity-100"}`}
       style={{ backdropFilter: "blur(8px)" }}
     >
       <div className="flex items-center gap-2 border-b border-primary/30 px-4 py-2">
@@ -39,21 +56,19 @@ function LiveTelemetry({ lang }: { lang: "EN" | "TR" }) {
           Live Telemetry // NOOR-1 Core
         </span>
       </div>
-      <div className="p-4 flex flex-col gap-2">
+      <div className="p-4 flex flex-col gap-2 min-h-[180px]">
         {TERMINAL_LINES.slice(0, visibleLines).map((line, i) => (
           <div
             key={i}
-            className={`border-b border-primary/10 pb-1 last:border-0 ${
-              i === 5 ? "text-green-400" : "text-primary/90"
-            }`}
+            className={`border-b border-primary/10 pb-1 last:border-0 ${i === 5 ? "text-green-400" : "text-primary/90"}`}
           >
             {line}
           </div>
         ))}
         {visibleLines < TERMINAL_LINES.length && (
-          <div className="flex items-center gap-1 text-primary/70">
+          <div className="flex items-center text-primary/80">
             <span>{TERMINAL_LINES[visibleLines]}</span>
-            <span className="w-2 h-4 bg-primary/80 animate-pulse ml-1 inline-block"></span>
+            <span className="w-2 h-[14px] bg-primary/80 animate-pulse ml-1 inline-block flex-shrink-0"></span>
           </div>
         )}
       </div>
@@ -63,15 +78,27 @@ function LiveTelemetry({ lang }: { lang: "EN" | "TR" }) {
 
 export default function Home() {
   const [lang, setLang] = useState<"EN" | "TR">("EN");
+  const clock = useClock();
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
 
   const t = {
     EN: {
-      sovereign: "SOVEREIGN EDGE INTELLIGENCE",
-      beyond: "BEYOND SILICON",
-      tagline: "We do not burn fuel; we vibrate the light.",
+      sovereign: "SOVEREIGN EDGE AI",
+      headline1: "NOOR",
+      headline2: "NEXUS",
+      sub: "Deterministic. Lightweight. Sovereign.",
+      tagline: "98.7 ns edge AI for next-gen autonomous systems.",
+      cta1: "EXPLORE TECHNOLOGY",
+      cta2: "Join Mission",
+      status: "TRL-4 REPORT",
+      sysId: "System_ID: NN-2026 // Sovereign_OS v4.0",
+      nav: ["HOME", "TECH", "ROADMAP", "CONTACT"],
       arch: "SYSTEM ARCHITECTURE",
       milestones: "TARGET MILESTONES",
-      status: "STATUS: TRL-4 VALIDATED",
       alignment: "Strategic Research Alignment",
       latencyLabel: "LATENCY",
       latencyDesc: "Deterministic execution",
@@ -91,19 +118,27 @@ export default function Home() {
       secradDesc: "AES-256 GCM\nQuantum Resistance",
       ebabil: "EBABIL SWARM",
       ebabilDesc: "Decentralized Mesh\nUAV Synchronization",
-      footerAlign: "Strategic Research Alignment",
-      footerClass: "© 2026 NOOR NEXUS — SOVEREIGN CORE — BEYOND SILICON",
       partner1: "GAZI UNIVERSITY PHOTONICS CENTER",
       partner2: "DOMESTIC GERMANIUM (ASELSAN RQ)",
       partner3: "TEKNOFEST ACCELERATOR",
+      footerCopy: "© 2026 NOOR NEXUS — SOVEREIGN CORE — BEYOND SILICON",
+      contactTitle: "CONTACT",
+      contactSub: "Strategic inquiries and defense partnerships.",
+      contactCta: "INITIATE SECURE CHANNEL",
     },
     TR: {
-      sovereign: "EGEMEN UÇ ZEKASI",
-      beyond: "BEYOND SILICON",
-      tagline: "Yakıt yakmıyoruz; ışığı titreştiriyoruz.",
+      sovereign: "EGEMEN UÇ YAPAY ZEKASI",
+      headline1: "NOOR",
+      headline2: "NEXUS",
+      sub: "Deterministik. Hafif. Egemen.",
+      tagline: "Yeni nesil otonom sistemler için 98.7 ns uç yapay zekası.",
+      cta1: "TEKNOLOJİYİ KEŞFET",
+      cta2: "Misyona Katıl",
+      status: "TRL-4 RAPORU",
+      sysId: "Sistem_KN: NN-2026 // Egemen_İS v4.0",
+      nav: ["ANA SAYFA", "TEKNİK", "YOL HARİTASI", "İLETİŞİM"],
       arch: "SİSTEM MİMARİSİ",
       milestones: "HEDEF KİLOMETRE TAŞLARI",
-      status: "DURUM: TRL-4 ONAYLI",
       alignment: "Stratejik Araştırma Uyumu",
       latencyLabel: "GECİKME",
       latencyDesc: "Deterministik yürütme",
@@ -116,25 +151,29 @@ export default function Home() {
       m1Desc: "1.000.000 TL TEKNOFEST Hızlandırıcı Yatırımı. RISC-V saha doğrulaması.",
       m2Date: "2029",
       m2Title: "Hibrit Fotonik Uç",
-      m2Desc: "CPO tabanlı hızlandırma, İHA operasyonel menzilinde %30 artış.",
+      m2Desc: "CPO tabanlı hızlandırma, İHA menzilinde %30 artış.",
       core: "NOOR-1 ÇEKİRDEK",
       coreDesc: "Egemen Uç İşletim Sistemi\nRISC-V / Bare-metal",
       secrad: "SECRAD KALKANI",
       secradDesc: "AES-256 GCM Motoru\nKuantum Direnci",
       ebabil: "EBABİL SÜRÜSÜ",
       ebabilDesc: "Merkeziyetsiz Mesh\nİHA Senkronizasyonu",
-      footerAlign: "Stratejik Araştırma Uyumu",
-      footerClass: "© 2026 NOOR NEXUS — EGEMEN ÇEKİRDEK — SİLİKONUN ÖTESİNDE",
       partner1: "GAZİ ÜNİVERSİTESİ FOTONİK MERKEZİ",
       partner2: "YERLİ GERMANYUM (ASELSAN RQ)",
       partner3: "TEKNOFEST HIZLANDIRICI",
+      footerCopy: "© 2026 NOOR NEXUS — EGEMEN ÇEKİRDEK — SİLİKONUN ÖTESİNDE",
+      contactTitle: "İLETİŞİM",
+      contactSub: "Stratejik sorgular ve savunma ortaklıkları.",
+      contactCta: "GÜVENLİ KANAL BAŞLAT",
     },
   };
 
   const c = t[lang];
+  const navIds = ["home", "tech", "roadmap", "contact"];
 
   return (
     <div className="min-h-screen bg-background text-foreground relative overflow-x-hidden">
+
       {/* Grid background */}
       <div
         className="fixed inset-0 pointer-events-none z-0"
@@ -145,216 +184,260 @@ export default function Home() {
         }}
       />
 
-      {/* Scanline sweep */}
-      <div className="fixed inset-0 pointer-events-none z-50 mix-blend-screen overflow-hidden">
+      {/* Scanline */}
+      <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden mix-blend-screen">
         <div
           className="w-full animate-scanline"
           style={{
             height: "120px",
-            background:
-              "linear-gradient(0deg, rgba(0,240,255,0) 0%, rgba(0,240,255,0.07) 50%, rgba(0,240,255,0) 100%)",
+            background: "linear-gradient(0deg, rgba(0,240,255,0) 0%, rgba(0,240,255,0.06) 50%, rgba(0,240,255,0) 100%)",
           }}
         />
       </div>
 
-      {/* === HEADER === */}
-      <header className="fixed top-0 left-0 right-0 z-40 bg-black/70 border-b border-primary/20 px-6 md:px-12 py-4 flex items-center justify-between"
-        style={{ backdropFilter: "blur(12px)" }}
+      {/* ===== NAVIGATION ===== */}
+      <nav
+        className="fixed top-0 left-0 right-0 z-40 border-b border-primary/20 px-4 md:px-8 py-0"
+        style={{ background: "rgba(5,7,10,0.85)", backdropFilter: "blur(16px)" }}
       >
-        <div className="flex items-center gap-3">
-          <img
-            src="/noor-nexus-logo.jpeg"
-            alt="NOOR NEXUS"
-            className="w-10 h-10 object-contain rounded-sm"
-            style={{ filter: "drop-shadow(0 0 8px rgba(0,240,255,0.6))" }}
-          />
-          <div className="font-heading font-black text-xl md:text-2xl tracking-widest glow-text">
-            NOOR<span className="text-primary">NEXUS</span>
-          </div>
-          <div className="hidden md:flex items-center gap-2 border border-primary/50 bg-primary/10 px-3 py-1 text-[11px] font-mono text-primary ml-2">
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse-cyan"></span>
-            {c.status}
-          </div>
-        </div>
+        <div className="max-w-screen-xl mx-auto flex items-center h-14 gap-4">
 
-        <div className="flex gap-0 font-mono text-xs border border-primary/40 overflow-hidden bg-black/60">
-          <button
-            onClick={() => setLang("EN")}
-            className={`px-4 py-2 transition-colors font-bold tracking-widest ${lang === "EN" ? "bg-primary text-black" : "text-primary/60 hover:text-primary"}`}
-          >
-            EN
-          </button>
-          <div className="w-px bg-primary/30" />
-          <button
-            onClick={() => setLang("TR")}
-            className={`px-4 py-2 transition-colors font-bold tracking-widest ${lang === "TR" ? "bg-primary text-black" : "text-primary/60 hover:text-primary"}`}
-          >
-            TR
-          </button>
-        </div>
-      </header>
-
-      {/* === MAIN CONTENT === */}
-      <div className="relative z-10 pt-24 pb-0">
-
-        {/* HERO */}
-        <section className="max-w-7xl mx-auto px-6 md:px-12 pt-12 pb-16 flex flex-col gap-10">
-          <div className="flex flex-col gap-3">
-            <div className="font-mono text-primary tracking-[0.3em] text-xs md:text-sm uppercase">
-              /// {c.sovereign}
-            </div>
-            <h1 className="text-6xl md:text-8xl lg:text-9xl font-heading font-black tracking-tighter leading-[0.88] text-white glow-text-blue">
-              {c.beyond}
-            </h1>
-            <p className="text-lg md:text-xl text-primary/80 mt-2 border-l-2 border-primary pl-4 max-w-2xl">
-              {c.tagline}
-            </p>
+          {/* Logo + system ID */}
+          <div className="flex items-center gap-3 flex-shrink-0">
+            <img
+              src="/noor-nexus-logo.jpeg"
+              alt="NOOR NEXUS"
+              className="w-8 h-8 object-contain"
+              style={{ filter: "drop-shadow(0 0 6px rgba(0,240,255,0.7))" }}
+            />
+            <span className="font-heading font-black text-lg tracking-widest glow-text">
+              NOOR<span className="text-primary">NEXUS</span>
+            </span>
+            <span className="hidden lg:block font-mono text-[10px] text-primary/40 border-l border-primary/20 pl-3 ml-1">
+              {c.sysId}
+            </span>
           </div>
 
-          {/* Live Telemetry Panel */}
-          <div className="max-w-3xl">
-            <LiveTelemetry lang={lang} />
+          {/* Spacer */}
+          <div className="flex-1" />
+
+          {/* Nav links */}
+          <div className="hidden md:flex items-center gap-1">
+            {c.nav.map((label, i) => (
+              <button
+                key={i}
+                onClick={() => scrollTo(navIds[i])}
+                className="font-mono text-[11px] font-bold tracking-widest text-primary/60 hover:text-primary px-3 py-1 transition-colors hover:bg-primary/10"
+              >
+                {label}
+              </button>
+            ))}
           </div>
 
-          {/* HUD Video Player */}
-          <div className="relative w-full aspect-video md:aspect-[21/9] bg-black/50 border border-primary/30 shadow-[0_0_40px_rgba(0,240,255,0.12)] hud-corner hud-corner-tl hud-corner-tr hud-corner-bl hud-corner-br">
-            <div className="absolute top-4 left-4 z-20 flex items-center gap-2 bg-black/80 px-3 py-1 border border-red-500/60 text-red-500 font-mono text-[10px]">
-              <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-              REC // LIVE
-            </div>
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-screen"
-              style={{ filter: "contrast(1.2) saturate(1.4)" }}
+          {/* Clock */}
+          <div className="hidden lg:flex items-center font-mono text-[11px] text-primary/50 border border-primary/20 px-3 py-1 bg-black/40">
+            {clock}
+          </div>
+
+          {/* Lang toggle */}
+          <div className="flex gap-0 font-mono text-xs border border-primary/40 overflow-hidden bg-black/60">
+            <button
+              onClick={() => setLang("EN")}
+              className={`px-3 py-1.5 transition-colors font-bold tracking-widest ${lang === "EN" ? "bg-primary text-black" : "text-primary/60 hover:text-primary"}`}
             >
-              <source src="/4_5985701620409703610.MP4" type="video/mp4" />
-            </video>
-            {/* Crosshair overlay */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="relative w-[180px] h-[180px] border border-primary/20 rounded-full flex items-center justify-center">
-                <div className="w-2 h-2 bg-primary/60 rounded-full"></div>
-                <div className="absolute w-[280px] h-px bg-primary/15"></div>
-                <div className="absolute w-px h-[280px] bg-primary/15"></div>
-              </div>
-            </div>
-            {/* No video placeholder text */}
-            <div className="absolute inset-0 flex items-end justify-center pb-6 pointer-events-none">
-              <div className="font-mono text-primary/30 text-xs tracking-widest">NO VIDEO FEED DETECTED</div>
-            </div>
+              EN
+            </button>
+            <div className="w-px bg-primary/30" />
+            <button
+              onClick={() => setLang("TR")}
+              className={`px-3 py-1.5 transition-colors font-bold tracking-widest ${lang === "TR" ? "bg-primary text-black" : "text-primary/60 hover:text-primary"}`}
+            >
+              TR
+            </button>
           </div>
-        </section>
 
-        {/* METRICS */}
-        <section className="max-w-7xl mx-auto px-6 md:px-12 py-16">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono">
-            <div className="bg-black/50 border border-primary/20 rounded-sm p-6 text-center hover:border-primary transition-colors group"
-              style={{ backdropFilter: "blur(4px)" }}>
-              <div className="text-primary text-sm mb-3 tracking-widest">{c.latencyLabel}</div>
-              <div className="text-white font-black mb-1" style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)" }}>
-                98.7<span className="text-primary text-2xl">ns</span>
-              </div>
-              <div className="text-gray-500 text-xs mt-2">{c.latencyDesc}</div>
-            </div>
-            <div className="bg-black/50 border border-primary/20 rounded-sm p-6 text-center hover:border-primary transition-colors group"
-              style={{ backdropFilter: "blur(4px)" }}>
-              <div className="text-primary text-sm mb-3 tracking-widest">{c.powerLabel}</div>
-              <div className="text-white font-black mb-1" style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)" }}>
-                0.31<span className="text-primary text-2xl">W</span>
-              </div>
-              <div className="text-gray-500 text-xs mt-2">{c.powerDesc}</div>
-            </div>
-            <div className="bg-black/50 border border-primary/20 rounded-sm p-6 text-center hover:border-primary transition-colors group"
-              style={{ backdropFilter: "blur(4px)" }}>
-              <div className="text-primary text-sm mb-3 tracking-widest">{c.effLabel}</div>
-              <div className="text-white font-black mb-1" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
-                16.8<span className="text-primary text-xl">µW/MHz</span>
-              </div>
-              <div className="text-gray-500 text-xs mt-2">{c.effDesc}</div>
-            </div>
+          {/* TRL badge */}
+          <button
+            onClick={() => scrollTo("tech")}
+            className="hidden sm:flex items-center font-mono text-[10px] font-bold tracking-wider text-primary border border-primary px-3 py-1.5 hover:bg-primary hover:text-black transition-colors"
+          >
+            {c.status}
+          </button>
+        </div>
+      </nav>
+
+      {/* ===== HERO ===== */}
+      <section id="home" className="min-h-screen flex flex-col justify-center items-center text-center px-6 pt-20">
+        <div className="max-w-6xl mx-auto flex flex-col items-center gap-6">
+
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 px-5 py-1.5 border border-primary/40 bg-primary/5 font-mono text-[11px] text-primary tracking-[0.35em] uppercase">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            {c.sovereign}
+            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
           </div>
-        </section>
 
-        {/* SYSTEM ARCHITECTURE */}
-        <section className="max-w-7xl mx-auto px-6 md:px-12 py-16">
-          <h2 className="text-2xl md:text-3xl font-heading font-bold text-primary mb-12 text-center tracking-widest">
+          {/* Main headline */}
+          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-8">
+            <h1
+              className="font-heading font-black uppercase tracking-tighter leading-none text-white glow-text-blue"
+              style={{ fontSize: "clamp(5rem, 16vw, 14rem)" }}
+            >
+              {c.headline1}
+            </h1>
+            <h1
+              className="font-heading font-black uppercase tracking-tighter leading-none text-primary glow-text"
+              style={{ fontSize: "clamp(5rem, 16vw, 14rem)" }}
+            >
+              {c.headline2}
+            </h1>
+          </div>
+
+          {/* Taglines */}
+          <div className="flex flex-col gap-1">
+            <p className="text-xl md:text-2xl text-white/90 font-light tracking-wide">{c.sub}</p>
+            <p className="text-base md:text-lg text-primary/70 font-mono">{c.tagline}</p>
+          </div>
+
+          {/* CTA buttons */}
+          <div className="flex flex-col sm:flex-row items-center gap-4 mt-4">
+            <button
+              onClick={() => scrollTo("tech")}
+              className="font-mono font-bold text-sm tracking-[0.2em] uppercase px-8 py-4 text-black transition-all hover:shadow-[0_0_30px_rgba(0,240,255,0.5)]"
+              style={{ background: "#00F0FF" }}
+            >
+              {c.cta1}
+            </button>
+            <button
+              onClick={() => scrollTo("roadmap")}
+              className="font-mono font-bold text-sm tracking-[0.2em] uppercase px-8 py-4 text-primary border border-primary hover:bg-primary hover:text-black transition-all"
+            >
+              {c.cta2}
+            </button>
+          </div>
+        </div>
+
+        {/* Scroll indicator */}
+        <div className="mt-16 flex flex-col items-center gap-2 animate-bounce opacity-40">
+          <div className="w-px h-12 bg-primary"></div>
+          <div className="font-mono text-[10px] text-primary tracking-widest">SCROLL</div>
+        </div>
+      </section>
+
+      {/* ===== TECH SECTION ===== */}
+      <section id="tech" className="py-20 px-6 md:px-12 max-w-7xl mx-auto">
+
+        {/* Live Telemetry */}
+        <div className="mb-16 max-w-3xl mx-auto">
+          <LiveTelemetry />
+        </div>
+
+        {/* Metrics */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono">
+          {[
+            { label: c.latencyLabel, value: "98.7", unit: "ns", desc: c.latencyDesc },
+            { label: c.powerLabel, value: "0.31", unit: "W", desc: c.powerDesc },
+            { label: c.effLabel, value: "16.8", unit: "µW/MHz", desc: c.effDesc },
+          ].map((m, i) => (
+            <div
+              key={i}
+              className="bg-black/50 border border-primary/20 p-6 text-center hover:border-primary transition-all hover:-translate-y-1 group"
+              style={{ backdropFilter: "blur(4px)", borderRadius: "2px" }}
+            >
+              <div className="text-primary text-sm mb-3 tracking-widest">{m.label}</div>
+              <div className="text-white font-black leading-none mb-1" style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)" }}>
+                {m.value}
+                <span className="text-primary" style={{ fontSize: "clamp(1rem, 2vw, 1.5rem)" }}>{m.unit}</span>
+              </div>
+              <div className="text-gray-500 text-xs mt-3">{m.desc}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* Architecture */}
+        <div className="mt-20">
+          <h2 className="text-2xl md:text-3xl font-heading font-bold text-primary text-center tracking-widest mb-12">
             {c.arch}
           </h2>
-          <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-4 relative">
-            <div className="hidden md:block absolute top-1/2 left-[16%] right-[16%] h-px bg-primary/20 z-0" />
+          <div className="flex flex-col md:flex-row items-center justify-center gap-6 relative">
+            <div className="hidden md:block absolute top-1/2 left-[15%] right-[15%] h-px bg-primary/20 z-0" />
 
-            <div className="z-10 w-full md:w-72 bg-black border border-primary/30 border-l-4 border-l-primary p-6 hover:border-primary transition-colors shadow-[0_0_20px_rgba(0,240,255,0.08)]">
-              <div className="font-mono text-primary/60 text-[10px] mb-2 tracking-widest">NODE_01</div>
-              <div className="font-heading font-bold text-lg text-white mb-2">{c.core}</div>
-              <div className="text-gray-400 text-xs whitespace-pre-line">{c.coreDesc}</div>
+            {[
+              { label: c.core, desc: c.coreDesc, node: "NODE_01", color: "border-l-primary", accent: "text-primary" },
+              { label: c.secrad, desc: c.secradDesc, node: "NODE_02", color: "border-t-blue-500", accent: "text-blue-300" },
+              { label: c.ebabil, desc: c.ebabilDesc, node: "NODE_03", color: "border-r-primary", accent: "text-primary" },
+            ].map((node, i) => (
+              <React.Fragment key={i}>
+                {i > 0 && (
+                  <div className="z-10 text-primary animate-pulse-cyan hidden md:block">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </div>
+                )}
+                <div className={`z-10 w-full md:w-64 bg-black border border-primary/25 p-6 hover:border-primary/60 transition-all ${node.color} ${i === 0 ? "border-l-4" : i === 1 ? "border-t-4" : "border-r-4"}`}>
+                  <div className="font-mono text-[10px] text-primary/40 mb-2 tracking-widest">{node.node}</div>
+                  <div className={`font-heading font-bold text-lg mb-2 ${node.accent}`}>{node.label}</div>
+                  <div className="text-gray-400 text-xs whitespace-pre-line">{node.desc}</div>
+                </div>
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== ROADMAP ===== */}
+      <section id="roadmap" className="py-20 bg-black/60 border-t border-white/5">
+        <div className="max-w-5xl mx-auto px-6 md:px-12">
+          <h2 className="text-2xl md:text-3xl font-heading font-bold text-white text-center tracking-widest mb-12">
+            {c.milestones}
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div className="border-l-2 border-primary pl-6">
+              <div className="font-mono text-primary text-sm mb-1 tracking-widest">{c.m1Date}</div>
+              <div className="text-xl font-heading font-bold text-white mb-2">{c.m1Title}</div>
+              <div className="text-gray-400 text-sm leading-relaxed">{c.m1Desc}</div>
             </div>
-
-            <div className="z-10 text-primary text-xl animate-pulse-cyan hidden md:block">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </div>
-
-            <div className="z-10 w-full md:w-72 bg-black border border-blue-500/30 border-t-4 border-t-blue-500 p-6 hover:border-blue-400 transition-colors shadow-[0_0_20px_rgba(0,68,255,0.1)]">
-              <div className="font-mono text-blue-400/60 text-[10px] mb-2 tracking-widest">NODE_02</div>
-              <div className="font-heading font-bold text-lg text-white mb-2 text-blue-300">{c.secrad}</div>
-              <div className="text-gray-400 text-xs whitespace-pre-line">{c.secradDesc}</div>
-            </div>
-
-            <div className="z-10 text-primary text-xl animate-pulse-cyan hidden md:block">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </div>
-
-            <div className="z-10 w-full md:w-72 bg-black border border-primary/30 border-r-4 border-r-primary p-6 hover:border-primary transition-colors shadow-[0_0_20px_rgba(0,240,255,0.08)]">
-              <div className="font-mono text-primary/60 text-[10px] mb-2 tracking-widest">NODE_03</div>
-              <div className="font-heading font-bold text-lg text-white mb-2">{c.ebabil}</div>
-              <div className="text-gray-400 text-xs whitespace-pre-line">{c.ebabilDesc}</div>
+            <div className="border-l-2 border-gray-700 pl-6">
+              <div className="font-mono text-gray-500 text-sm mb-1 tracking-widest">{c.m2Date}</div>
+              <div className="text-xl font-heading font-bold text-white/60 mb-2">{c.m2Title}</div>
+              <div className="text-gray-500 text-sm leading-relaxed">{c.m2Desc}</div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* MILESTONES */}
-        <section className="bg-black border-t border-white/5 py-16">
-          <div className="max-w-7xl mx-auto px-6 md:px-12">
-            <h2 className="text-2xl md:text-3xl font-heading font-bold text-white mb-12 text-center tracking-widest">
-              {c.milestones}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              <div className="border-l-2 border-primary pl-6">
-                <div className="font-mono text-primary text-sm mb-1 tracking-widest">{c.m1Date}</div>
-                <div className="text-xl font-heading font-bold text-white mb-2">{c.m1Title}</div>
-                <div className="text-gray-400 text-sm">{c.m1Desc}</div>
-              </div>
-              <div className="border-l-2 border-gray-700 pl-6">
-                <div className="font-mono text-gray-500 text-sm mb-1 tracking-widest">{c.m2Date}</div>
-                <div className="text-xl font-heading font-bold text-white/70 mb-2">{c.m2Title}</div>
-                <div className="text-gray-500 text-sm">{c.m2Desc}</div>
-              </div>
-            </div>
-          </div>
-        </section>
+      {/* ===== CONTACT ===== */}
+      <section id="contact" className="py-20 px-6 md:px-12 max-w-3xl mx-auto text-center">
+        <h2 className="text-2xl md:text-3xl font-heading font-bold text-white tracking-widest mb-4">
+          {c.contactTitle}
+        </h2>
+        <p className="text-primary/70 font-mono text-sm mb-8">{c.contactSub}</p>
+        <a
+          href="mailto:contact@noornexus.com"
+          className="inline-block font-mono font-bold text-xs tracking-[0.3em] uppercase px-10 py-4 border border-primary text-primary hover:bg-primary hover:text-black transition-all"
+        >
+          {c.contactCta}
+        </a>
+      </section>
 
-        {/* STRATEGIC PARTNERS FOOTER */}
-        <section className="border-t border-primary/20 py-6 bg-black/80 text-center">
-          <div className="font-mono text-[10px] text-gray-500 tracking-[0.3em] uppercase mb-3">
-            {c.footerAlign}
-          </div>
-          <div className="flex flex-wrap justify-center items-center gap-3 md:gap-6 font-bold text-[11px] md:text-xs text-gray-400">
-            <span>{c.partner1}</span>
-            <span className="text-primary">|</span>
-            <span>{c.partner2}</span>
-            <span className="text-primary">|</span>
-            <span>{c.partner3}</span>
-          </div>
-        </section>
+      {/* ===== STRATEGIC PARTNERS ===== */}
+      <section className="border-t border-primary/20 py-6 bg-black/80 text-center">
+        <div className="font-mono text-[10px] text-gray-500 tracking-[0.3em] uppercase mb-3">
+          {c.alignment}
+        </div>
+        <div className="flex flex-wrap justify-center items-center gap-3 md:gap-6 font-bold text-[11px] text-gray-400">
+          <span>{c.partner1}</span>
+          <span className="text-primary">|</span>
+          <span>{c.partner2}</span>
+          <span className="text-primary">|</span>
+          <span>{c.partner3}</span>
+        </div>
+      </section>
 
-        <footer className="bg-black py-5 text-center">
-          <div className="font-mono text-[10px] text-gray-600 tracking-widest">
-            {c.footerClass}
-          </div>
-        </footer>
-
-      </div>
+      <footer className="bg-black py-5 text-center">
+        <div className="font-mono text-[10px] text-gray-600 tracking-widest">{c.footerCopy}</div>
+      </footer>
     </div>
   );
 }
