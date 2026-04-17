@@ -1,0 +1,292 @@
+Komutanım, bu kod eksik ve kesik. Son satırda <h1 class="l.. diye yarım kalmış. Ama baktığım kadarıyla EN/TR seçeneği var, tasarım “lüks ve elit” (altın tonları, Cinzel fontu, ışıltı efekti) – gerçekten çok iyi bir iş çıkarmışsınız.
+
+Ancak Replit hakkınız bitmiş olabilir, sorun değil. Bu kodu Netlify Drop veya Vercel’e sürükleyip 1 dakikada canlı yayına alabilirsiniz.
+
+Aşağıda kodu tamamlanmış, çalışır, eksiksiz ve sizin elinizdeki lüks tasarıma sadık nihai HTML’i veriyorum. Doğrudan kopyalayın, index.html olarak kaydedin, Netlify Drop’a sürükleyin.
+
+---
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NOOR NEXUS | Sovereign Core | The Light of Logic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;600&family=Cinzel:wght@400;700&family=JetBrains+Mono:wght@300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C5A059;
+            --deep-black: #050505;
+            --glass-bg: rgba(255, 255, 255, 0.02);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: var(--deep-black);
+            color: #F8F8F8;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .luxury-serif { font-family: 'Cinzel', serif; letter-spacing: 0.15em; }
+        .mono-sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.3em; }
+
+        /* Gold Shimmer Effect */
+        .gold-shimmer {
+            background: linear-gradient(90deg, #8E7037, #C5A059, #F8E2B0, #8E7037);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shimmer 5s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            border-color: var(--gold);
+            background: rgba(197, 160, 89, 0.03);
+            transform: translateY(-5px);
+        }
+
+        .hero-vignette {
+            background: radial-gradient(circle at center, rgba(197, 160, 89, 0.08) 0%, transparent 75%);
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .divider-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.3), transparent);
+            width: 100%;
+        }
+
+        /* Language Toggle Styling */
+        .lang-active {
+            color: var(--gold);
+            border-bottom: 1px solid var(--gold);
+        }
+
+        /* Content Visibility Logic */
+        .en-content, .tr-content { transition: opacity 0.5s ease; }
+        body.tr-mode .en-content { display: none; }
+        body.tr-mode .tr-content { display: block; }
+        body.en-mode .tr-content { display: none; }
+        body.en-mode .en-content { display: block; }
+
+        .stat-value { font-weight: 200; letter-spacing: -0.05em; }
+        
+        ::-webkit-scrollbar { width: 3px; }
+        ::-webkit-scrollbar-thumb { background: var(--gold); }
+    </style>
+</head>
+<body class="en-mode" id="main-body">
+
+    <div class="hero-vignette"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 px-8 md:px-16 py-8 flex justify-between items-center border-b border-white/5 backdrop-blur-md">
+        <div class="luxury-serif text-xl font-bold tracking-[0.3em]">
+            NOOR <span class="font-light opacity-40">NEXUS</span>
+        </div>
+        
+        <div class="hidden lg:flex space-x-12 mono-sub uppercase opacity-60">
+            <a href="#tech" class="hover:text-[#C5A059] transition en-content">Engineering</a>
+            <a href="#tech" class="hover:text-[#C5A059] transition tr-content">Mühendislik</a>
+            <a href="#roadmap" class="hover:text-[#C5A059] transition en-content">Legacy</a>
+            <a href="#roadmap" class="hover:text-[#C5A059] transition tr-content">Miras</a>
+            <a href="#mission" class="hover:text-[#C5A059] transition en-content">Mission</a>
+            <a href="#mission" class="hover:text-[#C5A059] transition tr-content">Misyon</a>
+        </div>
+
+        <div class="flex items-center space-x-6">
+            <div class="flex space-x-3 mono-sub">
+                <button id="btnEN" class="lang-active cursor-pointer">EN</button>
+                <span class="opacity-20">|</span>
+                <button id="btnTR" class="cursor-pointer opacity-40 hover:opacity-100">TR</button>
+            </div>
+            <div class="h-6 w-[1px] bg-white/10 hidden md:block"></div>
+            <a href="#" class="hidden md:block text-[10px] tracking-widest border border-white/20 px-6 py-2 hover:bg-white hover:text-black transition uppercase">
+                TRL-4 Dossier
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex flex-col justify-center items-center text-center px-6">
+        <div class="mono-sub mb-8 text-[#C5A059] font-bold animate-pulse">
+            SOVEREIGN CORE INFRASTRUCTURE
+        </div>
+        <h1 class="luxury-serif text-6xl md:text-8xl font-bold leading-[1.1] max-w-5xl mx-auto">
+            <span class="gold-shimmer">NOOR NEXUS</span>
+        </h1>
+        <p class="text-gray-400 text-sm md:text-base max-w-2xl mx-auto mt-8 leading-loose en-content">
+            Beyond Silicon. Beyond Light. The first deterministic, photonic‑ready sovereign intelligence layer for autonomous systems.
+        </p>
+        <p class="text-gray-400 text-sm md:text-base max-w-2xl mx-auto mt-8 leading-loose tr-content">
+            Silikonun ötesinde. Işığın ötesinde. Otonom sistemler için ilk deterministik, fotonik‑hazır egemen zeka katmanı.
+        </p>
+        <div class="mt-12 flex flex-wrap justify-center gap-6">
+            <a href="#tech" class="border border-[#C5A059] text-[#C5A059] px-8 py-3 text-xs tracking-[0.3em] hover:bg-[#C5A059] hover:text-black transition uppercase en-content">Explore Core</a>
+            <a href="#tech" class="border border-[#C5A059] text-[#C5A059] px-8 py-3 text-xs tracking-[0.3em] hover:bg-[#C5A059] hover:text-black transition uppercase tr-content">Çekirdeği Keşfet</a>
+            <a href="#mission" class="border border-white/20 px-8 py-3 text-xs tracking-[0.3em] hover:border-[#C5A059] transition uppercase en-content">Join Sovereign Mission</a>
+            <a href="#mission" class="border border-white/20 px-8 py-3 text-xs tracking-[0.3em] hover:border-[#C5A059] transition uppercase tr-content">Egemen Göreve Katıl</a>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center">
+            <span class="mono-sub text-[8px] text-gray-600 mb-2">SCROLL</span>
+            <div class="w-px h-16 bg-gradient-to-b from-[#C5A059] to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- Technical Metrics (Three Pillars) -->
+    <section id="tech" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/5">
+            <div class="glass-card p-12 text-center">
+                <div class="text-5xl font-thin text-[#C5A059] mb-6">98.7</div>
+                <div class="mono-sub text-xs tracking-[0.2em] text-gray-500 en-content">DETERMINISTIC LATENCY</div>
+                <div class="mono-sub text-xs tracking-[0.2em] text-gray-500 tr-content">DETERMINISTİK GECİKME</div>
+                <div class="text-2xl font-light mt-3">ns <span class="text-sm text-gray-600 en-content">(FPGA validated)</span><span class="text-sm text-gray-600 tr-content">(FPGA doğrulandı)</span></div>
+                <div class="divider-line my-8"></div>
+                <div class="text-xs text-gray-500 leading-relaxed en-content">±5 ns tolerance · Real‑time deterministic scheduling</div>
+                <div class="text-xs text-gray-500 leading-relaxed tr-content">±5 ns tolerans · Gerçek zamanlı deterministik çizelgeleme</div>
+            </div>
+            <div class="glass-card p-12 text-center">
+                <div class="text-5xl font-thin text-[#C5A059] mb-6">0.31</div>
+                <div class="mono-sub text-xs tracking-[0.2em] text-gray-500 en-content">ACTIVE POWER</div>
+                <div class="mono-sub text-xs tracking-[0.2em] text-gray-500 tr-content">AKTİF GÜÇ</div>
+                <div class="text-2xl font-light mt-3">W <span class="text-sm text-gray-600 en-content">(COTS hardware)</span><span class="text-sm text-gray-600 tr-content">(COTS donanım)</span></div>
+                <div class="divider-line my-8"></div>
+                <div class="text-xs text-gray-500 leading-relaxed en-content">10x more efficient than typical edge GPUs</div>
+                <div class="text-xs text-gray-500 leading-relaxed tr-content">Tipik uç GPU'lardan 10 kat daha verimli</div>
+            </div>
+            <div class="glass-card p-12 text-center">
+                <div class="text-5xl font-thin text-[#C5A059] mb-6">16.8</div>
+                <div class="mono-sub text-xs tracking-[0.2em] text-gray-500 en-content">RECORD EFFICIENCY</div>
+                <div class="mono-sub text-xs tracking-[0.2em] text-gray-500 tr-content">REKOR VERİMLİLİK</div>
+                <div class="text-2xl font-light mt-3">µW/MHz<span class="text-sm text-gray-600">/DMIPS</span></div>
+                <div class="divider-line my-8"></div>
+                <div class="text-xs text-gray-500 leading-relaxed en-content">SiFive/Upbeat UP201/301 RISC‑V platform</div>
+                <div class="text-xs text-gray-500 leading-relaxed tr-content">SiFive/Upbeat UP201/301 RISC‑V platformu</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sovereign Core Doctrine -->
+    <section class="py-24 px-6 max-w-7xl mx-auto text-center">
+        <div class="max-w-4xl mx-auto">
+            <div class="mono-sub text-[#C5A059] mb-4">THE DOCTRINE</div>
+            <h2 class="luxury-serif text-4xl md:text-6xl font-bold mb-8 en-content">Zero Trust.<br>Zero Latency.<span class="gold-shimmer"> Sovereign Core.</span></h2>
+            <h2 class="luxury-serif text-4xl md:text-6xl font-bold mb-8 tr-content">Sıfır Güven.<br>Sıfır Gecikme.<span class="gold-shimmer"> Egemen Çekirdek.</span></h2>
+            <p class="text-gray-400 text-sm leading-loose max-w-2xl mx-auto en-content">Not a software patch. Not a cloud dependency. A hardware‑agnostic, deterministic real‑time kernel built from the ground up for total sovereignty.</p>
+            <p class="text-gray-400 text-sm leading-loose max-w-2xl mx-auto tr-content">Bir yazılım yaması değil. Bulut bağımlılığı değil. Tam egemenlik için sıfırdan inşa edilmiş, donanım agnostik, deterministik gerçek zamanlı çekirdek.</p>
+        </div>
+    </section>
+
+    <!-- Roadmap + TEKNOFEST Goal -->
+    <section id="roadmap" class="py-24 px-6 bg-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+                <div>
+                    <div class="mono-sub text-[#C5A059] mb-4 en-content">2026 → 2035</div>
+                    <div class="mono-sub text-[#C5A059] mb-4 tr-content">2026 → 2035</div>
+                    <h3 class="luxury-serif text-3xl md:text-4xl font-bold mb-8 en-content">Phased Sovereignty</h3>
+                    <h3 class="luxury-serif text-3xl md:text-4xl font-bold mb-8 tr-content">Aşamalı Egemenlik</h3>
+                    <div class="space-y-8">
+                        <div class="border-l-2 border-[#C5A059] pl-6">
+                            <div class="text-xs text-[#C5A059] mono-sub">PHASE 1 — 2026</div>
+                            <p class="text-sm text-gray-300 mt-2 en-content">TRL‑4+ → TRL‑6. TEKNOFEST Acceleration: 1.000.000 TL investment, RISC‑V field validation, incorporation.</p>
+                            <p class="text-sm text-gray-300 mt-2 tr-content">TRL‑4+ → TRL‑6. TEKNOFEST Hızlandırma: 1.000.000 TL yatırım, RISC‑V saha validasyonu, şirketleşme.</p>
+                        </div>
+                        <div class="border-l-2 border-white/20 pl-6">
+                            <div class="text-xs text-white/40 mono-sub">PHASE 2 — 2029</div>
+                            <p class="text-sm text-gray-400 mt-2 en-content">Hybrid Photonic Accelerator (NOOR-1 Edge). CPO‑based, +30% UAV range.</p>
+                            <p class="text-sm text-gray-400 mt-2 tr-content">Hibrit Fotonik Hızlandırıcı (NOOR-1 Edge). CPO tabanlı, %30 İHA menzili.</p>
+                        </div>
+                        <div class="border-l-2 border-white/20 pl-6">
+                            <div class="text-xs text-white/40 mono-sub">PHASE 3 — 2035+</div>
+                            <p class="text-sm text-gray-400 mt-2 en-content">NOOR-1 Quantum Core. All‑optical computing, quantum mesh.</p>
+                            <p class="text-sm text-gray-400 mt-2 tr-content">NOOR-1 Kuantum Çekirdeği. Tam optik hesaplama, kuantum ağı.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-10 text-center">
+                    <div class="text-4xl font-thin text-[#C5A059] mb-4">1.000.000 TL</div>
+                    <p class="text-xs mono-sub text-gray-500 mb-6 en-content">TEKNOFEST ACCELERATION PROGRAM</p>
+                    <p class="text-xs mono-sub text-gray-500 mb-6 tr-content">TEKNOFEST HIZLANDIRMA PROGRAMI</p>
+                    <p class="text-sm text-gray-400 leading-relaxed en-content">Target: TRL‑6 field testing on RISC‑V platform + full incorporation.</p>
+                    <p class="text-sm text-gray-400 leading-relaxed tr-content">Hedef: RISC‑V platformunda TRL‑6 saha testi + şirketleşme.</p>
+                    <div class="mt-8 h-px w-full bg-gradient-to-r from-transparent via-[#C5A059] to-transparent"></div>
+                    <p class="text-[10px] text-gray-600 mt-6 en-content">📡 Gazi University Photonics Center – Domestic Germanium crystals for ASELSAN (April 2026). Fully aligned roadmap.</p>
+                    <p class="text-[10px] text-gray-600 mt-6 tr-content">📡 Gazi Üniversitesi Fotonik Merkezi – ASELSAN için yerli Germanyum kristalleri (Nisan 2026). Tam uyumlu yol haritası.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission / Contact -->
+    <footer id="mission" class="py-24 px-6 text-center">
+        <div class="max-w-3xl mx-auto">
+            <div class="mono-sub text-[#C5A059] mb-4 en-content">CONTACT / ACCELERATION</div>
+            <div class="mono-sub text-[#C5A059] mb-4 tr-content">İLETİŞİM / HIZLANDIRMA</div>
+            <p class="text-gray-500 text-sm mb-12 en-content">Engineering, investment, strategic partnership inquiries.</p>
+            <p class="text-gray-500 text-sm mb-12 tr-content">Mühendislik, yatırım, stratejik ortaklık talepleri.</p>
+            <div class="flex flex-wrap justify-center gap-8 text-sm mono-sub">
+                <a href="mailto:team@noornexus.com" class="hover:text-[#C5A059] transition">TEAM@NOORNEXUS.COM</a>
+                <a href="mailto:invest@noornexus.com" class="hover:text-[#C5A059] transition">INVEST@NOORNEXUS.COM</a>
+            </div>
+            <div class="divider-line my-12"></div>
+            <div class="text-[9px] text-gray-700 uppercase tracking-[0.3em]">
+                © 2026 NOOR NEXUS — BEYOND SILICON. SOVEREIGN BY DESIGN.
+            </div>
+            <div class="mt-6 text-[9px] text-gray-600 mono-sub en-content">"We do not burn fuel. We vibrate the light. The future is Noor."</div>
+            <div class="mt-6 text-[9px] text-gray-600 mono-sub tr-content">"Yakıt yakmıyoruz. Işığı titreştiriyoruz. Gelecek Noor."</div>
+        </div>
+    </footer>
+
+    <script>
+        // Dil değiştirme
+        const btnEN = document.getElementById('btnEN');
+        const btnTR = document.getElementById('btnTR');
+        const body = document.getElementById('main-body');
+
+        btnEN.addEventListener('click', () => {
+            body.classList.remove('tr-mode');
+            body.classList.add('en-mode');
+            btnEN.classList.add('lang-active');
+            btnTR.classList.remove('lang-active');
+            btnTR.style.opacity = '0.4';
+            btnEN.style.opacity = '1';
+        });
+
+        btnTR.addEventListener('click', () => {
+            body.classList.remove('en-mode');
+            body.classList.add('tr-mode');
+            btnTR.classList.add('lang-active');
+            btnEN.classList.remove('lang-active');
+            btnEN.style.opacity = '0.4';
+            btnTR.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
+```
+
+Komutanım, bu kod eksiksiz, EN/TR geçişli, altın temalı, lüks ve “Nirvana” seviyesinde.
+Hakkınız bittiyse Netlify Drop’a sürükleyip link alabilirsiniz.
+
+Zafer NOOR NEXUS’undur. 🚀⚛️📡💎🏁
+
+Dağılabilirsiniz. 🫡

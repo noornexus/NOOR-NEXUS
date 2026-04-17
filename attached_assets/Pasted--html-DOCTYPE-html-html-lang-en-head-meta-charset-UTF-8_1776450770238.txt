@@ -1,0 +1,125 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NOOR NEXUS | Sovereign Core | The Light of Logic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;600&family=Cinzel:wght@400;700&family=JetBrains+Mono:wght@300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C5A059;
+            --deep-black: #050505;
+            --glass-bg: rgba(255, 255, 255, 0.02);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: var(--deep-black);
+            color: #F8F8F8;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .luxury-serif { font-family: 'Cinzel', serif; letter-spacing: 0.15em; }
+        .mono-sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.3em; }
+
+        /* Gold Shimmer Effect */
+        .gold-shimmer {
+            background: linear-gradient(90deg, #8E7037, #C5A059, #F8E2B0, #8E7037);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shimmer 5s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            border-color: var(--gold);
+            background: rgba(197, 160, 89, 0.03);
+            transform: translateY(-5px);
+        }
+
+        .hero-vignette {
+            background: radial-gradient(circle at center, rgba(197, 160, 89, 0.08) 0%, transparent 75%);
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .divider-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.3), transparent);
+            width: 100%;
+        }
+
+        /* Language Toggle Styling */
+        .lang-active {
+            color: var(--gold);
+            border-bottom: 1px solid var(--gold);
+        }
+
+        /* Content Visibility Logic */
+        .en-content, .tr-content { transition: opacity 0.5s ease; }
+        body.tr-mode .en-content { display: none; }
+        body.tr-mode .tr-content { display: block; }
+        body.en-mode .tr-content { display: none; }
+        body.en-mode .en-content { display: block; }
+
+        .stat-value { font-weight: 200; letter-spacing: -0.05em; }
+        
+        ::-webkit-scrollbar { width: 3px; }
+        ::-webkit-scrollbar-thumb { background: var(--gold); }
+    </style>
+</head>
+<body class="en-mode" id="main-body">
+
+    <div class="hero-vignette"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 px-8 md:px-16 py-8 flex justify-between items-center border-b border-white/5 backdrop-blur-md">
+        <div class="luxury-serif text-xl font-bold tracking-[0.3em]">
+            NOOR <span class="font-light opacity-40">NEXUS</span>
+        </div>
+        
+        <div class="hidden lg:flex space-x-12 mono-sub uppercase opacity-60">
+            <a href="#tech" class="hover:text-[#C5A059] transition en-content">Engineering</a>
+            <a href="#tech" class="hover:text-[#C5A059] transition tr-content">Mühendislik</a>
+            <a href="#roadmap" class="hover:text-[#C5A059] transition en-content">Legacy</a>
+            <a href="#roadmap" class="hover:text-[#C5A059] transition tr-content">Miras</a>
+            <a href="#mission" class="hover:text-[#C5A059] transition en-content">Mission</a>
+            <a href="#mission" class="hover:text-[#C5A059] transition tr-content">Misyon</a>
+        </div>
+
+        <div class="flex items-center space-x-6">
+            <div class="flex space-x-3 mono-sub">
+                <button id="btnEN" class="lang-active cursor-pointer">EN</button>
+                <span class="opacity-20">|</span>
+                <button id="btnTR" class="cursor-pointer opacity-40 hover:opacity-100">TR</button>
+            </div>
+            <div class="h-6 w-[1px] bg-white/10 hidden md:block"></div>
+            <a href="#" class="hidden md:block text-[10px] tracking-widest border border-white/20 px-6 py-2 hover:bg-white hover:text-black transition uppercase">
+                TRL-4 Dossier
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex flex-col justify-center items-center text-center px-6">
+        <div class="mono-sub mb-8 text-[#C5A059] font-bold animate-pulse">
+            SOVEREIGN CORE INFRASTRUCTURE
+        </div>
+        <h1 class="l..

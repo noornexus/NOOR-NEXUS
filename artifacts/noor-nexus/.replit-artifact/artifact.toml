@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "NOOR NEXUS"
+version = "1.0.0"
+id = "artifacts/noor-nexus"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22368
+
+[services.development]
+run = "pnpm --filter @workspace/noor-nexus run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/noor-nexus", "run", "build" ]
+publicDir = "artifacts/noor-nexus/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22368"
+BASE_PATH = "/"
