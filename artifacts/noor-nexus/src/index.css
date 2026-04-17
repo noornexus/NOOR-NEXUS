@@ -231,3 +231,24 @@
     linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
   background-size: 50px 50px;
 }
+
+/* Video HUD container */
+.video-hud {
+  position: relative;
+  padding: 2px;
+  background: linear-gradient(45deg, #00F0FF, transparent, #0077FF);
+  border-radius: 4px;
+  z-index: 10;
+}
+.video-hud::before,
+.video-hud::after {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #00F0FF;
+  z-index: 20;
+  pointer-events: none;
+}
+.video-hud::before { top: -5px; left: -5px; border-right: none; border-bottom: none; }
+.video-hud::after  { bottom: -5px; right: -5px; border-left: none; border-top: none; }

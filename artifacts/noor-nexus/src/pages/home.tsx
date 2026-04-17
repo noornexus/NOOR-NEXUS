@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import noorLogo from "@assets/IMG_6261_1776456189076.jpeg";
 
-const TERMINAL_LINES = [
+const TELEMETRY_LINES = [
   "> System: Sovereign OS v1.0 | NOOR-1 Core Active",
   "> SECRAD Quantum Seal: ENGAGED",
   "> Latency: 98.7 ns (Deterministic) | Jitter: <5ms",
@@ -9,6 +9,18 @@ const TERMINAL_LINES = [
   "> RISC-V Optimized | 16.8 µW/MHz/DMIPS",
   "> Target: TEKNOFEST 1.000.000 TL Accelerator",
   "> Status: SOVEREIGN CORE ONLINE",
+];
+
+const BOOT_LINES = [
+  "Initializing NOOR-1 Kernel...",
+  "[OK] Boot sequence verified.",
+  "Loading SECRAD Quantum Seal...",
+  "[OK] AES-256 GCM Active.",
+  "Establishing connection to Gazi Univ Photonics node...",
+  "[OK] Domestic Germanium specs validated.",
+  "Target Acquired: TEKNOFEST 1M TL Accelerator.",
+  "System Status: SOVEREIGN CORE ONLINE.",
+  "Awaiting input...",
 ];
 
 function useClock() {
@@ -33,7 +45,7 @@ function LiveTelemetry() {
   const [flash, setFlash] = useState(false);
 
   useEffect(() => {
-    if (visibleLines < TERMINAL_LINES.length) {
+    if (visibleLines < TELEMETRY_LINES.length) {
       const t = setTimeout(() => setVisibleLines((v) => v + 1), 380);
       return () => clearTimeout(t);
     } else {
@@ -56,17 +68,61 @@ function LiveTelemetry() {
         <span className="text-primary text-[10px] tracking-widest uppercase">Live Telemetry // NOOR-1 Core</span>
       </div>
       <div className="p-4 flex flex-col gap-2 min-h-[180px]">
-        {TERMINAL_LINES.slice(0, visibleLines).map((line, i) => (
+        {TELEMETRY_LINES.slice(0, visibleLines).map((line, i) => (
           <div key={i} className={`border-b border-primary/10 pb-1 last:border-0 ${i === 5 ? "text-green-400" : "text-primary/90"}`}>
             {line}
           </div>
         ))}
-        {visibleLines < TERMINAL_LINES.length && (
+        {visibleLines < TELEMETRY_LINES.length && (
           <div className="flex items-center text-primary/80">
-            <span>{TERMINAL_LINES[visibleLines]}</span>
+            <span>{TELEMETRY_LINES[visibleLines]}</span>
             <span className="w-2 h-[14px] bg-primary/80 animate-pulse ml-1 inline-block flex-shrink-0"></span>
           </div>
         )}
+      </div>
+    </div>
+  );
+}
+
+function BootTerminal() {
+  const [lines, setLines] = useState<string[]>([]);
+  const [done, setDone] = useState(false);
+  const idxRef = useRef(0);
+
+  useEffect(() => {
+    function addLine() {
+      if (idxRef.current < BOOT_LINES.length) {
+        const l = BOOT_LINES[idxRef.current];
+        setLines((prev) => [...prev, l]);
+        idxRef.current++;
+        setTimeout(addLine, Math.random() * 600 + 300);
+      } else {
+        setDone(true);
+      }
+    }
+    const t = setTimeout(addLine, 800);
+    return () => clearTimeout(t);
+  }, []);
+
+  return (
+    <div className="bg-[#0A0D14] border border-primary/30 p-4 font-mono text-xs shadow-2xl h-full min-h-[240px]">
+      <div className="flex gap-2 mb-3 border-b border-primary/20 pb-2">
+        <div className="w-3 h-3 rounded-full bg-red-500/60"></div>
+        <div className="w-3 h-3 rounded-full bg-yellow-500/60"></div>
+        <div className="w-3 h-3 rounded-full bg-green-500/60"></div>
+        <span className="text-gray-500 ml-2 text-[11px]">noor@nexus-terminal:~</span>
+      </div>
+      <div className="text-primary flex flex-col gap-1">
+        {lines.map((line, i) => (
+          <div key={i}>&gt; {line}</div>
+        ))}
+        {!done && (
+          <div className="flex items-center gap-1">
+            <span className="text-primary/60">&gt; </span>
+            <span className="w-2 h-3 bg-primary/80 animate-pulse inline-block"></span>
+          </div>
+        )}
+        {done && <div className="animate-pulse text-primary/60">&gt; _</div>}
       </div>
     </div>
   );
@@ -93,6 +149,8 @@ export default function Home() {
       status: "TRL-4 REPORT",
       sysId: "System_ID: NN-2026 // Sovereign_OS v4.0",
       nav: ["HOME", "TECH", "ROADMAP", "CONTACT"],
+      beyondSilicon: "BEYOND SILICON",
+      manifesto: "We do not burn fuel; we vibrate the light.",
       techTitle: "THE NOOR-1 CORE",
       techSub: "Hardware-agnostic, deterministic RTOS + hybrid photonic roadmap",
       node1Title: "Sovereign OS",
@@ -112,29 +170,23 @@ export default function Home() {
       comp3: "ITAR/EAR EXEMPT",
       comp3sub: "100% indigenous IP, no export restrictions",
       arch: "SYSTEM ARCHITECTURE",
-      milestones: "SOVEREIGN ROADMAP",
+      milestones: "TARGET MILESTONES",
       milestoneSub: "From TRL-4+ to global leadership",
       m1Date: "2026",
-      m1Label: "Phase 1",
       m1Title: "TRL-6 & Incorporation",
-      m1Desc: "TEKNOFEST Acceleration Program: 1,000,000 TL investment, RISC-V field validation, incorporation.",
+      m1Desc: "1,000,000 TL TEKNOFEST Accelerator Investment. RISC-V field validation.",
       m2Date: "2029",
-      m2Label: "Phase 2",
       m2Title: "Hybrid Photonic Edge",
-      m2Desc: "CPO-based NOOR-1 Edge, +30% UAV range, first pilot deployments.",
+      m2Desc: "CPO-based acceleration, increasing UAV operational range by 30%.",
       m3Date: "2035+",
-      m3Label: "Phase 3",
       m3Title: "NOOR-1 Quantum Core",
       m3Desc: "All-optical computing, zero-thermal signature, quantum mesh.",
       latencyLabel: "LATENCY_DELTA",
-      latencyDesc: "Deterministic Inference Latency",
-      latencyNote: "FPGA lab measurement, ±5 ns tolerance",
+      latencyDesc: "Deterministic execution",
       powerLabel: "ACTIVE_POWER",
-      powerDesc: "Active Power Consumption",
-      powerNote: "10x more efficient than typical edge GPUs",
+      powerDesc: "10x edge GPU efficiency",
       effLabel: "CORE_EFFICIENCY",
-      effDesc: "Record efficiency on RISC-V (UP201/301)",
-      effNote: "SiFive/Upbeat collaboration",
+      effDesc: "RISC-V Optimized Core",
       contactTitle: "JOIN THE SOVEREIGN MISSION",
       contactSub: "Embedded (TinyML), RF, mechanical engineers, and strategic investors — let's build the photonic future together.",
       teamCta: "APPLY FOR TEAM",
@@ -143,13 +195,13 @@ export default function Home() {
       core: "NOOR-1 CORE",
       coreDesc: "Sovereign Edge OS\nRISC-V / Bare-metal",
       secrad: "SECRAD SHIELD",
-      secradDesc: "AES-256 GCM\nQuantum Resistance",
+      secradDesc: "AES-256 GCM Engine\nQuantum Resistance",
       ebabil: "EBABIL SWARM",
       ebabilDesc: "Decentralized Mesh\nUAV Synchronization",
       partner1: "GAZI UNIVERSITY PHOTONICS CENTER",
       partner2: "DOMESTIC GERMANIUM (ASELSAN RQ)",
       partner3: "TEKNOFEST ACCELERATOR",
-      footerCopy: "© 2026 NOOR NEXUS — SOVEREIGN CORE — BEYOND SILICON",
+      footerCopy: "CLASSIFIED LEVEL 1 // NOOR NEXUS SOVEREIGN INTELLIGENCE // 2026",
     },
     TR: {
       sovereign: "EGEMEN UÇ YAPAY ZEKASI",
@@ -162,6 +214,8 @@ export default function Home() {
       status: "TRL-4 RAPORU",
       sysId: "Sistem_KN: NN-2026 // Egemen_İS v4.0",
       nav: ["ANA SAYFA", "TEKNİK", "YOL HARİTASI", "İLETİŞİM"],
+      beyondSilicon: "SİLİKONUN ÖTESİNDE",
+      manifesto: "Yakıt yakmıyoruz; ışığı titreştiriyoruz.",
       techTitle: "NOOR-1 ÇEKİRDEK",
       techSub: "Donanım-bağımsız, deterministik RTOS + hibrit fotonik yol haritası",
       node1Title: "Egemen İşletim Sistemi",
@@ -181,29 +235,23 @@ export default function Home() {
       comp3: "ITAR/EAR MUAFİYETİ",
       comp3sub: "Tamamen yerli fikri mülkiyet, ihracat kısıtı yok",
       arch: "SİSTEM MİMARİSİ",
-      milestones: "EGEMEN YOL HARİTASI",
+      milestones: "HEDEF KİLOMETRE TAŞLARI",
       milestoneSub: "TRL-4+'dan küresel liderliğe",
       m1Date: "2026",
-      m1Label: "Aşama 1",
       m1Title: "TRL-6 & Şirketleşme",
-      m1Desc: "TEKNOFEST Hızlandırma Programı: 1.000.000 TL yatırım, RISC-V saha doğrulaması, şirketleşme.",
+      m1Desc: "1.000.000 TL TEKNOFEST Hızlandırma Yatırımı. RISC-V saha validasyonu.",
       m2Date: "2029",
-      m2Label: "Aşama 2",
       m2Title: "Hibrit Fotonik Uç",
-      m2Desc: "CPO tabanlı NOOR-1 Uç, +%30 İHA menzili, ilk pilot konuşlanmalar.",
+      m2Desc: "CPO tabanlı hızlandırma, İHA operasyonel menzilinde %30 artış.",
       m3Date: "2035+",
-      m3Label: "Aşama 3",
       m3Title: "NOOR-1 Kuantum Çekirdeği",
       m3Desc: "Tam optik hesaplama, sıfır termal imza, kuantum ağı.",
       latencyLabel: "GECİKME_DELTASI",
-      latencyDesc: "Deterministik Çıkarım Gecikmesi",
-      latencyNote: "FPGA lab ölçümü, ±5 ns tolerans",
+      latencyDesc: "Deterministik yürütme",
       powerLabel: "AKTİF_GÜÇ",
-      powerDesc: "Aktif Güç Tüketimi",
-      powerNote: "Tipik uç GPU'lardan 10x daha verimli",
+      powerDesc: "Uç GPU'ya göre 10x verimlilik",
       effLabel: "ÇEKİRDEK_VERİMLİLİĞİ",
-      effDesc: "RISC-V üzerinde rekor verimlilik (UP201/301)",
-      effNote: "SiFive/Upbeat iş birliği",
+      effDesc: "RISC-V Optimize Çekirdek",
       contactTitle: "EGEMEN MISYONA KATIL",
       contactSub: "Gömülü (TinyML), RF, mekanik mühendisler ve stratejik yatırımcılar — fotonik geleceği birlikte inşa edelim.",
       teamCta: "EKİBE BAŞVUR",
@@ -218,7 +266,7 @@ export default function Home() {
       partner1: "GAZİ ÜNİVERSİTESİ FOTONİK MERKEZİ",
       partner2: "YERLİ GERMANYUM (ASELSAN RQ)",
       partner3: "TEKNOFEST HIZLANDIRICI",
-      footerCopy: "© 2026 NOOR NEXUS — EGEMEN ÇEKİRDEK — SİLİKONUN ÖTESİNDE",
+      footerCopy: "GİZLİLİK SEVİYESİ 1 // NOOR NEXUS EGEMEN ZEKA // 2026",
     },
   };
 
@@ -305,21 +353,53 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ===== VIDEO / MANIFESTO ===== */}
+      <section id="manifesto" className="py-20 px-6 max-w-5xl mx-auto text-center">
+        <h2
+          className="font-heading font-black uppercase tracking-tighter mb-8"
+          style={{
+            fontSize: "clamp(3rem, 9vw, 7rem)",
+            background: "linear-gradient(90deg, #fff 0%, #b2f5ff 50%, #00F0FF 100%)",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+            backgroundClip: "text",
+          }}
+        >
+          {c.beyondSilicon}
+        </h2>
+        <div className="video-hud shadow-2xl" style={{ boxShadow: "0 0 60px rgba(0,240,255,0.15)" }}>
+          <div className="bg-black overflow-hidden relative">
+            <div className="absolute top-4 left-4 z-20 font-mono text-[10px] text-primary bg-black/70 px-2 py-1 border border-primary/40" style={{ backdropFilter: "blur(4px)" }}>
+              REC // LIVE
+            </div>
+            <video
+              src="/4_5985701620409703610.MP4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-auto opacity-90 hover:opacity-100 transition-opacity duration-500"
+              style={{ display: "block" }}
+            />
+          </div>
+        </div>
+        <p className="font-heading text-xl md:text-2xl text-gray-300 mt-8 glow-text">{c.manifesto}</p>
+      </section>
+
       {/* ===== METRICS STRIP ===== */}
       <section className="border-t border-b border-primary/20 bg-black/40">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-primary/15">
           {[
-            { label: c.latencyLabel, value: "98.7", unit: "ns", desc: c.latencyDesc, note: c.latencyNote },
-            { label: c.powerLabel, value: "0.31", unit: "W", desc: c.powerDesc, note: c.powerNote },
-            { label: c.effLabel, value: "16.8", unit: "µW/MHz", desc: c.effDesc, note: c.effNote },
+            { label: c.latencyLabel, value: "98.7", unit: "ns", desc: c.latencyDesc },
+            { label: c.powerLabel, value: "0.31", unit: "W", desc: c.powerDesc },
+            { label: c.effLabel, value: "16.8", unit: "µW/MHz", desc: c.effDesc },
           ].map((m, i) => (
-            <div key={i} className="p-8 text-center font-mono group cursor-default hover:bg-primary/5 transition-colors">
+            <div key={i} className="p-8 text-center font-mono group cursor-default hover-glitch hover:bg-primary/5 transition-colors">
               <div className="text-primary text-xs mb-3 tracking-widest">{m.label}</div>
               <div className="text-white font-black leading-none mb-1" style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)" }}>
                 {m.value}<span className="text-primary" style={{ fontSize: "clamp(1rem, 2vw, 1.5rem)" }}>{m.unit}</span>
               </div>
-              <div className="text-gray-400 text-xs mt-2">{m.desc}</div>
-              <div className="text-gray-600 text-[10px] mt-1 italic">{m.note}</div>
+              <div className="text-gray-500 text-xs mt-2">{m.desc}</div>
             </div>
           ))}
         </div>
@@ -334,11 +414,11 @@ export default function Home() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           {[
-            { title: c.node1Title, desc: c.node1Desc, feat: c.node1Feat, color: "border-t-primary", accent: "text-primary" },
-            { title: c.node2Title, desc: c.node2Desc, feat: c.node2Feat, color: "border-t-blue-500", accent: "text-blue-300" },
-            { title: c.node3Title, desc: c.node3Desc, feat: c.node3Feat, color: "border-t-primary", accent: "text-primary" },
+            { title: c.node1Title, desc: c.node1Desc, feat: c.node1Feat, accent: "text-primary", border: "border-t-4 border-t-primary" },
+            { title: c.node2Title, desc: c.node2Desc, feat: c.node2Feat, accent: "text-blue-300", border: "border-t-4 border-t-blue-500" },
+            { title: c.node3Title, desc: c.node3Desc, feat: c.node3Feat, accent: "text-primary", border: "border-t-4 border-t-primary" },
           ].map((node, i) => (
-            <div key={i} className={`bg-black/60 border border-primary/20 border-t-4 ${node.color} p-6 hover:border-primary/50 transition-all`} style={{ backdropFilter: "blur(4px)" }}>
+            <div key={i} className={`bg-black/60 border border-primary/20 ${node.border} p-6 hover:border-primary/50 transition-all`} style={{ backdropFilter: "blur(4px)", boxShadow: "0 0 20px rgba(0,240,255,0.06)" }}>
               <div className={`font-heading font-bold text-lg mb-3 ${node.accent}`}>{node.title}</div>
               <p className="text-gray-400 text-sm mb-4 leading-relaxed">{node.desc}</p>
               <div className="flex items-center gap-2 font-mono text-xs text-primary/70 border-t border-primary/15 pt-3">
@@ -374,64 +454,69 @@ export default function Home() {
         {/* System Architecture */}
         <div className="mt-16">
           <h2 className="text-xl md:text-2xl font-heading font-bold text-primary text-center tracking-widest mb-10">{c.arch}</h2>
-          <div className="flex flex-col md:flex-row items-center justify-center gap-6 relative">
-            <div className="hidden md:block absolute top-1/2 left-[15%] right-[15%] h-px bg-primary/20 z-0" />
+          <div className="flex flex-col md:flex-row items-center justify-center gap-0 relative">
             {[
-              { label: c.core, desc: c.coreDesc, node: "NODE_01", border: "border-l-4 border-l-primary", accent: "text-primary" },
-              { label: c.secrad, desc: c.secradDesc, node: "NODE_02", border: "border-t-4 border-t-blue-500", accent: "text-blue-300" },
-              { label: c.ebabil, desc: c.ebabilDesc, node: "NODE_03", border: "border-r-4 border-r-primary", accent: "text-primary" },
-            ].map((node, i) => (
-              <React.Fragment key={i}>
-                {i > 0 && (
-                  <div className="z-10 text-primary animate-pulse-cyan hidden md:block">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                  </div>
-                )}
-                <div className={`z-10 w-full md:w-64 bg-black border border-primary/25 p-6 hover:border-primary/60 transition-all ${node.border}`} style={{ boxShadow: "0 0 20px rgba(0,240,255,0.06)" }}>
-                  <div className="font-mono text-[10px] text-primary/40 mb-2 tracking-widest">{node.node}</div>
-                  <div className={`font-heading font-bold text-lg mb-2 ${node.accent}`}>{node.label}</div>
+              { label: c.core, desc: c.coreDesc, node: "NODE_01", border: "border-l-4 border-l-primary", accent: "text-primary", bg: "bg-black" },
+              null,
+              { label: c.secrad, desc: c.secradDesc, node: "NODE_02", border: "border-t-4 border-t-blue-500", accent: "text-blue-300", bg: "bg-primary/5" },
+              null,
+              { label: c.ebabil, desc: c.ebabilDesc, node: "NODE_03", border: "border-r-4 border-r-primary", accent: "text-primary", bg: "bg-black" },
+            ].map((node, i) => {
+              if (!node) {
+                return (
+                  <React.Fragment key={i}>
+                    <div className="hidden md:flex text-primary text-2xl animate-pulse mx-4">&#8594;</div>
+                    <div className="md:hidden text-primary text-2xl animate-pulse my-2">&#8595;</div>
+                  </React.Fragment>
+                );
+              }
+              return (
+                <div key={i} className={`w-full md:w-56 ${node.bg} border border-primary/25 ${node.border} p-6 text-center hover:border-primary/60 transition-all font-mono`} style={{ boxShadow: "0 0 20px rgba(0,240,255,0.07)" }}>
+                  <div className="text-[10px] text-primary/40 mb-2 tracking-widest">{node.node}</div>
+                  <div className={`font-heading font-bold text-base mb-2 ${node.accent}`}>{node.label}</div>
                   <div className="text-gray-400 text-xs whitespace-pre-line">{node.desc}</div>
                 </div>
-              </React.Fragment>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ===== ROADMAP ===== */}
-      <section id="roadmap" className="py-20 bg-black/60 border-t border-white/5">
-        <div className="max-w-5xl mx-auto px-6 md:px-12">
+      <section id="roadmap" className="py-20 bg-black border-t border-white/5">
+        <div className="max-w-6xl mx-auto px-6 md:px-12">
           <div className="text-center mb-14">
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-white tracking-widest mb-2">{c.milestones}</h2>
             <p className="font-mono text-sm text-primary/60">{c.milestoneSub}</p>
           </div>
 
-          <div className="relative flex flex-col gap-0">
-            <div className="hidden md:block absolute left-[7px] top-4 bottom-4 w-[2px] bg-primary/20" />
-            {[
-              { date: c.m1Date, label: c.m1Label, title: c.m1Title, desc: c.m1Desc, active: true },
-              { date: c.m2Date, label: c.m2Label, title: c.m2Title, desc: c.m2Desc, active: false },
-              { date: c.m3Date, label: c.m3Label, title: c.m3Title, desc: c.m3Desc, active: false },
-            ].map((m, i) => (
-              <div key={i} className={`relative flex flex-col md:flex-row gap-4 md:gap-8 py-8 border-b border-white/5 last:border-0 ${i > 0 ? "pl-0 md:pl-2" : ""}`}>
-                <div className="hidden md:flex items-start pt-1">
-                  <div className={`w-4 h-4 rounded-full flex-shrink-0 ${m.active ? "bg-primary shadow-[0_0_10px_rgba(0,240,255,0.5)]" : "bg-gray-800 border border-gray-700"}`} />
-                </div>
-                <div className="md:pl-4 flex-1">
-                  <div className={`font-mono text-xs mb-1 tracking-widest ${m.active ? "text-primary" : "text-gray-500"}`}>
-                    {m.label} — {m.date}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start">
+            {/* Left: Timeline */}
+            <div>
+              <div className="space-y-6 border-l border-primary/20 pl-6 relative">
+                {[
+                  { date: c.m1Date, title: c.m1Title, desc: c.m1Desc, active: true },
+                  { date: c.m2Date, title: c.m2Title, desc: c.m2Desc, active: false },
+                  { date: c.m3Date, title: c.m3Title, desc: c.m3Desc, active: false },
+                ].map((m, i) => (
+                  <div key={i} className="relative">
+                    <div className={`absolute -left-[29px] top-1 w-3 h-3 rounded-full flex-shrink-0 ${m.active ? "bg-primary shadow-[0_0_10px_rgba(0,240,255,0.6)]" : "bg-gray-800 border border-gray-700"}`} />
+                    <div className={`font-mono text-xs mb-1 tracking-widest ${m.active ? "text-primary" : "text-gray-600"}`}>{m.date}</div>
+                    <h3 className={`font-heading text-xl font-bold mb-1 ${m.active ? "text-primary/90" : "text-gray-400"}`}>{m.title}</h3>
+                    <p className={`text-sm leading-relaxed ${m.active ? "text-gray-400" : "text-gray-600"}`}>{m.desc}</p>
                   </div>
-                  <div className={`text-xl font-heading font-bold mb-2 ${m.active ? "text-white" : "text-white/50"}`}>{m.title}</div>
-                  <div className={`text-sm leading-relaxed ${m.active ? "text-gray-400" : "text-gray-600"}`}>{m.desc}</div>
-                </div>
+                ))}
               </div>
-            ))}
+            </div>
+
+            {/* Right: Boot Terminal */}
+            <BootTerminal />
           </div>
         </div>
       </section>
 
       {/* ===== CONTACT ===== */}
-      <section id="contact" className="py-20 px-6 md:px-12">
+      <section id="contact" className="py-20 px-6 md:px-12 border-t border-white/5">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-2xl md:text-3xl font-heading font-bold text-white tracking-widest mb-4">{c.contactTitle}</h2>
           <p className="text-primary/70 font-mono text-sm mb-10 max-w-xl mx-auto leading-relaxed">{c.contactSub}</p>
@@ -453,10 +538,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== PARTNERS FOOTER ===== */}
-      <section className="border-t border-primary/20 py-6 bg-black/80 text-center">
-        <div className="font-mono text-[10px] text-gray-500 tracking-[0.3em] uppercase mb-3">{c.alignment}</div>
-        <div className="flex flex-wrap justify-center items-center gap-3 md:gap-6 font-bold text-[11px] text-gray-400">
+      {/* ===== PARTNERS ===== */}
+      <section className="border-t border-primary/20 py-8 bg-black/80 text-center">
+        <div className="font-mono text-[10px] text-gray-500 tracking-[0.3em] uppercase mb-4">{c.alignment}</div>
+        <div className="flex flex-wrap justify-center items-center gap-3 md:gap-8 font-bold text-sm text-gray-400">
           <span>{c.partner1}</span>
           <span className="text-primary">|</span>
           <span>{c.partner2}</span>
@@ -464,7 +549,7 @@ export default function Home() {
           <span>{c.partner3}</span>
         </div>
       </section>
-      <footer className="bg-black py-5 text-center">
+      <footer className="bg-black py-6 border-t border-white/5 text-center">
         <div className="font-mono text-[10px] text-gray-600 tracking-widest">{c.footerCopy}</div>
       </footer>
     </div>
