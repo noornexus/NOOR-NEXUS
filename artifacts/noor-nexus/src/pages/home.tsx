@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import crystalLogo from "@assets/IMG_6261_1776516338506.jpeg";
 import noorLogo from "@assets/IMG_6261_1776456189076.jpeg";
 
-const VIDEO_SRC = "/noor-manifesto.mov";
+const VIDEO_SRC = "/noor-manifesto-2.mov";
 
 const BOOT_LINES: Record<"EN"|"TR", string[]> = {
   EN: [
@@ -292,46 +292,63 @@ export default function Home() {
       </section>
 
       {/* ══════════ VIDEO / BEYOND SILICON ══════════ */}
-      <section className="py-20 px-6 max-w-5xl mx-auto text-center">
-        <h2
-          className="font-heading font-black uppercase tracking-tighter mb-10"
-          style={{ fontSize: "clamp(2.5rem, 8vw, 6rem)", background: "linear-gradient(90deg,#fff 0%,#b2f5ff 50%,#00F0FF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}
-        >{c.beyondSilicon}</h2>
+      <section className="py-20 px-6 border-t border-primary/10">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
 
-        {/* Video HUD */}
-        <div className="video-hud mx-auto shadow-2xl" style={{ maxWidth: "900px", boxShadow: "0 0 60px rgba(0,240,255,0.12)" }}>
-          <div className="bg-black overflow-hidden relative" style={{ aspectRatio: "16/9" }}>
-            <div className="absolute top-4 left-4 z-20 font-mono text-[10px] bg-black/80 px-2 py-1 border border-primary/40" style={{ color: "#00F0FF", backdropFilter: "blur(4px)" }}>
-              REC // LIVE
+          {/* LEFT: text + terminal */}
+          <div className="flex flex-col gap-6">
+            <h2
+              className="font-heading font-black uppercase tracking-tighter leading-none"
+              style={{ fontSize: "clamp(3rem, 7vw, 6rem)", background: "linear-gradient(90deg,#fff 0%,#b2f5ff 50%,#00F0FF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}
+            >{c.beyondSilicon}</h2>
+            <p className="text-xl md:text-2xl text-gray-300 font-light border-l-2 pl-4" style={{ borderColor: "#00F0FF", textShadow: "0 0 20px rgba(0,240,255,0.3)" }}>
+              {c.manifesto}
+            </p>
+            <BootTerminal lang={lang} />
+            {/* AES status badge */}
+            <div className="flex items-center gap-2 font-mono text-[10px] tracking-widest border border-primary/30 bg-black/60 px-4 py-2 w-fit" style={{ color: "#00F0FF", backdropFilter: "blur(4px)" }}>
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+              {lang === "EN" ? "AES-256 GCM ENCRYPTED // MISSION READY" : "AES-256 GCM ŞİFRELİ // GÖREVE HAZIR"}
             </div>
-            <video
-              src={VIDEO_SRC}
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="w-full h-full object-cover"
-              style={{ display: "block" }}
-            />
           </div>
+
+          {/* RIGHT: video HUD */}
+          <div className="video-hud shadow-2xl" style={{ boxShadow: "0 0 60px rgba(0,240,255,0.15)" }}>
+            <div className="bg-black overflow-hidden relative" style={{ aspectRatio: "16/9" }}>
+              <div className="absolute top-3 left-4 z-20 font-mono text-[9px] bg-black/90 px-3 py-1 border border-primary/50" style={{ color: "#00F0FF", letterSpacing: "3px" }}>
+                ◢ NOOR-1 CORE TELEMETRY ◣
+              </div>
+              <video
+                src={VIDEO_SRC}
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover"
+                style={{ display: "block" }}
+              />
+            </div>
+          </div>
+
         </div>
-        <p className="font-heading text-xl md:text-2xl text-gray-300 mt-8" style={{ textShadow: "0 0 20px rgba(0,240,255,0.4)" }}>{c.manifesto}</p>
       </section>
 
       {/* ══════════ METRICS ══════════ */}
       <section className="border-t border-b border-primary/20 bg-black/40">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-primary/15">
+        <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 divide-y-0 md:divide-x divide-primary/15">
           {[
             { label: c.lat, value: "98.7", unit: "ns", desc: c.latDesc },
             { label: c.pwr, value: "0.31", unit: "W", desc: c.pwrDesc },
             { label: c.eff, value: "16.8", unit: "µW/MHz", desc: c.effDesc },
+            { label: lang === "EN" ? "SOVEREIGNTY" : "EGEMENLİK", value: "ITAR", unit: "-FREE", desc: lang === "EN" ? "100% indigenous IP" : "%100 Yerli Fikri Mülkiyet" },
           ].map((m, i) => (
-            <div key={i} className="p-8 text-center font-mono cursor-default hover:bg-primary/5 transition-colors">
+            <div key={i} className="p-6 md:p-8 text-center font-mono cursor-default hover:bg-primary/5 transition-colors border border-primary/10">
               <div className="text-xs mb-3 tracking-widest" style={{ color: "#00F0FF" }}>{m.label}</div>
-              <div className="text-white font-black leading-none mb-1" style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)" }}>
-                {m.value}<span style={{ color: "#00F0FF", fontSize: "clamp(1rem, 2vw, 1.5rem)" }}>{m.unit}</span>
+              <div className="text-white font-black leading-none mb-1" style={{ fontSize: i === 3 ? "clamp(1.5rem, 3vw, 2.5rem)" : "clamp(2rem, 4vw, 3.5rem)" }}>
+                {m.value}<span style={{ color: "#00F0FF", fontSize: "clamp(0.75rem, 1.5vw, 1.2rem)" }}>{m.unit}</span>
               </div>
               <div className="text-gray-500 text-xs mt-2">{m.desc}</div>
+              {i === 0 && <div className="font-mono text-[9px] text-gray-600 mt-1">*FPGA bare-metal ±5ns</div>}
             </div>
           ))}
         </div>
@@ -360,11 +377,18 @@ export default function Home() {
         </div>
 
         {/* TEKNOFEST Highlight Card */}
-        <div className="mb-10 flex items-start gap-5 p-6 md:p-8" style={{ background: "linear-gradient(90deg, rgba(0,240,255,0.07) 0%, rgba(0,102,255,0.07) 100%)", borderLeft: "5px solid #00F0FF" }}>
-          <div className="font-heading font-black text-3xl flex-shrink-0" style={{ color: "#00F0FF" }}>&#10217;</div>
-          <div>
-            <div className="font-heading font-bold text-xl text-white mb-1">{c.teknofestLabel}</div>
-            <div className="font-mono text-sm" style={{ color: "#aaccff" }}>{c.teknofestSub}</div>
+        <div className="mb-10 p-6 md:p-8" style={{ background: "linear-gradient(90deg, rgba(0,240,255,0.07) 0%, rgba(0,102,255,0.07) 100%)", borderLeft: "5px solid #00F0FF" }}>
+          <div className="font-heading font-bold text-xl text-white mb-1">{c.teknofestLabel}</div>
+          <div className="font-mono text-sm mb-3" style={{ color: "#aaccff" }}>{c.teknofestSub}</div>
+          <div className="border-t border-primary/20 pt-3 flex flex-wrap gap-4">
+            <div className="font-mono text-[10px] tracking-widest flex items-center gap-2" style={{ color: "#00F0FF" }}>
+              <span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>
+              {c.p1}
+            </div>
+            <div className="font-mono text-[10px] tracking-widest flex items-center gap-2" style={{ color: "#aaccff" }}>
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span>
+              {c.p2}
+            </div>
           </div>
         </div>
 
