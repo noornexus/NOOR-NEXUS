@@ -1,22 +1,33 @@
 import React, { useState, useEffect, useRef } from "react";
-import crystalLogo from "@assets/IMG_6261_1776458101523.jpeg";
+import crystalLogo from "@assets/IMG_6261_1776516338506.jpeg";
 import noorLogo from "@assets/IMG_6261_1776456189076.jpeg";
 
 // ─── Replace with your real YouTube video ID when ready ───────────────────────
 const YOUTUBE_VIDEO_ID = "YOUR_VIDEO_ID_HERE";
 // ─────────────────────────────────────────────────────────────────────────────
 
-const BOOT_LINES = [
-  "Initializing NOOR-1 Kernel...",
-  "[OK] Boot sequence verified.",
-  "Loading SECRAD Quantum Seal...",
-  "[OK] AES-256 GCM Active.",
-  "Establishing connection to Gazi Univ Photonics node...",
-  "[OK] Domestic Germanium specs validated.",
-  "Target Acquired: TEKNOFEST 1M TL Accelerator.",
-  "System Status: SOVEREIGN CORE ONLINE.",
-  "Awaiting input...",
-];
+const BOOT_LINES: Record<"EN"|"TR", string[]> = {
+  EN: [
+    "> System: Sovereign OS v1.0 | NOOR-1 Core Active",
+    "> SECRAD Quantum Seal: ENGAGED",
+    "> Latency: 98.7 ns (Deterministic) | Jitter: <5ms",
+    "> Power Draw: 0.31W | Thermal Delta: +2.4°C",
+    "> RISC-V Optimized | 16.8 µW/MHz/DMIPS",
+    "> Target: TEKNOFEST 1.000.000 TL Accelerator",
+    "> Connection to Gazi Univ Photonics: STABLE",
+    "> Sovereign Core: ONLINE",
+  ],
+  TR: [
+    "> Sistem: Sovereign OS v1.0 | NOOR-1 Çekirdek Aktif",
+    "> SECRAD Kuantum Mührü: DEVREYE ALINDI",
+    "> Gecikme: 98.7 ns (Deterministik) | Sapma: <5ms",
+    "> Güç Tüketimi: 0.31W | Isıl Artış: +2.4°C",
+    "> RISC-V Optimize | 16.8 µW/MHz/DMIPS",
+    "> Hedef: TEKNOFEST 1.000.000 TL Hızlandırıcı",
+    "> Gazi Üni. Fotonik Bağlantısı: KARARLI",
+    "> Egemen Çekirdek: ÇEVRİMİÇİ",
+  ],
+};
 
 function useClock() {
   const [time, setTime] = useState("");
@@ -32,21 +43,34 @@ function useClock() {
   return time;
 }
 
-function BootTerminal() {
+function BootTerminal({ lang }: { lang: "EN" | "TR" }) {
   const [lines, setLines] = useState<string[]>([]);
   const [done, setDone] = useState(false);
   const idx = useRef(0);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   useEffect(() => {
+    // Reset on language change
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    setLines([]);
+    setDone(false);
+    idx.current = 0;
+
     function next() {
-      if (idx.current < BOOT_LINES.length) {
-        setLines(prev => [...prev, BOOT_LINES[idx.current]]);
+      const msgs = BOOT_LINES[lang];
+      if (idx.current < msgs.length) {
+        const line = msgs[idx.current];
+        setLines(prev => [...prev, line]);
         idx.current++;
-        setTimeout(next, Math.random() * 600 + 300);
-      } else { setDone(true); }
+        timeoutRef.current = setTimeout(next, Math.random() * 500 + 300);
+      } else {
+        setDone(true);
+      }
     }
-    const t = setTimeout(next, 800);
-    return () => clearTimeout(t);
-  }, []);
+    timeoutRef.current = setTimeout(next, 600);
+    return () => { if (timeoutRef.current) clearTimeout(timeoutRef.current); };
+  }, [lang]);
+
   return (
     <div className="bg-[#0A0D14] border border-primary/30 p-4 font-mono text-xs shadow-2xl h-full min-h-[240px]">
       <div className="flex gap-2 mb-3 border-b border-primary/20 pb-2 items-center">
@@ -56,14 +80,15 @@ function BootTerminal() {
         <span className="text-gray-500 ml-2 text-[11px]">noor@nexus-terminal:~</span>
       </div>
       <div className="text-primary flex flex-col gap-1">
-        {lines.map((l, i) => <div key={i}>&gt; {l}</div>)}
+        {lines.map((l, i) => (
+          <div key={`${lang}-${i}`} className={l.includes("ONLINE") || l.includes("ÇEVRİMİÇİ") ? "text-green-400" : "text-primary/90"}>{l}</div>
+        ))}
         {!done && (
           <div className="flex items-center gap-1">
-            <span className="text-primary/60">&gt; </span>
             <span className="w-2 h-3 bg-primary/80 animate-pulse inline-block"></span>
           </div>
         )}
-        {done && <div className="animate-pulse text-primary/60">&gt; _</div>}
+        {done && <div className="animate-pulse text-primary/50">_ </div>}
       </div>
     </div>
   );
@@ -97,6 +122,8 @@ const TRANSLATIONS = {
     core: "NOOR-1 CORE", coreDesc: "Sovereign Edge OS\nRISC-V / Bare-metal",
     secrad: "SECRAD SHIELD", secradDesc: "AES-256 GCM Engine\nQuantum Resistance",
     ebabil: "EBABIL SWARM", ebabilDesc: "Decentralized Mesh\nUAV Synchronization",
+    teknofestLabel: "TEKNOFEST 2026: 1,000,000 TL Accelerator Target",
+    teknofestSub: "TRL-4 validated \u2192 TRL-6 field tests with RISC-V",
     roadTitle: "TARGET MILESTONES", roadSub: "From TRL-4+ to global leadership",
     m1y: "2026", m1t: "TRL-6 & Incorporation", m1d: "1,000,000 TL TEKNOFEST Accelerator Investment. RISC-V field validation.",
     m2y: "2029", m2t: "Hybrid Photonic Edge", m2d: "CPO-based acceleration, increasing UAV operational range by 30%.",
@@ -135,6 +162,8 @@ const TRANSLATIONS = {
     core: "NOOR-1 ÇEKİRDEK", coreDesc: "Egemen Uç İşletim Sistemi\nRISC-V / Bare-metal",
     secrad: "SECRAD KALKANI", secradDesc: "AES-256 GCM Motoru\nKuantum Direnci",
     ebabil: "EBABİL SÜRÜSÜ", ebabilDesc: "Merkeziyetsiz Mesh\nİHA Senkronizasyonu",
+    teknofestLabel: "TEKNOFEST 2026: 1.000.000 TL Hızlandırma Hedefi",
+    teknofestSub: "TRL-4 onaylı \u2192 RISC-V ile TRL-6 saha testleri",
     roadTitle: "HEDEF KİLOMETRE TAŞLARI", roadSub: "TRL-4+'dan küresel liderliğe",
     m1y: "2026", m1t: "TRL-6 & Şirketleşme", m1d: "1.000.000 TL TEKNOFEST Hızlandırma Yatırımı. RISC-V saha validasyonu.",
     m2y: "2029", m2t: "Hibrit Fotonik Uç", m2d: "CPO tabanlı hızlandırma, İHA operasyonel menzilinde %30 artış.",
@@ -324,6 +353,15 @@ export default function Home() {
           ))}
         </div>
 
+        {/* TEKNOFEST Highlight Card */}
+        <div className="mb-10 flex items-start gap-5 p-6 md:p-8" style={{ background: "linear-gradient(90deg, rgba(0,240,255,0.07) 0%, rgba(0,102,255,0.07) 100%)", borderLeft: "5px solid #00F0FF" }}>
+          <div className="font-heading font-black text-3xl flex-shrink-0" style={{ color: "#00F0FF" }}>&#10217;</div>
+          <div>
+            <div className="font-heading font-bold text-xl text-white mb-1">{c.teknofestLabel}</div>
+            <div className="font-mono text-sm" style={{ color: "#aaccff" }}>{c.teknofestSub}</div>
+          </div>
+        </div>
+
         {/* Competitive Edge */}
         <div className="mb-16">
           <h2 className="text-xl md:text-2xl font-heading font-bold text-center tracking-widest mb-8" style={{ color: "#00F0FF" }}>{c.compTitle}</h2>
@@ -389,7 +427,7 @@ export default function Home() {
               ))}
             </div>
             {/* Boot Terminal */}
-            <BootTerminal />
+            <BootTerminal lang={lang} />
           </div>
         </div>
       </section>
