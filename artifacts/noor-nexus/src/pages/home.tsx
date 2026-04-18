@@ -2,9 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import crystalLogo from "@assets/IMG_6261_1776516338506.jpeg";
 import noorLogo from "@assets/IMG_6261_1776456189076.jpeg";
 
-// ─── Replace with your real YouTube video ID when ready ───────────────────────
-const YOUTUBE_VIDEO_ID = "YOUR_VIDEO_ID_HERE";
-// ─────────────────────────────────────────────────────────────────────────────
+const VIDEO_SRC = "/noor-manifesto.mov";
 
 const BOOT_LINES: Record<"EN"|"TR", string[]> = {
   EN: [
@@ -198,6 +196,30 @@ export default function Home() {
         <div className="w-full animate-scanline" style={{ height: "120px", background: "linear-gradient(0deg, rgba(0,240,255,0) 0%, rgba(0,240,255,0.06) 50%, rgba(0,240,255,0) 100%)" }} />
       </div>
 
+      {/* ══════════ FIXED LANG TOGGLE (always visible) ══════════ */}
+      <div className="fixed bottom-6 right-6 z-[999] flex gap-0 shadow-2xl" style={{ boxShadow: "0 0 30px rgba(0,240,255,0.25)" }}>
+        <button
+          onClick={() => setLang("EN")}
+          className="font-mono font-black text-sm tracking-widest px-5 py-3 transition-all border-r-0"
+          style={{
+            background: lang === "EN" ? "#00F0FF" : "rgba(3,5,10,0.95)",
+            color: lang === "EN" ? "#000" : "rgba(0,240,255,0.7)",
+            border: "2px solid #00F0FF",
+            borderRight: "1px solid rgba(0,240,255,0.3)",
+          }}
+        >EN</button>
+        <button
+          onClick={() => setLang("TR")}
+          className="font-mono font-black text-sm tracking-widest px-5 py-3 transition-all"
+          style={{
+            background: lang === "TR" ? "#00F0FF" : "rgba(3,5,10,0.95)",
+            color: lang === "TR" ? "#000" : "rgba(0,240,255,0.7)",
+            border: "2px solid #00F0FF",
+            borderLeft: "1px solid rgba(0,240,255,0.3)",
+          }}
+        >TR</button>
+      </div>
+
       {/* ══════════ NAV ══════════ */}
       <nav className="fixed top-0 left-0 right-0 z-40 border-b border-primary/20 px-4 md:px-8 h-14 flex items-center" style={{ background: "rgba(5,7,10,0.90)", backdropFilter: "blur(16px)" }}>
         <div className="max-w-screen-xl mx-auto flex items-center w-full gap-3">
@@ -285,28 +307,21 @@ export default function Home() {
           style={{ fontSize: "clamp(2.5rem, 8vw, 6rem)", background: "linear-gradient(90deg,#fff 0%,#b2f5ff 50%,#00F0FF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}
         >{c.beyondSilicon}</h2>
 
-        {/* YouTube HUD */}
+        {/* Video HUD */}
         <div className="video-hud mx-auto shadow-2xl" style={{ maxWidth: "900px", boxShadow: "0 0 60px rgba(0,240,255,0.12)" }}>
           <div className="bg-black overflow-hidden relative" style={{ aspectRatio: "16/9" }}>
             <div className="absolute top-4 left-4 z-20 font-mono text-[10px] bg-black/80 px-2 py-1 border border-primary/40" style={{ color: "#00F0FF", backdropFilter: "blur(4px)" }}>
               REC // LIVE
             </div>
-            {YOUTUBE_VIDEO_ID === "YOUR_VIDEO_ID_HERE" ? (
-              /* Placeholder until video ID is set */
-              <div className="w-full h-full flex flex-col items-center justify-center bg-black/90" style={{ color: "rgba(0,240,255,0.5)" }}>
-                <div className="font-mono text-sm mb-2" style={{ color: "rgba(0,240,255,0.7)" }}>// VIDEO PLAYER //</div>
-                <img src={crystalLogo} alt="NOOR NEXUS" className="w-32 h-32 object-contain opacity-40" />
-                <div className="font-mono text-xs mt-4" style={{ color: "rgba(0,240,255,0.35)" }}>YouTube video ID bekleniyor...</div>
-              </div>
-            ) : (
-              <iframe
-                src={`https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&controls=1`}
-                title="NOOR NEXUS Manifesto"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="w-full h-full border-0"
-              />
-            )}
+            <video
+              src={VIDEO_SRC}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-full object-cover"
+              style={{ display: "block" }}
+            />
           </div>
         </div>
         <p className="font-heading text-xl md:text-2xl text-gray-300 mt-8" style={{ textShadow: "0 0 20px rgba(0,240,255,0.4)" }}>{c.manifesto}</p>
