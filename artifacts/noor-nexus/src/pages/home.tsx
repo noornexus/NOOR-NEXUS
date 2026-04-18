@@ -265,15 +265,6 @@ export default function Home() {
       {/* ══════════ HERO ══════════ */}
       <section id="home" className="min-h-screen flex flex-col justify-center items-center text-center px-6 pt-14">
         <div className="max-w-6xl mx-auto flex flex-col items-center gap-6">
-          {/* Crystal Logo */}
-          <div className="mb-2">
-            <img
-              src={crystalLogo}
-              alt="NOOR NEXUS: THE SOVEREIGN OS"
-              className="w-48 h-48 md:w-64 md:h-64 object-contain mx-auto"
-              style={{ filter: "drop-shadow(0 0 24px rgba(0,240,255,0.5)) drop-shadow(0 0 48px rgba(0,100,255,0.3))" }}
-            />
-          </div>
           <div className="inline-flex items-center gap-2 px-5 py-1.5 border border-primary/40 bg-primary/5 font-mono text-[11px] tracking-[0.35em] uppercase" style={{ color: "#00F0FF" }}>
             <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
             {c.badge}
