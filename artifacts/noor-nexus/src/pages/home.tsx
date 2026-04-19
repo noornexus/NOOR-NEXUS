@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import crystalLogo from "@assets/IMG_6261_1776516338506.jpeg";
 import noorLogo from "@assets/IMG_6261_1776456189076.jpeg";
+import manifestoVideo from "@assets/gemini_generated_video_021475F5_1776628630969.mov";
 
-const VIDEO_SRC = "/noor-manifesto-2.mov";
+const VIDEO_SRC = manifestoVideo;
 
 const BOOT_LINES: Record<"EN"|"TR", string[]> = {
   EN: [
@@ -95,8 +96,8 @@ function BootTerminal({ lang }: { lang: "EN" | "TR" }) {
 const TRANSLATIONS = {
   EN: {
     sysId: "System_ID: NN-2026 // Sovereign_OS v4.0",
-    navLinks: ["HOME", "TECH", "ROADMAP", "CONTACT"],
-    status: "TRL-4 REPORT",
+    navLinks: ["HOME", "TECH", "ECOSYSTEM", "ROADMAP", "CONTACT"],
+    status: "TRL-4 VALIDATED",
     badge: "SOVEREIGN EDGE AI",
     headline1: "NOOR", headline2: "NEXUS",
     sub: "Deterministic. Lightweight. Sovereign.",
@@ -124,7 +125,17 @@ const TRANSLATIONS = {
     teknofestSub: "TRL-4 validated \u2192 TRL-6 field tests with RISC-V",
     roadTitle: "TARGET MILESTONES", roadSub: "From TRL-4+ to global leadership",
     m1y: "2026", m1t: "TRL-6 & Incorporation", m1d: "1,000,000 TL TEKNOFEST Accelerator Investment. RISC-V field validation.",
-    m2y: "2029", m2t: "Hybrid Photonic Edge", m2d: "CPO-based acceleration, increasing UAV operational range by 30%.",
+    ecosystemTitle: "SOVEREIGN ECOSYSTEM",
+    ecosystemSub: "One Core. Six Dominance Domains.",
+    ecosystemItems: [
+      { icon: "🛰️", title: "NOOR-SAT", desc: "Celestial quantum-secure satellite operations running on bare-metal RISC-V." },
+      { icon: "🛸", title: "EBABIL-AI", desc: "Decentralized mesh intelligence for autonomous UAV swarms with zero single point of failure." },
+      { icon: "🌊", title: "KAYI-SU V3", desc: "Underwater autonomy using QUTSAL energy recovery algorithms for extended deep-sea missions." },
+      { icon: "🛡️", title: "SECRAD SHIELD", desc: "Hardware-backed quantum-resistant hybrid cryptography for critical edge systems." },
+      { icon: "⛓️", title: "NOOR-LEDGER", desc: "Sovereign financial fabric sealed with SECRAD quantum-resistant settlement logic." },
+      { icon: "🧬", title: "NOOR-HEAL", desc: "Edge-AI biological defense layer for rapid anomaly detection and autonomous response." },
+    ],
+    m2y: "2029", m2t: "Hybrid Photonic Edge", m2d: "CPO-based NOOR-1 Edge acceleration utilizing domestic Germanium infrastructure and increasing UAV operational range by 30%.",
     m3y: "2035+", m3t: "NOOR-1 Quantum Core", m3d: "All-optical computing, zero-thermal signature, quantum mesh.",
     contactTitle: "JOIN THE SOVEREIGN MISSION",
     contactSub: "Embedded (TinyML), RF, mechanical engineers, and strategic investors — let's build the photonic future together.",
@@ -135,8 +146,8 @@ const TRANSLATIONS = {
   },
   TR: {
     sysId: "Sistem_KN: NN-2026 // Egemen_İS v4.0",
-    navLinks: ["ANA SAYFA", "TEKNİK", "YOL HARİTASI", "İLETİŞİM"],
-    status: "TRL-4 RAPORU",
+    navLinks: ["ANA SAYFA", "TEKNİK", "EKOSİSTEM", "YOL HARİTASI", "İLETİŞİM"],
+    status: "TRL-4 ONAYLI",
     badge: "EGEMEN UÇ YAPAY ZEKASI",
     headline1: "NOOR", headline2: "NEXUS",
     sub: "Deterministik. Hafif. Egemen.",
@@ -164,7 +175,17 @@ const TRANSLATIONS = {
     teknofestSub: "TRL-4 onaylı \u2192 RISC-V ile TRL-6 saha testleri",
     roadTitle: "HEDEF KİLOMETRE TAŞLARI", roadSub: "TRL-4+'dan küresel liderliğe",
     m1y: "2026", m1t: "TRL-6 & Şirketleşme", m1d: "1.000.000 TL TEKNOFEST Hızlandırma Yatırımı. RISC-V saha validasyonu.",
-    m2y: "2029", m2t: "Hibrit Fotonik Uç", m2d: "CPO tabanlı hızlandırma, İHA operasyonel menzilinde %30 artış.",
+    ecosystemTitle: "EGEMEN EKOSİSTEM",
+    ecosystemSub: "Tek çekirdek. Altı hakimiyet alanı.",
+    ecosystemItems: [
+      { icon: "🛰️", title: "NOOR-SAT", desc: "Bare-metal RISC-V üzerinde çalışan kuantum-güvenli model uydu operasyonları." },
+      { icon: "🛸", title: "EBABIL-AI", desc: "Otonom İHA sürüleri için merkeziyetsiz ağ zekası ve sıfır tek nokta hata riski." },
+      { icon: "🌊", title: "KAYI-SU V3", desc: "Uzun süreli derin deniz görevleri için QUTSAL enerji geri kazanımlı su altı otonomisi." },
+      { icon: "🛡️", title: "SECRAD SHIELD", desc: "Kritik uç sistemler için donanım destekli kuantum-dirençli hibrit kriptografi." },
+      { icon: "⛓️", title: "NOOR-LEDGER", desc: "SECRAD kuantum-dirençli mutabakat mantığıyla mühürlenmiş egemen finansal ağ." },
+      { icon: "🧬", title: "NOOR-HEAL", desc: "Hızlı anomali tespiti ve otonom müdahale için Edge-AI biyolojik savunma katmanı." },
+    ],
+    m2y: "2029", m2t: "Hibrit Fotonik Uç", m2d: "Yerli Germanyum altyapısı ile CPO tabanlı NOOR-1 Edge fotonik hızlandırma ve İHA operasyonel menzilinde %30 artış.",
     m3y: "2035+", m3t: "NOOR-1 Kuantum Çekirdeği", m3d: "Tam optik hesaplama, sıfır termal imza, kuantum ağı.",
     contactTitle: "EGEMEN MİSYONA KATIL",
     contactSub: "Gömülü (TinyML), RF, mekanik mühendisler ve stratejik yatırımcılar — fotonik geleceği birlikte inşa edelim.",
@@ -175,7 +196,7 @@ const TRANSLATIONS = {
   },
 };
 
-const NAV_IDS = ["home", "tech", "roadmap", "contact"];
+const NAV_IDS = ["home", "tech", "ecosystem", "roadmap", "contact"];
 
 export default function Home() {
   const [lang, setLang] = useState<"EN" | "TR">("EN");
@@ -429,6 +450,26 @@ export default function Home() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      <section id="ecosystem" className="py-24 px-6 md:px-12 border-t border-primary/10 bg-[#03050A]/80 relative overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 w-[650px] h-[650px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-900/10 blur-[120px] pointer-events-none" />
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="text-center mb-14">
+            <h2 className="font-heading text-3xl md:text-5xl font-black tracking-tighter text-white mb-4 glow-text">{c.ecosystemTitle}</h2>
+            <div className="h-1 w-24 mx-auto mb-5" style={{ background: "#00F0FF" }} />
+            <p className="font-mono text-xs md:text-sm tracking-[0.25em] uppercase" style={{ color: "#00F0FF" }}>{c.ecosystemSub}</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {c.ecosystemItems.map((item, i) => (
+              <div key={item.title} className={`group border border-primary/15 bg-black/50 p-7 md:p-8 hover:border-primary/60 transition-all ${i === 4 ? "lg:col-span-2" : ""}`} style={{ boxShadow: "0 0 25px rgba(0,240,255,0.08)", backdropFilter: "blur(5px)" }}>
+                <div className="text-4xl mb-5 grayscale group-hover:grayscale-0 transition-transform group-hover:scale-110 origin-left">{item.icon}</div>
+                <h3 className="font-heading text-xl font-bold text-white mb-3 tracking-wider">{item.title}</h3>
+                <p className="text-gray-400 text-sm leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

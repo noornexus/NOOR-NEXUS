@@ -4,6 +4,10 @@
 
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
 
+## Artifacts
+
+- `artifacts/noor-nexus`: React/Vite web app for the NOOR NEXUS sovereign edge intelligence landing page. It includes EN/TR language switching, live terminal telemetry, imported manifesto video media, metrics, NOOR-1 architecture, sovereign ecosystem cards, roadmap, and contact sections.
+
 ## Stack
 
 - **Monorepo tool**: pnpm workspaces
