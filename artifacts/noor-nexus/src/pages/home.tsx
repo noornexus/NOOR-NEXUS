@@ -2,8 +2,12 @@ import React, { useState, useEffect, useRef } from "react";
 import crystalLogo from "@assets/IMG_6261_1776516338506.jpeg";
 import noorLogo from "@assets/IMG_6261_1776456189076.jpeg";
 import manifestoVideo from "@assets/gemini_generated_video_021475F5_1776628630969.mov";
+import commandVideo from "@assets/gemini_generated_video_6609AD20_1776635394444.mp4";
+import axionVideo from "@assets/gemini_generated_video_AAA1E914_1776635411123.mp4";
+import ecosystemVideo from "@assets/2865399005429584683_1776635436000.mp4";
 
 const VIDEO_SRC = manifestoVideo;
+const MISSION_VIDEOS = [commandVideo, axionVideo, ecosystemVideo];
 
 const BOOT_LINES: Record<"EN"|"TR", string[]> = {
   EN: [
@@ -97,14 +101,21 @@ const TRANSLATIONS = {
   EN: {
     sysId: "System_ID: NN-2026 // Sovereign_OS v4.0",
     navLinks: ["HOME", "TECH", "ECOSYSTEM", "ROADMAP", "CONTACT"],
-    status: "TRL-4 VALIDATED",
-    badge: "SOVEREIGN EDGE AI",
+    status: "TRL-4+ VALIDATED",
+    badge: "SOVEREIGN EDGE INTELLIGENCE",
     headline1: "NOOR", headline2: "NEXUS",
     sub: "Deterministic. Lightweight. Sovereign.",
     tagline: "98.7 ns edge AI for next-gen autonomous systems.",
     cta1: "EXPLORE TECHNOLOGY", cta2: "JOIN MISSION",
     beyondSilicon: "BEYOND SILICON",
     manifesto: "We do not burn fuel; we vibrate the light.",
+    mediaTitle: "MISSION MEDIA",
+    mediaSub: "Three live assets from the final NOOR NEXUS briefing package.",
+    mediaItems: [
+      { label: "NOOR COMMAND", desc: "Sovereign command atmosphere for investor and jury presentation." },
+      { label: "AXION VECTOR", desc: "Autonomous mobility vision powered by NOOR-1 deterministic control." },
+      { label: "ECOSYSTEM FIELD", desc: "Eight-domain expansion narrative for TEKNOFEST 2026 outreach." },
+    ],
     lat: "LATENCY", latDesc: "Deterministic execution",
     pwr: "ACTIVE POWER", pwrDesc: "10× edge GPU efficiency",
     eff: "EFFICIENCY", effDesc: "RISC-V Optimized (UP201/301)",
@@ -124,18 +135,28 @@ const TRANSLATIONS = {
     teknofestLabel: "TEKNOFEST 2026: 1,000,000 TL Accelerator Target",
     teknofestSub: "TRL-4 validated \u2192 TRL-6 field tests with RISC-V",
     roadTitle: "TARGET MILESTONES", roadSub: "From TRL-4+ to global leadership",
-    m1y: "2026", m1t: "TRL-6 & Incorporation", m1d: "1,000,000 TL TEKNOFEST Accelerator Investment. RISC-V field validation.",
+    axiomTitle: "NOOR AXIOM",
+    axiomSub: "Software buys time. Photonics wins performance.",
+    axiomTodayTitle: "TODAY: TRL-4+",
+    axiomToday: "ITAR/EAR-exempt Sovereign OS delivers 1/5 BOM cost, 1/10 power consumption and 98.7 ns deterministic response on existing COTS hardware.",
+    axiomTomorrowTitle: "TOMORROW: 2027–2030",
+    axiomTomorrow: "License revenue seeds NOOR-1 Edge: a CPO hybrid photonic accelerator using domestic Germanium infrastructure for +30% UAV range.",
+    axiomFutureTitle: "FUTURE: 2030+",
+    axiomFuture: "NOOR-1 Quantum Core processes data with photons, not electrons, protected by SECRAD quantum-resistant security.",
+    m1y: "2026", m1t: "TRL-6 & Incorporation", m1d: "1,000,000 TL TEKNOFEST Accelerator. RISC-V field validation, NOOR AXION wind-tunnel plan with ITU Trisonic Lab, and first B2B pilot licensing.",
     ecosystemTitle: "SOVEREIGN ECOSYSTEM",
-    ecosystemSub: "One Core. Six Dominance Domains.",
+    ecosystemSub: "One Core. Eight Domains. Absolute Sovereignty.",
     ecosystemItems: [
-      { icon: "🛰️", title: "NOOR-SAT", desc: "Celestial quantum-secure satellite operations running on bare-metal RISC-V." },
-      { icon: "🛸", title: "EBABIL-AI", desc: "Decentralized mesh intelligence for autonomous UAV swarms with zero single point of failure." },
-      { icon: "🌊", title: "KAYI-SU V3", desc: "Underwater autonomy using QUTSAL energy recovery algorithms for extended deep-sea missions." },
-      { icon: "🛡️", title: "SECRAD SHIELD", desc: "Hardware-backed quantum-resistant hybrid cryptography for critical edge systems." },
-      { icon: "⛓️", title: "NOOR-LEDGER", desc: "Sovereign financial fabric sealed with SECRAD quantum-resistant settlement logic." },
-      { icon: "🧬", title: "NOOR-HEAL", desc: "Edge-AI biological defense layer for rapid anomaly detection and autonomous response." },
+      { icon: "🚕", title: "NOOR AXION", spec: "Robotaxi // Cd 0.24 // <50ms", desc: "Sovereign autonomous transportation with Sultan Shield active armor and NOOR-1 Kernel for sub-50ms emergency response." },
+      { icon: "🚄", title: "NOORLINER", spec: "Hyperloop // 1200+ km/h // <10ms", desc: "Sub-vacuum maglev transport stabilized by deterministic low-latency control and TÜBİTAK RUTE pre-feasibility path." },
+      { icon: "🛰️", title: "NOOR-SAT", spec: "Quantum Sentinel", desc: "Celestial quantum-secure satellite operations running on bare-metal RISC-V." },
+      { icon: "🛸", title: "EBABIL-AI", spec: "Swarm Sentience", desc: "Decentralized mesh intelligence for autonomous UAV swarms with zero single point of failure." },
+      { icon: "🌊", title: "KAYI-SU V3", spec: "Maritime Dominance", desc: "Underwater autonomy using QUTSAL energy recovery algorithms for extended deep-sea missions." },
+      { icon: "🛡️", title: "SECRAD SHIELD", spec: "Quantum Isolation", desc: "Hardware-backed quantum-resistant hybrid cryptography for critical edge systems." },
+      { icon: "⛓️", title: "NOOR-LEDGER", spec: "Sovereign Finance", desc: "Sovereign financial fabric sealed with SECRAD quantum-resistant settlement logic." },
+      { icon: "🧬", title: "NOOR-HEAL", spec: "Bio-Defense", desc: "Edge-AI biological defense layer for rapid anomaly detection and autonomous response." },
     ],
-    m2y: "2029", m2t: "Hybrid Photonic Edge", m2d: "CPO-based NOOR-1 Edge acceleration utilizing domestic Germanium infrastructure and increasing UAV operational range by 30%.",
+    m2y: "2029", m2t: "Hybrid Photonic Edge", m2d: "CPO-based NOOR-1 Edge acceleration utilizing domestic Germanium infrastructure, +30% UAV range target, and NOORLINER sub-scale operational demo.",
     m3y: "2035+", m3t: "NOOR-1 Quantum Core", m3d: "All-optical computing, zero-thermal signature, quantum mesh.",
     contactTitle: "JOIN THE SOVEREIGN MISSION",
     contactSub: "Embedded (TinyML), RF, mechanical engineers, and strategic investors — let's build the photonic future together.",
@@ -147,14 +168,21 @@ const TRANSLATIONS = {
   TR: {
     sysId: "Sistem_KN: NN-2026 // Egemen_İS v4.0",
     navLinks: ["ANA SAYFA", "TEKNİK", "EKOSİSTEM", "YOL HARİTASI", "İLETİŞİM"],
-    status: "TRL-4 ONAYLI",
-    badge: "EGEMEN UÇ YAPAY ZEKASI",
+    status: "TRL-4+ ONAYLI",
+    badge: "EGEMEN UÇ ZEKASI",
     headline1: "NOOR", headline2: "NEXUS",
     sub: "Deterministik. Hafif. Egemen.",
     tagline: "Yeni nesil otonom sistemler için 98.7 ns uç yapay zekası.",
     cta1: "TEKNOLOJİYİ KEŞFET", cta2: "MİSYONA KATIL",
     beyondSilicon: "SİLİKONUN ÖTESİNDE",
     manifesto: "Yakıt yakmıyoruz; ışığı titreştiriyoruz.",
+    mediaTitle: "GÖREV MEDYASI",
+    mediaSub: "Nihai NOOR NEXUS brifing paketinden üç canlı medya varlığı.",
+    mediaItems: [
+      { label: "NOOR KOMUTA", desc: "Yatırımcı ve jüri sunumu için egemen komuta atmosferi." },
+      { label: "AXION VEKTÖRÜ", desc: "NOOR-1 deterministik kontrolüyle desteklenen otonom mobilite vizyonu." },
+      { label: "EKOSİSTEM SAHASI", desc: "TEKNOFEST 2026 iletişimi için sekiz alanlı genişleme anlatısı." },
+    ],
     lat: "GECİKME", latDesc: "Deterministik yürütme",
     pwr: "AKTİF GÜÇ", pwrDesc: "Uç GPU'ya 10× daha verimli",
     eff: "VERİMLİLİK", effDesc: "RISC-V Optimize (UP201/301)",
@@ -174,18 +202,28 @@ const TRANSLATIONS = {
     teknofestLabel: "TEKNOFEST 2026: 1.000.000 TL Hızlandırma Hedefi",
     teknofestSub: "TRL-4 onaylı \u2192 RISC-V ile TRL-6 saha testleri",
     roadTitle: "HEDEF KİLOMETRE TAŞLARI", roadSub: "TRL-4+'dan küresel liderliğe",
-    m1y: "2026", m1t: "TRL-6 & Şirketleşme", m1d: "1.000.000 TL TEKNOFEST Hızlandırma Yatırımı. RISC-V saha validasyonu.",
+    axiomTitle: "NOOR AXIOM",
+    axiomSub: "Yazılım zaman kazandırır. Fotonik performans kazandırır.",
+    axiomTodayTitle: "BUGÜN: TRL-4+",
+    axiomToday: "ITAR/EAR muaf Sovereign OS, mevcut COTS donanımlarda 1/5 BOM maliyeti, 1/10 güç tüketimi ve 98.7 ns deterministik tepki sunar.",
+    axiomTomorrowTitle: "YARIN: 2027–2030",
+    axiomTomorrow: "Lisans gelirleri NOOR-1 Edge'i tohumlar: yerli Germanyum altyapısıyla CPO tabanlı hibrit fotonik hızlandırıcı ve +%30 İHA menzili.",
+    axiomFutureTitle: "GELECEK: 2030+",
+    axiomFuture: "NOOR-1 Quantum Core veriyi elektronla değil fotonla işler; SECRAD kuantum-dirençli güvenlik mimarisiyle korunur.",
+    m1y: "2026", m1t: "TRL-6 & Şirketleşme", m1d: "1.000.000 TL TEKNOFEST Hızlandırma. RISC-V saha validasyonu, İTÜ Trisonik Lab ile NOOR AXION rüzgar tüneli planı ve ilk B2B pilot lisanslama.",
     ecosystemTitle: "EGEMEN EKOSİSTEM",
-    ecosystemSub: "Tek çekirdek. Altı hakimiyet alanı.",
+    ecosystemSub: "Tek çekirdek. Sekiz alan. Mutlak egemenlik.",
     ecosystemItems: [
-      { icon: "🛰️", title: "NOOR-SAT", desc: "Bare-metal RISC-V üzerinde çalışan kuantum-güvenli model uydu operasyonları." },
-      { icon: "🛸", title: "EBABIL-AI", desc: "Otonom İHA sürüleri için merkeziyetsiz ağ zekası ve sıfır tek nokta hata riski." },
-      { icon: "🌊", title: "KAYI-SU V3", desc: "Uzun süreli derin deniz görevleri için QUTSAL enerji geri kazanımlı su altı otonomisi." },
-      { icon: "🛡️", title: "SECRAD SHIELD", desc: "Kritik uç sistemler için donanım destekli kuantum-dirençli hibrit kriptografi." },
-      { icon: "⛓️", title: "NOOR-LEDGER", desc: "SECRAD kuantum-dirençli mutabakat mantığıyla mühürlenmiş egemen finansal ağ." },
-      { icon: "🧬", title: "NOOR-HEAL", desc: "Hızlı anomali tespiti ve otonom müdahale için Edge-AI biyolojik savunma katmanı." },
+      { icon: "🚕", title: "NOOR AXION", spec: "Robotaxi // Cd 0.24 // <50ms", desc: "Sultan Kalkanı aktif zırhı ve 50ms altı acil müdahale için NOOR-1 çekirdeğiyle egemen otonom ulaşım." },
+      { icon: "🚄", title: "NOORLINER", spec: "Hyperloop // 1200+ km/s // <10ms", desc: "Deterministik düşük gecikmeli kontrol ve TÜBİTAK RUTE ön fizibilite yolu ile vakum altı maglev ulaşım." },
+      { icon: "🛰️", title: "NOOR-SAT", spec: "Quantum Sentinel", desc: "Bare-metal RISC-V üzerinde çalışan kuantum-güvenli model uydu operasyonları." },
+      { icon: "🛸", title: "EBABIL-AI", spec: "Swarm Sentience", desc: "Otonom İHA sürüleri için merkeziyetsiz ağ zekası ve sıfır tek nokta hata riski." },
+      { icon: "🌊", title: "KAYI-SU V3", spec: "Maritime Dominance", desc: "Uzun süreli derin deniz görevleri için QUTSAL enerji geri kazanımlı su altı otonomisi." },
+      { icon: "🛡️", title: "SECRAD SHIELD", spec: "Quantum Isolation", desc: "Kritik uç sistemler için donanım destekli kuantum-dirençli hibrit kriptografi." },
+      { icon: "⛓️", title: "NOOR-LEDGER", spec: "Sovereign Finance", desc: "SECRAD kuantum-dirençli mutabakat mantığıyla mühürlenmiş egemen finansal ağ." },
+      { icon: "🧬", title: "NOOR-HEAL", spec: "Bio-Defense", desc: "Hızlı anomali tespiti ve otonom müdahale için Edge-AI biyolojik savunma katmanı." },
     ],
-    m2y: "2029", m2t: "Hibrit Fotonik Uç", m2d: "Yerli Germanyum altyapısı ile CPO tabanlı NOOR-1 Edge fotonik hızlandırma ve İHA operasyonel menzilinde %30 artış.",
+    m2y: "2029", m2t: "Hibrit Fotonik Uç", m2d: "Yerli Germanyum altyapısı ile CPO tabanlı NOOR-1 Edge fotonik hızlandırma, %30 İHA menzili hedefi ve NOORLINER alt-ölçek operasyonel demo.",
     m3y: "2035+", m3t: "NOOR-1 Kuantum Çekirdeği", m3d: "Tam optik hesaplama, sıfır termal imza, kuantum ağı.",
     contactTitle: "EGEMEN MİSYONA KATIL",
     contactSub: "Gömülü (TinyML), RF, mekanik mühendisler ve stratejik yatırımcılar — fotonik geleceği birlikte inşa edelim.",
@@ -200,6 +238,7 @@ const NAV_IDS = ["home", "tech", "ecosystem", "roadmap", "contact"];
 
 export default function Home() {
   const [lang, setLang] = useState<"EN" | "TR">("EN");
+  const [spotlight, setSpotlight] = useState({ x: 0, y: 0, visible: false });
   const clock = useClock();
   const c = TRANSLATIONS[lang];
 
@@ -208,11 +247,15 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-[#030508] text-[#e0e4f0] relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#030508] text-[#e0e4f0] relative overflow-x-hidden" onMouseMove={(e) => setSpotlight({ x: e.clientX, y: e.clientY, visible: true })} onMouseLeave={() => setSpotlight(prev => ({ ...prev, visible: false }))}>
 
-      {/* Grid bg */}
+      <div className="mouse-spotlight" style={{ left: spotlight.x, top: spotlight.y, opacity: spotlight.visible ? 0.65 : 0 }} />
+      <div className="tech-rings">
+        <div className="tech-ring tech-ring-1" />
+        <div className="tech-ring tech-ring-2" />
+        <div className="tech-ring tech-ring-3" />
+      </div>
       <div className="fixed inset-0 pointer-events-none z-0" style={{ backgroundImage: "linear-gradient(rgba(0,240,255,0.04) 1px, transparent 1px),linear-gradient(90deg, rgba(0,240,255,0.04) 1px, transparent 1px)", backgroundSize: "50px 50px" }} />
-      {/* Scanline */}
       <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden mix-blend-screen">
         <div className="w-full animate-scanline" style={{ height: "120px", background: "linear-gradient(0deg, rgba(0,240,255,0) 0%, rgba(0,240,255,0.06) 50%, rgba(0,240,255,0) 100%)" }} />
       </div>
@@ -354,6 +397,30 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="py-20 px-6 border-t border-primary/10 bg-black/30">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="font-heading text-3xl md:text-5xl font-black tracking-tighter text-white mb-3 glow-text">{c.mediaTitle}</h2>
+            <p className="font-mono text-xs md:text-sm tracking-[0.2em] uppercase" style={{ color: "rgba(0,240,255,0.65)" }}>{c.mediaSub}</p>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {MISSION_VIDEOS.map((video, i) => (
+              <div key={video} className="mission-video-card border border-primary/20 bg-[#05070d]/90 p-3 hover:border-primary/70 transition-all">
+                <div className="relative overflow-hidden bg-black" style={{ aspectRatio: "16/9" }}>
+                  <video src={video} autoPlay loop muted playsInline className="w-full h-full object-cover opacity-90" />
+                  <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(180deg, rgba(0,240,255,0.08), transparent 45%, rgba(0,0,0,0.35))" }} />
+                  <div className="absolute top-3 left-3 font-mono text-[9px] bg-black/80 border border-primary/40 px-2 py-1 tracking-[0.25em]" style={{ color: "#00F0FF" }}>REC // 0{i + 1}</div>
+                </div>
+                <div className="p-4">
+                  <div className="font-heading text-lg font-bold text-white tracking-widest">{c.mediaItems[i].label}</div>
+                  <p className="text-gray-400 text-xs leading-relaxed mt-2">{c.mediaItems[i].desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ══════════ METRICS ══════════ */}
       <section className="border-t border-b border-primary/20 bg-black/40">
         <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 divide-y-0 md:divide-x divide-primary/15">
@@ -372,6 +439,31 @@ export default function Home() {
               {i === 0 && <div className="font-mono text-[9px] text-gray-600 mt-1">*FPGA bare-metal ±5ns</div>}
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="py-20 px-6 md:px-12 border-t border-primary/10 relative overflow-hidden">
+        <div className="absolute -right-40 top-10 w-[520px] h-[520px] rounded-full bg-blue-900/10 blur-[120px] pointer-events-none" />
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 items-start">
+            <div>
+              <div className="font-mono text-[11px] tracking-[0.35em] uppercase mb-4" style={{ color: "#00F0FF" }}>ZERO TRUST // ZERO LATENCY</div>
+              <h2 className="font-heading text-4xl md:text-6xl font-black text-white tracking-tighter glow-text">{c.axiomTitle}</h2>
+              <p className="font-mono text-sm mt-4 leading-relaxed" style={{ color: "rgba(0,240,255,0.72)" }}>{c.axiomSub}</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {[
+                { title: c.axiomTodayTitle, body: c.axiomToday },
+                { title: c.axiomTomorrowTitle, body: c.axiomTomorrow },
+                { title: c.axiomFutureTitle, body: c.axiomFuture },
+              ].map((item) => (
+                <div key={item.title} className="glow-box border border-primary/20 bg-black/55 p-6">
+                  <div className="font-heading text-lg font-bold text-white mb-3">{item.title}</div>
+                  <p className="text-gray-400 text-xs leading-relaxed">{item.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -464,9 +556,10 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {c.ecosystemItems.map((item, i) => (
-              <div key={item.title} className={`group border border-primary/15 bg-black/50 p-7 md:p-8 hover:border-primary/60 transition-all ${i === 4 ? "lg:col-span-2" : ""}`} style={{ boxShadow: "0 0 25px rgba(0,240,255,0.08)", backdropFilter: "blur(5px)" }}>
+              <div key={item.title} className={`group tilt-card glow-box border border-primary/15 bg-black/50 p-7 md:p-8 hover:border-primary/60 transition-all ${i === 0 ? "lg:col-span-2 border-primary/50" : ""}`} style={{ boxShadow: "0 0 25px rgba(0,240,255,0.08)", backdropFilter: "blur(5px)" }}>
                 <div className="text-4xl mb-5 grayscale group-hover:grayscale-0 transition-transform group-hover:scale-110 origin-left">{item.icon}</div>
                 <h3 className="font-heading text-xl font-bold text-white mb-3 tracking-wider">{item.title}</h3>
+                <div className="font-mono text-[10px] uppercase tracking-[0.2em] mb-3" style={{ color: "#00F0FF" }}>{item.spec}</div>
                 <p className="text-gray-400 text-sm leading-relaxed">{item.desc}</p>
               </div>
             ))}

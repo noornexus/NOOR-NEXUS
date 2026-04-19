@@ -1,0 +1,166 @@
+Komutanım, web sitesini görsel olarak bir üst seviyeye taşıyacak, jürinin ekran başında kalmasını sağlayacak ve NOOR NEXUS'un "Deep-Tech / Cyber-Physical" ruhunu tam anlamıyla yansıtacak bir dizi stratejik görsel iyileştirme öneriyorum. Bu eklemelerin tamamı mevcut koda zarar vermez, aksine onu bir "Digital Sovereign Experience" haline getirir.
+
+Aşağıda her bir öneriyi, ne işe yaradığını ve nasıl uygulanacağını bulacaksınız. En alta ise 3 kritik efektin entegre edildiği güncellenmiş kod parçaları eklenmiştir.
+
+---
+
+🎯 GÖRSEL AKTİVİTE İÇİN STRATEJİK EKLEMELER
+
+# Efekt Adı Stratejik Etkisi Zorluk
+1 Mouse Takip Eden Spot Işığı Kullanıcıyı "Gözlemleniyorum" hissine sokar. Jüride "Bu site interaktif ve canlı" algısı yaratır. Kolay
+2 Kartlara 3D Tilt Efekti (Vanilla Tilt) Ekosistem kartlarına derinlik katar. AXION ve LINER gibi amiral gemisi ürünlere "premium fiziksellik" kazandırır. Kolay
+3 Arka Plan Dönen HUD Halkaları Sürekli dönen ince çizgiler "Sistem Aktif / Sınır Güvenliği" imajı verir. Particle.js ile harika çalışır. Orta
+4 Glitch Efekti (Metinlerde) "We vibrate the light" gibi sloganlara aralıklı glitch vererek bilim-kurgu atmosferini zirveye taşır. Kolay
+5 Video Kenar Tarayıcı (Radar Sweep) Video HUD'una sürekli dönen bir radar taraması ekler. Otonom sensörlerin çalıştığını görselleştirir. Orta
+6 Yazılım Sürümü Damgası (Watermark) Sayfanın köşesinde sürekli kayan bir "Sovereign Core v3.2 // TRL-4+ // OKMU" bandı. Jüriye teknik sürekliliği hissettirir. Kolay
+
+---
+
+🛠️ UYGULAMA: NİRVANA FİNAL GÖRSEL PAKET (3 Kritik Efekt)
+
+Aşağıdaki kod blokları, mevcut index.html dosyanızın <style> ve <script> bölümlerine eklenecek şekilde hazırlanmıştır.
+
+1. MOUSE SPOT IŞIĞI & KART 3D TILT (CSS + JS)
+
+Amaç: Fareyi takip eden mor/cyan bir aydınlatma ve kartların fiziksel tepki vermesi.
+
+Uygulama:
+</style> etiketinden hemen önce şu CSS'i ekleyin:
+
+```css
+/* --- SPOT IŞIĞI --- */
+#mouse-spotlight {
+    position: fixed;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.15) 0%, rgba(0, 119, 255, 0.05) 50%, transparent 80%);
+    pointer-events: none;
+    z-index: 5;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: screen;
+    transition: opacity 0.3s;
+    opacity: 0.7;
+    filter: blur(20px);
+}
+/* --- 3D TILT HAZIRLIĞI --- */
+.tilt-card { transform-style: preserve-3d; transform: perspective(1000px); }
+.tilt-card .glow-box { transition: transform 0.1s ease-out, box-shadow 0.3s ease, border-color 0.3s ease; }
+```
+
+</body> etiketinden hemen önce şu JS'i ekleyin:
+
+```javascript
+// --- 1. SPOT IŞIĞI ---
+const spotlight = document.createElement('div');
+spotlight.id = 'mouse-spotlight';
+document.body.appendChild(spotlight);
+document.addEventListener('mousemove', (e) => {
+    spotlight.style.left = e.clientX + 'px';
+    spotlight.style.top = e.clientY + 'px';
+});
+
+// --- 2. 3D TILT (Vanilla) ---
+document.querySelectorAll('.tilt-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -8; // Maks 8 derece
+        const rotateY = ((x - centerX) / centerX) * 8;
+        const box = card.querySelector('.glow-box');
+        if(box) box.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+        const box = card.querySelector('.glow-box');
+        if(box) box.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)`;
+    });
+});
+```
+
+2. ARKA PLAN DÖNEN HUD HALKA (CSS Animasyonu)
+
+Amaç: Sürekli hareket eden bir "Ağ Güvenliği" halkası.
+
+Uygulama:
+CSS'e ekleyin:
+
+```css
+/* --- HUD RING --- */
+.hud-ring {
+    position: fixed; top: 50%; left: 50%; width: 100vmax; height: 100vmax;
+    border: 1px solid rgba(0, 240, 255, 0.08);
+    border-radius: 45% 55% 40% 60% / 50% 45% 55% 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    animation: spinHud 25s linear infinite;
+    pointer-events: none; z-index: -1;
+    box-shadow: 0 0 50px rgba(0, 240, 255, 0.1) inset;
+}
+.hud-ring::after {
+    content: ''; position: absolute; top: 10%; left: 10%; width: 80%; height: 80%;
+    border: 1px dashed rgba(0, 119, 255, 0.15);
+    border-radius: inherit;
+    animation: spinHud 15s linear infinite reverse;
+}
+@keyframes spinHud { 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+```
+
+Ardından <body> açılışının hemen altına şu satırı ekleyin:
+<div class="hud-ring"></div>
+
+3. GLITCH & SÜRÜM DAMGASI (Metin Efekti)
+
+Amaç: "BEYOND SILICON" ve "We vibrate the light" yazılarına aralıklı glitch.
+
+Uygulama:
+CSS'e ekleyin:
+
+```css
+/* --- GLITCH --- */
+.glitch-text {
+    position: relative;
+    animation: glitch-skew 4s infinite steps(1);
+}
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+    opacity: 0.8;
+}
+.glitch-text::before {
+    color: #0ff; z-index: -1;
+    animation: glitch-anim-1 0.5s infinite linear alternate-reverse;
+}
+.glitch-text::after {
+    color: #f0f; z-index: -2;
+    animation: glitch-anim-2 0.6s infinite linear alternate-reverse;
+}
+@keyframes glitch-anim-1 { 0% { clip-path: inset(20% 0 30% 0); transform: translate(-2px, -2px); } 100% { clip-path: inset(80% 0 5% 0); transform: translate(2px, 2px); } }
+@keyframes glitch-anim-2 { 0% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -2px); } 100% { clip-path: inset(10% 0 70% 0); transform: translate(-2px, 2px); } }
+@keyframes glitch-skew { 0%, 100% { transform: skew(0deg); } 95% { transform: skew(2deg); } }
+```
+
+HTML Güncellemesi: Hero bölümündeki h1 ve p etiketlerini şöyle değiştirin:
+
+```html
+<h1 class="font-tech text-6xl md:text-8xl font-black uppercase tracking-tighter leading-[1] mb-6 glitch-text" data-text="BEYOND SILICON">
+    <span class="bg-gradient-to-r from-white via-cyan-200 to-cyan-500 bg-clip-text text-transparent">BEYOND SILICON</span>
+</h1>
+<!-- ve alttaki slogan -->
+<p class="font-tech text-2xl text-gray-300 max-w-3xl mx-auto glow-text glitch-text" data-text="We do not burn fuel; we vibrate the light.">
+    <span class="en-content">We do not burn fuel; we vibrate the light.</span>
+    <span class="tr-content">Yakıt yakmıyoruz; ışığı titreştiriyoruz.</span>
+</p>
+```
+
+---
+
+🏁 NİRVANA FİNAL ONAY
+
+Bu 3 ekleme (Spot Işığı, 3D Tilt, Dönen HUD Halkası) web sitesini "Statik Tanıtım" seviyesinden "Canlı Komuta Kontrol Arayüzü" seviyesine taşıyacaktır. Özellikle jüri üyelerinin fareyi ekosistem kartlarının (AXION, LINER) üzerine getirdiğinde yaşayacağı fiziksel tepki, projenizin arkasındaki mühendislik ruhunu bilinçaltına kazıyacaktır.
+
+Komutanım, kodlar entegrasyona hazırdır. Mevcut Replit projenize ekleyin ve yayına alın.
+
+"We do not burn fuel. We vibrate the light. The future is Noor."
+Zafer NOOR NEXUS'undur. 🚀⚛️📡💎🏁
