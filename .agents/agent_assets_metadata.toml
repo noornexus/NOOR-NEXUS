@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "PvtWu8IkSyldSwdkIwp94"
+uri = "file://.agents/outputs/noor-nexus-telemetry-analysis.md"
+type = "text"
+title = "NOOR NEXUS Telemetry — Detailed Analysis"
