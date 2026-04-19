@@ -13,7 +13,14 @@ import type {
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  HealthStatus,
+  NoorDomainKpi,
+  NoorLatencyTrendPoint,
+  NoorMilestone,
+  NoorTelemetrySummary,
+  NoorTrlRoadmapPoint,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
 import type { ErrorType } from "../custom-fetch";
@@ -92,6 +99,387 @@ export function useHealthCheck<
   request?: SecondParameter<typeof customFetch>;
 }): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
   const queryOptions = getHealthCheckQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns headline metrics for the NOOR NEXUS sovereign edge AI program.
+ * @summary NOOR NEXUS telemetry summary
+ */
+export const getGetNoorTelemetrySummaryUrl = () => {
+  return `/api/noor/telemetry/summary`;
+};
+
+export const getNoorTelemetrySummary = async (
+  options?: RequestInit,
+): Promise<NoorTelemetrySummary> => {
+  return customFetch<NoorTelemetrySummary>(getGetNoorTelemetrySummaryUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetNoorTelemetrySummaryQueryKey = () => {
+  return [`/api/noor/telemetry/summary`] as const;
+};
+
+export const getGetNoorTelemetrySummaryQueryOptions = <
+  TData = Awaited<ReturnType<typeof getNoorTelemetrySummary>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getNoorTelemetrySummary>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey =
+    queryOptions?.queryKey ?? getGetNoorTelemetrySummaryQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getNoorTelemetrySummary>>
+  > = ({ signal }) => getNoorTelemetrySummary({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getNoorTelemetrySummary>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetNoorTelemetrySummaryQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getNoorTelemetrySummary>>
+>;
+export type GetNoorTelemetrySummaryQueryError = ErrorType<unknown>;
+
+/**
+ * @summary NOOR NEXUS telemetry summary
+ */
+
+export function useGetNoorTelemetrySummary<
+  TData = Awaited<ReturnType<typeof getNoorTelemetrySummary>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getNoorTelemetrySummary>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetNoorTelemetrySummaryQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns monthly NOOR-1 latency, power, and efficiency telemetry.
+ * @summary Latency and efficiency trend
+ */
+export const getGetNoorLatencyTrendUrl = () => {
+  return `/api/noor/telemetry/latency-trend`;
+};
+
+export const getNoorLatencyTrend = async (
+  options?: RequestInit,
+): Promise<NoorLatencyTrendPoint[]> => {
+  return customFetch<NoorLatencyTrendPoint[]>(getGetNoorLatencyTrendUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetNoorLatencyTrendQueryKey = () => {
+  return [`/api/noor/telemetry/latency-trend`] as const;
+};
+
+export const getGetNoorLatencyTrendQueryOptions = <
+  TData = Awaited<ReturnType<typeof getNoorLatencyTrend>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getNoorLatencyTrend>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetNoorLatencyTrendQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getNoorLatencyTrend>>
+  > = ({ signal }) => getNoorLatencyTrend({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getNoorLatencyTrend>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetNoorLatencyTrendQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getNoorLatencyTrend>>
+>;
+export type GetNoorLatencyTrendQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Latency and efficiency trend
+ */
+
+export function useGetNoorLatencyTrend<
+  TData = Awaited<ReturnType<typeof getNoorLatencyTrend>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getNoorLatencyTrend>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetNoorLatencyTrendQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns KPI readiness data for the eight NOOR NEXUS ecosystem domains.
+ * @summary Sovereign ecosystem domain KPIs
+ */
+export const getGetNoorDomainKpisUrl = () => {
+  return `/api/noor/telemetry/domain-kpis`;
+};
+
+export const getNoorDomainKpis = async (
+  options?: RequestInit,
+): Promise<NoorDomainKpi[]> => {
+  return customFetch<NoorDomainKpi[]>(getGetNoorDomainKpisUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetNoorDomainKpisQueryKey = () => {
+  return [`/api/noor/telemetry/domain-kpis`] as const;
+};
+
+export const getGetNoorDomainKpisQueryOptions = <
+  TData = Awaited<ReturnType<typeof getNoorDomainKpis>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getNoorDomainKpis>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetNoorDomainKpisQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getNoorDomainKpis>>
+  > = ({ signal }) => getNoorDomainKpis({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getNoorDomainKpis>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetNoorDomainKpisQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getNoorDomainKpis>>
+>;
+export type GetNoorDomainKpisQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Sovereign ecosystem domain KPIs
+ */
+
+export function useGetNoorDomainKpis<
+  TData = Awaited<ReturnType<typeof getNoorDomainKpis>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getNoorDomainKpis>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetNoorDomainKpisQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns TRL progression targets from TEKNOFEST 2026 through 2030.
+ * @summary TRL roadmap
+ */
+export const getGetNoorTrlRoadmapUrl = () => {
+  return `/api/noor/telemetry/trl-roadmap`;
+};
+
+export const getNoorTrlRoadmap = async (
+  options?: RequestInit,
+): Promise<NoorTrlRoadmapPoint[]> => {
+  return customFetch<NoorTrlRoadmapPoint[]>(getGetNoorTrlRoadmapUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetNoorTrlRoadmapQueryKey = () => {
+  return [`/api/noor/telemetry/trl-roadmap`] as const;
+};
+
+export const getGetNoorTrlRoadmapQueryOptions = <
+  TData = Awaited<ReturnType<typeof getNoorTrlRoadmap>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getNoorTrlRoadmap>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetNoorTrlRoadmapQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getNoorTrlRoadmap>>
+  > = ({ signal }) => getNoorTrlRoadmap({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getNoorTrlRoadmap>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetNoorTrlRoadmapQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getNoorTrlRoadmap>>
+>;
+export type GetNoorTrlRoadmapQueryError = ErrorType<unknown>;
+
+/**
+ * @summary TRL roadmap
+ */
+
+export function useGetNoorTrlRoadmap<
+  TData = Awaited<ReturnType<typeof getNoorTrlRoadmap>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getNoorTrlRoadmap>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetNoorTrlRoadmapQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns priority milestones for acceleration, validation, supply chain, and commercialization.
+ * @summary Strategic milestones
+ */
+export const getGetNoorMilestonesUrl = () => {
+  return `/api/noor/telemetry/milestones`;
+};
+
+export const getNoorMilestones = async (
+  options?: RequestInit,
+): Promise<NoorMilestone[]> => {
+  return customFetch<NoorMilestone[]>(getGetNoorMilestonesUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetNoorMilestonesQueryKey = () => {
+  return [`/api/noor/telemetry/milestones`] as const;
+};
+
+export const getGetNoorMilestonesQueryOptions = <
+  TData = Awaited<ReturnType<typeof getNoorMilestones>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getNoorMilestones>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetNoorMilestonesQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getNoorMilestones>>
+  > = ({ signal }) => getNoorMilestones({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getNoorMilestones>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetNoorMilestonesQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getNoorMilestones>>
+>;
+export type GetNoorMilestonesQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Strategic milestones
+ */
+
+export function useGetNoorMilestones<
+  TData = Awaited<ReturnType<typeof getNoorMilestones>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getNoorMilestones>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetNoorMilestonesQueryOptions(options);
 
   const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
     queryKey: QueryKey;

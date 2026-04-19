@@ -1,6 +1,5 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
   description: API specification
@@ -10,6 +9,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: noorTelemetry
+    description: NOOR NEXUS telemetry dashboard operations
 paths:
   /healthz:
     get:
@@ -24,6 +25,79 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /noor/telemetry/summary:
+    get:
+      operationId: getNoorTelemetrySummary
+      tags: [noorTelemetry]
+      summary: NOOR NEXUS telemetry summary
+      description: Returns headline metrics for the NOOR NEXUS sovereign edge AI program.
+      responses:
+        "200":
+          description: Telemetry summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NoorTelemetrySummary"
+  /noor/telemetry/latency-trend:
+    get:
+      operationId: getNoorLatencyTrend
+      tags: [noorTelemetry]
+      summary: Latency and efficiency trend
+      description: Returns monthly NOOR-1 latency, power, and efficiency telemetry.
+      responses:
+        "200":
+          description: Latency trend rows
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NoorLatencyTrendPoint"
+  /noor/telemetry/domain-kpis:
+    get:
+      operationId: getNoorDomainKpis
+      tags: [noorTelemetry]
+      summary: Sovereign ecosystem domain KPIs
+      description: Returns KPI readiness data for the eight NOOR NEXUS ecosystem domains.
+      responses:
+        "200":
+          description: Domain KPI rows
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NoorDomainKpi"
+  /noor/telemetry/trl-roadmap:
+    get:
+      operationId: getNoorTrlRoadmap
+      tags: [noorTelemetry]
+      summary: TRL roadmap
+      description: Returns TRL progression targets from TEKNOFEST 2026 through 2030.
+      responses:
+        "200":
+          description: TRL roadmap rows
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NoorTrlRoadmapPoint"
+  /noor/telemetry/milestones:
+    get:
+      operationId: getNoorMilestones
+      tags: [noorTelemetry]
+      summary: Strategic milestones
+      description: Returns priority milestones for acceleration, validation, supply chain, and commercialization.
+      responses:
+        "200":
+          description: Milestone rows
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NoorMilestone"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +107,116 @@ components:
           type: string
       required:
         - status
-
+    NoorTelemetrySummary:
+      type: object
+      properties:
+        programStatus:
+          type: string
+        currentTrl:
+          type: string
+        targetTrl:
+          type: string
+        latencyNs:
+          type: number
+        powerW:
+          type: number
+        efficiencyUwMhz:
+          type: number
+        protectedDomains:
+          type: integer
+        autonomyCoveragePct:
+          type: number
+        readinessScore:
+          type: number
+        sovereignStackPct:
+          type: number
+      required:
+        - programStatus
+        - currentTrl
+        - targetTrl
+        - latencyNs
+        - powerW
+        - efficiencyUwMhz
+        - protectedDomains
+        - autonomyCoveragePct
+        - readinessScore
+        - sovereignStackPct
+    NoorLatencyTrendPoint:
+      type: object
+      properties:
+        month:
+          type: string
+        latencyNs:
+          type: number
+        powerW:
+          type: number
+        efficiencyUwMhz:
+          type: number
+        readinessScore:
+          type: number
+      required:
+        - month
+        - latencyNs
+        - powerW
+        - efficiencyUwMhz
+        - readinessScore
+    NoorDomainKpi:
+      type: object
+      properties:
+        domain:
+          type: string
+        readinessPct:
+          type: number
+        autonomyPct:
+          type: number
+        latencyBudgetMs:
+          type: number
+        strategicWeight:
+          type: number
+        signal:
+          type: string
+      required:
+        - domain
+        - readinessPct
+        - autonomyPct
+        - latencyBudgetMs
+        - strategicWeight
+        - signal
+    NoorTrlRoadmapPoint:
+      type: object
+      properties:
+        year:
+          type: string
+        trl:
+          type: number
+        target:
+          type: string
+        capitalNeedMtl:
+          type: number
+        validationAssets:
+          type: integer
+      required:
+        - year
+        - trl
+        - target
+        - capitalNeedMtl
+        - validationAssets
+    NoorMilestone:
+      type: object
+      properties:
+        quarter:
+          type: string
+        objective:
+          type: string
+        owner:
+          type: string
+        status:
+          type: string
+        confidencePct:
+          type: number
+      required:
+        - quarter
+        - objective
+        - owner
+        - status
+        - confidencePct

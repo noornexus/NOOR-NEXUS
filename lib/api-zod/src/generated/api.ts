@@ -14,3 +14,81 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Returns headline metrics for the NOOR NEXUS sovereign edge AI program.
+ * @summary NOOR NEXUS telemetry summary
+ */
+export const GetNoorTelemetrySummaryResponse = zod.object({
+  programStatus: zod.string(),
+  currentTrl: zod.string(),
+  targetTrl: zod.string(),
+  latencyNs: zod.number(),
+  powerW: zod.number(),
+  efficiencyUwMhz: zod.number(),
+  protectedDomains: zod.number(),
+  autonomyCoveragePct: zod.number(),
+  readinessScore: zod.number(),
+  sovereignStackPct: zod.number(),
+});
+
+/**
+ * Returns monthly NOOR-1 latency, power, and efficiency telemetry.
+ * @summary Latency and efficiency trend
+ */
+export const GetNoorLatencyTrendResponseItem = zod.object({
+  month: zod.string(),
+  latencyNs: zod.number(),
+  powerW: zod.number(),
+  efficiencyUwMhz: zod.number(),
+  readinessScore: zod.number(),
+});
+export const GetNoorLatencyTrendResponse = zod.array(
+  GetNoorLatencyTrendResponseItem,
+);
+
+/**
+ * Returns KPI readiness data for the eight NOOR NEXUS ecosystem domains.
+ * @summary Sovereign ecosystem domain KPIs
+ */
+export const GetNoorDomainKpisResponseItem = zod.object({
+  domain: zod.string(),
+  readinessPct: zod.number(),
+  autonomyPct: zod.number(),
+  latencyBudgetMs: zod.number(),
+  strategicWeight: zod.number(),
+  signal: zod.string(),
+});
+export const GetNoorDomainKpisResponse = zod.array(
+  GetNoorDomainKpisResponseItem,
+);
+
+/**
+ * Returns TRL progression targets from TEKNOFEST 2026 through 2030.
+ * @summary TRL roadmap
+ */
+export const GetNoorTrlRoadmapResponseItem = zod.object({
+  year: zod.string(),
+  trl: zod.number(),
+  target: zod.string(),
+  capitalNeedMtl: zod.number(),
+  validationAssets: zod.number(),
+});
+export const GetNoorTrlRoadmapResponse = zod.array(
+  GetNoorTrlRoadmapResponseItem,
+);
+
+/**
+ * Returns priority milestones for acceleration, validation, supply chain, and commercialization.
+ * @summary Strategic milestones
+ */
+export const GetNoorMilestonesResponseItem = zod.object({
+  quarter: zod.string(),
+  objective: zod.string(),
+  owner: zod.string(),
+  status: zod.string(),
+  confidencePct: zod.number(),
+});
+export const GetNoorMilestonesResponse = zod.array(
+  GetNoorMilestonesResponseItem,
+);

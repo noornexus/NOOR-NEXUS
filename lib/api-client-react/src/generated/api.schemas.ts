@@ -8,3 +8,49 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface NoorTelemetrySummary {
+  programStatus: string;
+  currentTrl: string;
+  targetTrl: string;
+  latencyNs: number;
+  powerW: number;
+  efficiencyUwMhz: number;
+  protectedDomains: number;
+  autonomyCoveragePct: number;
+  readinessScore: number;
+  sovereignStackPct: number;
+}
+
+export interface NoorLatencyTrendPoint {
+  month: string;
+  latencyNs: number;
+  powerW: number;
+  efficiencyUwMhz: number;
+  readinessScore: number;
+}
+
+export interface NoorDomainKpi {
+  domain: string;
+  readinessPct: number;
+  autonomyPct: number;
+  latencyBudgetMs: number;
+  strategicWeight: number;
+  signal: string;
+}
+
+export interface NoorTrlRoadmapPoint {
+  year: string;
+  trl: number;
+  target: string;
+  capitalNeedMtl: number;
+  validationAssets: number;
+}
+
+export interface NoorMilestone {
+  quarter: string;
+  objective: string;
+  owner: string;
+  status: string;
+  confidencePct: number;
+}

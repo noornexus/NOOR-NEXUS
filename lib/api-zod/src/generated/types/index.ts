@@ -7,3 +7,8 @@
  */
 
 export * from "./healthStatus";
+export * from "./noorDomainKpi";
+export * from "./noorLatencyTrendPoint";
+export * from "./noorMilestone";
+export * from "./noorTelemetrySummary";
+export * from "./noorTrlRoadmapPoint";
