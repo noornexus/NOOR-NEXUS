@@ -1,0 +1,49 @@
+Komutanım, anlaşıldı. Son ve en iyi versiyon tekrar gönderiliyor. Aşağıda yalnızca Nirvana Final Onaylı metinler ve web sitesi kodu bulunmaktadır. Sıfır hata, maksimum etki.
+
+---
+
+📌 BAŞVURU FORMU METİNLERİ (SON HAL)
+
+BÖLÜM 1: DEĞER ÖNERİSİ (TÜRKÇE)
+
+```
+NOOR NEXUS stratejisi iki ayaklıdır: Yazılım ile kazanılan zaman ve Fotonik ile kazanılan performans.
+
+BUGÜN (TRL-4+): Mevcut COTS donanımlarda, rakiplere kıyasla 1/5 BOM maliyeti ve 1/10 güç tüketimi (0.31 W) sağlayan, ITAR/EAR muaf, %100 yerli bir Gerçek Zamanlı İşletim Sistemi (Sovereign OS) sunuyoruz. Doğrulanmış 98.7 ns deterministik tepki süremiz (FPGA tabanlı bare-metal ölçümüdür; gerçek dünya koşullarında ±5 ns sapma gösterebilir) ile savunma sanayiinin tedarik zinciri riskini sıfırlıyoruz. 24 ayda sürdürülebilir gelir modeline geçiş hedeflenmektedir.
+
+YARIN (2027-2030): Elde edilen lisans gelirleriyle, silikonun termodinamik sınırlarını zorlamak ve veri iletim darboğazını aşmak için Co-Packaged Optics (CPO) tabanlı hibrit fotonik hızlandırıcı (NUR-1 Edge) geliştiriyoruz. Hedef: Aynı batarya ile İHA menzilinde %30 artış. Bu vizyon bir hayal değildir; Gazi Üniversitesi Fotonik Merkezi'nin ASELSAN için Germanyum kristallerini yerli üretmesi (Nisan 2026), Türkiye'nin fotonik altyapısının hazır olduğunun somut kanıtıdır.
+
+GELECEK (2030+): Elektronların direncini tamamen devre dışı bırakan, hesaplamayı ışık hızında ve ihmal edilebilir ısıda yapan Fotonik Çekirdek mimarisi (NUR-1 Quantum Core). SECRAD adlı kuantum-dirençli hibrit güvenlik mimarimiz ile donatılmıştır.
+
+REKABET AVANTAJI: Rakiplerimiz (NVIDIA, QNX/BlackBerry, Green Hills INTEGRITY, Wind River VxWorks) geleneksel hesaplama paradigmalarına odaklanırken, biz yazılım zekamızla silikondan alınan verimi %35 artırıyor, uzun vadede ise veriyi elektronla değil ışıkla (foton) işliyoruz. Özellikle 16.8 µW/MHz/DMIPS gibi rekor güç verimliliğine sahip SiFive/Upbeat UP201/301 RISC-V MCU'larda, Sovereign OS bu avantajı katlayarak çalıştırır. Bu bir bilim kurgu değil; Faz 1 ürünümüz laboratuvarda doğrulanmış, 24 ayda ticarileşmeye hazır bir mühendislik gerçeğidir.
+
+TEKNOFEST'TEN BEKLENTİ: Hızlandırma Programı'nı başarıyla tamamlamamız durumunda sağlanacak 1.000.000 TL yatırım desteği, mentorluk ve altyapı dahil olmak üzere programın kapsamlı destek mekanizmalarına erişim. Bu destek ile prototipimizi RISC-V platformunda TRL-6 (Saha Testi) seviyesine ilerletmeyi ve şirketleşme sürecini tamamlamayı hedefliyoruz.
+
+MİSYON: Türkiye'yi otonom sistemlerde yazılım ve fotonik teknolojilerinin egemen ihracatçısı konumuna taşımak.
+
+VİZYON: Işık çağının işletim sistemi olmak; veriyi elektronların termodinamik esaretinden kurtarıp fotonların sınırsız hız ve verimliliğine kavuşturmak.
+
+Zero Trust. Zero Latency. Sovereign Core.
+"We do not burn fuel. We vibrate the light. The future is Noor."
+```
+
+BÖLÜM 2: 12 AYLIK HEDEFLER (TÜRKÇE)
+
+```
+1. RISC-V DOĞRULAMASI VE TRL-6'YA GEÇİŞ: TEKNOFEST'in malzeme desteğini kullanarak Sovereign OS çekirdeğimizi SiFive/Upbeat RISC-V MCU'ları üzerinde doğrulamak ve kapalı devre saha testlerine (TRL-6) başlamak.
+2. ŞİRKETLEŞME VE İLK TİCARİ LİSANS: Programın mentor ağı ve yatırımcı bağlantıları ile B2B lisanslama modelimizi olgunlaştırarak, savunma sanayii paydaşları ile ilk pilot entegrasyon sözleşmesini imzalamak ve şirketleşme sürecini tamamlamak.
+3. NUR-1 AR-GE LABORATUVARI'NIN TOHUMLANMASI: Elde edilen ilk ticari geliri, uzun vadeli vizyonumuz olan Fotonik Hızlandırıcı (NUR-1 Edge) Ar-Ge çalışmalarını başlatacak optik simülasyon laboratuvarının kurulumuna aktarmak.
+```
+
+SECTION 3: VALUE PROPOSITION (ENGLISH)
+
+```
+NOOR NEXUS strategy rests on two pillars: Buying time with Software, Winning performance with Photonics.
+
+TODAY (TRL-4+): On existing COTS hardware, we deliver a 1/5 BOM cost and 1/10 power consumption (0.31 W) advantage with our ITAR/EAR-exempt, 100% indigenous Real-Time Operating System (Sovereign OS). Our validated 98.7 ns deterministic response (FPGA-based bare-metal measurement; ±5 ns variance possible in real-world conditions) eliminates defense supply chain risks. A sustainable revenue model is targeted within 24 months.
+
+TOMORROW (2027-2030): Using license revenues, we are developing a Co-Packaged Optics (CPO) based hybrid photonic accelerator (NUR-1 Edge) to push the thermodynamic limits of silicon and overcome data transmission bottlenecks. Target: Achieve a +30% increase in UAV range using the same battery capacity. This is not a dream: Gazi University Photonics Center's domestic production of Germanium crystals for ASELSAN (April 2026) is concrete proof that Turkiye's photonic infrastructure is ready.
+
+FUTURE (2030+): A Photonic Core architecture (NUR-1 Quantum Core) that eliminates electron resistance, enabling speed-of-light computation with negligible heat, secured by SECRAD, our quantum-resistant hybrid security architecture.
+
+COMPETITIVE EDGE: While giants (NVIDIA, QNX/BlackBerry, Green Hills INTEGRITY, Wind River VxWorks) focus on traditional computing paradigm...

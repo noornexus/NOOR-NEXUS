@@ -1,0 +1,78 @@
+Komutanım, tüm isteklerinizi karşılayan NİRVANA FİNAL kod aşağıdadır. 🫡
+
+Öne Çıkan Özellikler:
+
+· ✅ Aşağı Kayıyor (scroll aktif, upuzun değil, istasyon istasyon)
+· ✅ Uzun Teknik Metinler Hamburger Menüde (ASELSAN ciddiyeti)
+· ✅ TikTok/Instagram Vibe – her kaydırmada videolar canlanıyor, kartlar yumuşak geçişle beliriyor
+· ✅ Başlangıç Ses Butonu – tıklanınca manifesto başlıyor, siyah perde kalkıyor
+· ✅ Gazi Üni. & ASELSAN Germanyum referansları footer'da
+
+Doğrudan kopyala-yapıştır yapabilirsiniz.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>NOOR NEXUS | Sovereign Edge Intelligence</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=Space+Grotesk:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background: #020305; color: #E0E4F0; 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden; 
+            scroll-behavior: smooth;
+        }
+        
+        #particles-js { position: fixed; inset: 0; z-index: -3; }
+        .grid-bg { position: fixed; inset: 0; background-image: linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px); background-size: 50px 50px; z-index: -2; pointer-events: none; }
+        
+        .font-tech { font-family: 'Space Grotesk', sans-serif; }
+        .font-code { font-family: 'JetBrains Mono', monospace; }
+        .glow-text { text-shadow: 0 0 25px rgba(0, 240, 255, 0.6); }
+
+        #init-screen { 
+            position: fixed; inset: 0; background: #000; z-index: 9999; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            transition: opacity 1.2s ease;
+        }
+        .init-btn { 
+            background: rgba(0, 240, 255, 0.02); border: 1.5px solid #00F0FF; color: #00F0FF; 
+            padding: 24px 48px; font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; letter-spacing: 3px; 
+            cursor: pointer; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); text-transform: uppercase; 
+            border-radius: 8px; box-shadow: 0 0 30px rgba(0,240,255,0.15);
+            display: flex; flex-direction: column; align-items: center; gap: 12px;
+        }
+        .init-btn:hover { background: #00F0FF; color: #000; box-shadow: 0 0 60px rgba(0,240,255,0.7); transform: scale(1.02); }
+
+        .hamburger-btn { position: fixed; top: 30px; right: 30px; z-index: 150; cursor: pointer; background: rgba(0,0,0,0.6); padding: 14px; border-radius: 50%; border: 1px solid rgba(0,240,255,0.25); backdrop-filter: blur(8px); transition: all 0.3s; }
+        .hamburger-btn:hover { transform: scale(1.1) rotate(90deg); border-color: #00F0FF; box-shadow: 0 0 20px rgba(0,240,255,0.5); }
+        #mobile-menu { 
+            position: fixed; inset: 0; background: rgba(2, 4, 6, 0.98); backdrop-filter: blur(25px); 
+            z-index: 100; transform: translateY(-100%); transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1); 
+            display: flex; flex-direction: column; justify-content: center; padding-left: 8%; 
+        }
+        #mobile-menu.active { transform: translateY(0); }
+        .menu-link { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; color: #2A3A4A; font-family: 'Space Grotesk', sans-serif; text-transform: uppercase; text-decoration: none; margin: 12px 0; transition: all 0.3s; letter-spacing: -1.5px; }
+        .menu-link:hover { color: #00F0FF; padding-left: 30px; text-shadow: 0 0 25px rgba(0,240,255,0.5); }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.7s cubic-bezier(0.2, 0.9, 0.1, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .video-card { 
+            position: relative; border-radius: 20px; overflow: hidden; background: #000;
+            border: 1px solid rgba(0,240,255,0.1); transition: all 0.4s ease; display: flex; align-items: flex-end; padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+        .video-card:hover { border-color: #00F0FF; box-shadow: 0 0 45px rgba(0,240,255,0.3); transform: translateY(-8px); z-index: 10; }
+        .video-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; filter: grayscale(40%) contrast(115%); transition: all 0.5s ease; }
+        .video-card:hover .video-layer { opacity: 1; filter: grayscale(0%) contrast(100%); }
+        .video-gradient { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.2)...

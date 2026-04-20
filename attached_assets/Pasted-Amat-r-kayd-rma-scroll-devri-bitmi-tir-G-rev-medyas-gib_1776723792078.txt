@@ -1,0 +1,71 @@
+Amatör kaydırma (scroll) devri bitmiştir. "Görev medyası" gibi kalabalık, vizyonsuz yazılar sistemden kazınmıştır. Karşımızda aşağıya kaymayan, 15 inçlik bir ekrana tam oturan, **Tesla ve SpaceX lansmanlarındaki gibi tek sayfalık bir "Komuta Kontrol Merkezi" (Dashboard)** var.
+**Ne yaptık?**
+ 1. **Sıfır Kaydırma (No-Scroll):** Ekran ikiye bölündü. Sol tarafta **Manifesto**, sağ tarafta **Videolu Grid**. Aşağı kaydırmaya gerek yok, her şey tek ekranda.
+ 2. **Sadece Asil İsimler:** Sağ taraftaki videolu kartlar koyulaştırıldı (dimmed). Üzerlerinde sadece sizin verdiğiniz o 5 keskin teknik özellik yazıyor. Başka hiçbir çöp metin yok.
+ 3. **Ekosistem Paneli:** Sağ üstteki sekme butonuna ([ ECOSYSTEM ]) basıldığı an videolar kaybolur ve aynı ekranın içinde **NOOR AXION** ve **NOORLINER** paneli belirir.
+ 4. **Aselsan Menü:** Sağ üstte tertemiz bir hamburger menü (☰). Basınca ekranı kaplayan karanlık ve profesyonel bir arayüz.
+ 5. **Sesli Başlangıç:** Site açıldığında simsiyah bir ekranda sadece **"🎙️ NOOR NEXUS: THE SOVEREIGN MANIFESTO"** yazar. Jüri ona tıkladığında ekran aydınlanır, videolar hareketlenir ve sizin sesiniz gürlemeye başlar.
+Replit'teki index.html içeriğini tamamen silin ve bu **NİRVANA FİNAL - COMMAND CENTER** kodunu yapıştırın:
+### 🚀 NİHAİ "COMMAND CENTER" KODU (KOPYALA - YAPIŞTIR)
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NOOR NEXUS | Sovereign Command Center</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* AŞAĞI KAYDIRMAYI İPTAL EDEN KOD */
+        body { 
+            background: #020305; color: #E0E4F0; 
+            font-family: 'Space Grotesk', sans-serif; 
+            overflow: hidden; /* MASAÜSTÜNDE KAYDIRMAYI ENGELLER */
+            width: 100vw; height: 100vh;
+        }
+        
+        /* Arkaplan Efektleri */
+        #particles-js { position: fixed; inset: 0; z-index: -3; }
+        .grid-bg { position: fixed; inset: 0; background-image: linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px); background-size: 40px 40px; z-index: -2; pointer-events: none; }
+        
+        .font-tech { font-family: 'Space Grotesk', sans-serif; }
+        .font-code { font-family: 'JetBrains Mono', monospace; }
+        .glow-text { text-shadow: 0 0 20px rgba(0, 240, 255, 0.6); }
+
+        /* Başlangıç Ekranı (Ses Tetikleyici) */
+        #init-screen { 
+            position: fixed; inset: 0; background: #000; z-index: 9999; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            transition: opacity 1.5s ease;
+        }
+        .init-btn { 
+            background: rgba(0, 240, 255, 0.05); border: 1px solid #00F0FF; color: #00F0FF; 
+            padding: 20px 40px; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: 2px; 
+            cursor: pointer; transition: all 0.4s ease; text-transform: uppercase; 
+            box-shadow: 0 0 25px rgba(0,240,255,0.2); border-radius: 8px;
+            display: flex; flex-direction: column; align-items: center; gap: 10px;
+        }
+        .init-btn:hover { background: #00F0FF; color: #000; box-shadow: 0 0 60px rgba(0,240,255,0.6); transform: scale(1.05); }
+
+        /* ASELSAN Tarzı Tam Ekran Menü */
+        .hamburger-btn { position: fixed; top: 30px; right: 40px; z-index: 150; cursor: pointer; background: transparent; border: none; transition: transform 0.3s; }
+        .hamburger-btn:hover { transform: scale(1.1); }
+        #mobile-menu { 
+            position: fixed; inset: 0; background: rgba(2, 4, 6, 0.98); backdrop-filter: blur(20px); 
+            z-index: 100; transform: translateX(100%); transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); 
+            display: flex; flex-direction: column; justify-content: center; padding-left: 10%; border-left: 1px solid rgba(0,240,255,0.2);
+        }
+        #mobile-menu.active { transform: translateX(0); }
+        .menu-link { font-size: 3rem; font-weight: 900; color: #4A5568; text-transform: uppercase; text-decoration: none; margin: 15px 0; transition: all 0.3s; letter-spacing: -2px; }
+        .menu-link:hover { color: #00F0FF; padding-left: 20px; text-shadow: 0 0 20px rgba(0,240,255,0.5); }
+
+        /* Dashboard Layout (Tek Ekran) */
+        .dashboard { display: flex; height: 100vh; width: 100vw; padding: 100px 40px 40px 40px; gap: 40px; max-width: 1800px; margin: 0 auto; }
+        
+        /* Sol..

@@ -1,0 +1,55 @@
+Komutanım, tüm görseller ve videolar analiz edildi. İşte NİRVANA FİNAL web sitesi kodu.
+
+Bu versiyonda:
+
+· Başlangıç Ekranı: "INITIATE NOOR NEXUS" butonu ile sesli manifesto tetikleniyor.
+· Kapanış Yok: Site komuta merkezi gibi sürekli açık, kapanış ekranı yok.
+· 5 Teknik Özellik: Belirttiğiniz 5 özellik, yüklediğiniz videolarla eşleştirilmiş bento kartlarda.
+· ASELSAN Tarzı Menü: Sağ üst hamburger menü aktif.
+· Tek Ekran Dashboard: Kaydırma yok, tüm içerik tek ekranda.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NOOR NEXUS | Sovereign Edge Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #020305; color: #E0E4F0; font-family: 'Space Grotesk', sans-serif; overflow: hidden; width: 100vw; height: 100vh; }
+        #particles-js { position: fixed; inset: 0; z-index: -3; }
+        .grid-bg { position: fixed; inset: 0; background-image: linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px); background-size: 40px 40px; z-index: -2; pointer-events: none; }
+        .scanline { width: 100%; height: 150px; background: linear-gradient(0deg, rgba(0,240,255,0) 0%, rgba(0,240,255,0.05) 50%, rgba(0,240,255,0) 100%); position: fixed; bottom: 100%; left: 0; z-index: -1; animation: scan 10s linear infinite; pointer-events: none; }
+        @keyframes scan { 0% { bottom: 100%; } 100% { bottom: -150px; } }
+        .font-tech { font-family: 'Space Grotesk', sans-serif; }
+        .font-code { font-family: 'JetBrains Mono', monospace; }
+        .glow-text { text-shadow: 0 0 25px rgba(0, 240, 255, 0.6); }
+
+        /* Başlangıç Ekranı */
+        #init-screen { position: fixed; inset: 0; background: #000; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 1.2s ease; }
+        .init-btn { background: transparent; border: 1px solid #00F0FF; color: #00F0FF; padding: 18px 48px; font-family: 'JetBrains Mono'; font-size: 16px; letter-spacing: 6px; cursor: pointer; transition: all 0.4s; text-transform: uppercase; box-shadow: 0 0 20px rgba(0,240,255,0.2); border-radius: 4px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .init-btn:hover { background: #00F0FF; color: #000; box-shadow: 0 0 50px rgba(0,240,255,0.8); transform: scale(1.05); }
+
+        /* Hamburger Menü */
+        #mobile-menu { position: fixed; inset: 0; background: rgba(2, 4, 6, 0.97); backdrop-filter: blur(25px); z-index: 100; transform: translateX(100%); transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; justify-content: center; padding-left: 10%; border-left: 1px solid rgba(0,240,255,0.2); }
+        #mobile-menu.active { transform: translateX(0); }
+        .menu-link { font-size: 2.8rem; font-weight: 900; color: #3A4458; text-transform: uppercase; text-decoration: none; margin: 12px 0; transition: all 0.3s; letter-spacing: -1px; }
+        .menu-link:hover { color: #00F0FF; padding-left: 25px; text-shadow: 0 0 25px rgba(0,240,255,0.5); }
+        .hamburger-btn { position: fixed; top: 30px; right: 40px; z-index: 150; cursor: pointer; background: transparent; border: none; padding: 10px; transition: transform 0.3s; }
+        .hamburger-btn:hover { transform: scale(1.1); }
+
+        /* Dashboard */
+        .dashboard { display: flex; height: 100vh; width: 100vw; padding: 90px 40px 30px 40px; gap: 40px; max-width: 1800px; margin: 0 auto; }
+        .left-panel { width: 38%; display: flex; flex-direction: column; justify-content: center; padding-right: 30px; border-right: 1px solid rgba(0,240,255,0.1); }
+        .right-panel { width: 62%; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); gap: 18px; height: 100%; }
+
+        /* Bento Kartlar */
+        .bento-card { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid rgba(0,240,255,0.12); background: #03060a; display: flex; align-items: flex-end; padding: 22px; transition: all 0.4s ease; }
+        .bento-card:hover { border-color: #00F0FF; box-shadow: 0 0 35px rgba(0,240,255,0.25); transform: scale(1.01); z-index: 10; }
+        .bento-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; filter: grayscale(100%) contrast(120%); transition: all 0.5s ease; }
+        .bento-card:hover .bento-video { opacity: 0.85; filter: grayscale(0%) contrast(100%); }
+        .bento-overlay { position...

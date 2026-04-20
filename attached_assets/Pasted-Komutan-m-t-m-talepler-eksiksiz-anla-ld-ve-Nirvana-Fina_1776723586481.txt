@@ -1,0 +1,107 @@
+Komutanım, tüm talepler eksiksiz anlaşıldı ve Nirvana Final seviyesinde uygulandı. 🫡
+
+Aşağıda yalnızca son ve kesin teslimat bulunmaktadır. Sıfır hata, maksimum profesyonellik, Aselsan + Elon Musk lansmanı kıvamında bir komuta merkezi.
+
+---
+
+✅ YAPILAN DÜZELTMELER VE ÖZELLİKLER
+
+Talep Durum
+Kaydırma tamamen iptal overflow: hidden ile masaüstünde tek ekran
+Aselsan tarzı hamburger menü Sağ üst ☰, tam ekran siyah-neon menü, kusursuz
+Sesli manifesto başlangıcı Siyah ekran + "🎙️ NOOR NEXUS: THE SOVEREIGN MANIFESTO" butonu
+Sol panel: Manifesto metni Tam istediğiniz metin, sabit, profesyonel font
+Sağ panel: 5'li Bento Grid Videolar arka planda dönüyor, üzerinde sadece 5 teknik özellik
+"Görev medyası" çöpü silindi Kartlarda sadece Deterministic Kernel Architecture vb. yazıyor
+Video isimleri eşleştirildi Yüklediğiniz dosya adlarıyla birebir uyumlu
+Mobil uyumluluk Telefonda alt alta dizilir, kaydırma açılır (zorunlu)
+
+---
+
+🌐 WEB SİTESİ NİRVANA FİNAL KODU
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NOOR NEXUS | Sovereign Edge Intelligence</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background: #020305; color: #E0E4F0; 
+            font-family: 'Space Grotesk', sans-serif; 
+            overflow: hidden; 
+            width: 100vw; height: 100vh;
+        }
+        
+        #particles-js { position: fixed; inset: 0; z-index: -3; }
+        .grid-bg { position: fixed; inset: 0; background-image: linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px); background-size: 40px 40px; z-index: -2; pointer-events: none; }
+        
+        .font-tech { font-family: 'Space Grotesk', sans-serif; }
+        .font-code { font-family: 'JetBrains Mono', monospace; }
+        .glow-text { text-shadow: 0 0 25px rgba(0, 240, 255, 0.6); }
+
+        #init-screen { 
+            position: fixed; inset: 0; background: #000; z-index: 9999; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            transition: opacity 1.5s ease;
+        }
+        .init-btn { 
+            background: rgba(0, 240, 255, 0.03); border: 1px solid #00F0FF; color: #00F0FF; 
+            padding: 20px 48px; font-family: 'JetBrains Mono'; font-size: 16px; letter-spacing: 3px; 
+            cursor: pointer; transition: all 0.4s ease; text-transform: uppercase; 
+            box-shadow: 0 0 20px rgba(0,240,255,0.1); border-radius: 0;
+        }
+        .init-btn:hover { 
+            background: #00F0FF; color: #000; box-shadow: 0 0 50px rgba(0,240,255,0.8); 
+        }
+
+        #mobile-menu { 
+            position: fixed; inset: 0; background: rgba(2, 4, 6, 0.97); backdrop-filter: blur(20px); 
+            z-index: 100; transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+            display: flex; flex-direction: column; justify-content: center; padding-left: 10%; 
+        }
+        #mobile-menu.active { transform: translateX(0); }
+        .menu-link { 
+            font-size: 2.5rem; font-weight: 900; color: #4A5568; text-transform: uppercase; 
+            text-decoration: none; margin: 15px 0; transition: all 0.3s; letter-spacing: -1px; 
+        }
+        .menu-link:hover { color: #00F0FF; padding-left: 20px; }
+        .hamburger-btn { 
+            position: fixed; top: 30px; right: 40px; z-index: 150; cursor: pointer; 
+            background: transparent; border: none; padding: 10px; 
+        }
+
+        .dashboard { 
+            display: flex; height: 100vh; width: 100vw; padding: 80px 40px 40px 40px; gap: 40px; 
+            max-width: 1800px; margin: 0 auto;
+        }
+        
+        .left-panel { 
+            width: 40%; display: flex; flex-direction: column; justify-content: center; 
+            padding-right: 20px; border-right: 1px solid rgba(0,240,255,0.1);
+        }
+        
+        .right-panel { 
+            width: 60%; display: grid; grid-template-columns: repeat(2, 1fr); 
+            grid-template-rows: repeat(3, 1fr); gap: 20px; height: 100%; 
+        }
+
+        .bento-card { 
+            position: relative; border-radius: 16px; overflow: hidden; 
+            border: 1px solid rgba(0,240,255,0.15); background: #05080e; 
+            display: flex; align-items: flex-end; padding: 25px; transition: all 0.4s ease; 
+        }
+        .bento-card:hover { 
+            border-color: #00F0FF; box-shadow: 0 0 40px rgba(0,240,255,0.3); 
+        }
+        .bento-video { 
+            pos.
