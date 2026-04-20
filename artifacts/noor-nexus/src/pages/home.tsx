@@ -16,8 +16,9 @@ const BOOT_LINES: Record<"EN"|"TR", string[]> = {
     "> Latency: 98.7 ns (Deterministic) | Jitter: <5ms",
     "> Power Draw: 0.31W | Thermal Delta: +2.4°C",
     "> RISC-V Optimized | 16.8 µW/MHz/DMIPS",
+    "> NOOR-QUAD 'PARS': ONLINE | EOD & Terrain AI",
+    "> NOOR-EW 'SHIELD': ONLINE | Spectrum Dominance",
     "> Target: TEKNOFEST 1.000.000 TL Accelerator",
-    "> Connection to Gazi Univ Photonics: STABLE",
     "> Sovereign Core: ONLINE",
   ],
   TR: [
@@ -26,8 +27,9 @@ const BOOT_LINES: Record<"EN"|"TR", string[]> = {
     "> Gecikme: 98.7 ns (Deterministik) | Sapma: <5ms",
     "> Güç Tüketimi: 0.31W | Isıl Artış: +2.4°C",
     "> RISC-V Optimize | 16.8 µW/MHz/DMIPS",
+    "> NOOR-QUAD 'PARS': ÇEVRİMİÇİ | EOD & Arazi Zekası",
+    "> NOOR-EW 'SHIELD': ÇEVRİMİÇİ | Spektrum Egemenliği",
     "> Hedef: TEKNOFEST 1.000.000 TL Hızlandırıcı",
-    "> Gazi Üni. Fotonik Bağlantısı: KARARLI",
     "> Egemen Çekirdek: ÇEVRİMİÇİ",
   ],
 };
@@ -147,14 +149,14 @@ const TRANSLATIONS = {
     ecosystemTitle: "SOVEREIGN ECOSYSTEM",
     ecosystemSub: "One Core. Eight Domains. Absolute Sovereignty.",
     ecosystemItems: [
-      { icon: "🚕", title: "NOOR AXION", spec: "Robotaxi // Cd 0.24 // <50ms", desc: "Sovereign autonomous transportation with Sultan Shield active armor and NOOR-1 Kernel for sub-50ms emergency response." },
-      { icon: "🚄", title: "NOORLINER", spec: "Hyperloop // 1200+ km/h // <10ms", desc: "Sub-vacuum maglev transport stabilized by deterministic low-latency control and TÜBİTAK RUTE pre-feasibility path." },
+      { icon: "🐾", title: 'NOOR-QUAD "PARS"', spec: "Quadruped // 98.7ns // EOD", desc: "Quadrupedal autonomous sentry. Real-time terrain adaptation and explosive ordnance disposal (EOD) intelligence powered by 98.7ns deterministic edge compute." },
+      { icon: "📡", title: 'NOOR-EW "SHIELD"', spec: "Elec. Warfare // ns-class // AI-Driven", desc: "AI-driven Electronic Warfare. Sovereign signal dominance and stand-off jamming in contested electromagnetic environments — processed at the edge in nanoseconds." },
       { icon: "🛰️", title: "NOOR-SAT", spec: "Quantum Sentinel", desc: "Celestial quantum-secure satellite operations running on bare-metal RISC-V." },
       { icon: "🛸", title: "EBABIL-AI", spec: "Swarm Sentience", desc: "Decentralized mesh intelligence for autonomous UAV swarms with zero single point of failure." },
       { icon: "🌊", title: "KAYI-SU V3", spec: "Maritime Dominance", desc: "Underwater autonomy using QUTSAL energy recovery algorithms for extended deep-sea missions." },
-      { icon: "🛡️", title: "SECRAD SHIELD", spec: "Quantum Isolation", desc: "Hardware-backed quantum-resistant hybrid cryptography for critical edge systems." },
+      { icon: "🚄", title: "NOOR LINER", spec: "Hyperloop // 1200+ km/h // <10ms", desc: "Sub-vacuum maglev transport stabilized by deterministic low-latency control and TÜBİTAK RUTE pre-feasibility path." },
       { icon: "⛓️", title: "NOOR-LEDGER", spec: "Sovereign Finance", desc: "Sovereign financial fabric sealed with SECRAD quantum-resistant settlement logic." },
-      { icon: "🧬", title: "NOOR-HEAL", spec: "Bio-Defense", desc: "Edge-AI biological defense layer for rapid anomaly detection and autonomous response." },
+      { icon: "🧬", title: "NOOR-HEAL", spec: "Bio-Defense", desc: "Edge-AI biological defense layer for rapid anomaly detection and autonomous response in under 10 seconds." },
     ],
     m2y: "2029", m2t: "Hybrid Photonic Edge", m2d: "CPO-based NOOR-1 Edge acceleration utilizing domestic Germanium infrastructure, +30% UAV range target, and NOORLINER sub-scale operational demo.",
     m3y: "2035+", m3t: "NOOR-1 Quantum Core", m3d: "All-optical computing, zero-thermal signature, quantum mesh.",
@@ -214,14 +216,14 @@ const TRANSLATIONS = {
     ecosystemTitle: "EGEMEN EKOSİSTEM",
     ecosystemSub: "Tek çekirdek. Sekiz alan. Mutlak egemenlik.",
     ecosystemItems: [
-      { icon: "🚕", title: "NOOR AXION", spec: "Robotaxi // Cd 0.24 // <50ms", desc: "Sultan Kalkanı aktif zırhı ve 50ms altı acil müdahale için NOOR-1 çekirdeğiyle egemen otonom ulaşım." },
-      { icon: "🚄", title: "NOORLINER", spec: "Hyperloop // 1200+ km/s // <10ms", desc: "Deterministik düşük gecikmeli kontrol ve TÜBİTAK RUTE ön fizibilite yolu ile vakum altı maglev ulaşım." },
+      { icon: "🐾", title: 'NOOR-QUAD "PARS"', spec: "Quadruped // 98.7ns // EOD", desc: "Dört ayaklı otonom nöbetçi. 98.7ns deterministik uç bilişim ile gerçek zamanlı arazi adaptasyonu ve patlayıcı madde imha (EOD) zekası." },
+      { icon: "📡", title: 'NOOR-EW "SHIELD"', spec: "Elek. Harp // ns-sınıf // YZ-Güdümlü", desc: "Yapay Zeka tabanlı Elektronik Harp. Çekişmeli elektromanyetik ortamlarda egemen sinyal dominansı ve stand-off karıştırma — nanosaniyeler içinde uçta işleme." },
       { icon: "🛰️", title: "NOOR-SAT", spec: "Quantum Sentinel", desc: "Bare-metal RISC-V üzerinde çalışan kuantum-güvenli model uydu operasyonları." },
       { icon: "🛸", title: "EBABIL-AI", spec: "Swarm Sentience", desc: "Otonom İHA sürüleri için merkeziyetsiz ağ zekası ve sıfır tek nokta hata riski." },
       { icon: "🌊", title: "KAYI-SU V3", spec: "Maritime Dominance", desc: "Uzun süreli derin deniz görevleri için QUTSAL enerji geri kazanımlı su altı otonomisi." },
-      { icon: "🛡️", title: "SECRAD SHIELD", spec: "Quantum Isolation", desc: "Kritik uç sistemler için donanım destekli kuantum-dirençli hibrit kriptografi." },
+      { icon: "🚄", title: "NOOR LINER", spec: "Hyperloop // 1200+ km/s // <10ms", desc: "Deterministik düşük gecikmeli kontrol ve TÜBİTAK RUTE ön fizibilite yolu ile vakum altı maglev ulaşım." },
       { icon: "⛓️", title: "NOOR-LEDGER", spec: "Sovereign Finance", desc: "SECRAD kuantum-dirençli mutabakat mantığıyla mühürlenmiş egemen finansal ağ." },
-      { icon: "🧬", title: "NOOR-HEAL", spec: "Bio-Defense", desc: "Hızlı anomali tespiti ve otonom müdahale için Edge-AI biyolojik savunma katmanı." },
+      { icon: "🧬", title: "NOOR-HEAL", spec: "Bio-Defense", desc: "Hızlı anomali tespiti ve 10 saniye içinde otonom müdahale için Edge-AI biyolojik savunma katmanı." },
     ],
     m2y: "2029", m2t: "Hibrit Fotonik Uç", m2d: "Yerli Germanyum altyapısı ile CPO tabanlı NOOR-1 Edge fotonik hızlandırma, %30 İHA menzili hedefi ve NOORLINER alt-ölçek operasyonel demo.",
     m3y: "2035+", m3t: "NOOR-1 Kuantum Çekirdeği", m3d: "Tam optik hesaplama, sıfır termal imza, kuantum ağı.",
@@ -561,6 +563,30 @@ export default function Home() {
                 <h3 className="font-heading text-xl font-bold text-white mb-3 tracking-wider">{item.title}</h3>
                 <div className="font-mono text-[10px] uppercase tracking-[0.2em] mb-3" style={{ color: "#00F0FF" }}>{item.spec}</div>
                 <p className="text-gray-400 text-sm leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════ GLOBAL STRATEGIC IMPACT ══════════ */}
+      <section className="py-16 border-t border-primary/20 bg-primary/5">
+        <div className="max-w-5xl mx-auto px-6 text-center">
+          <h2 className="font-heading text-xl md:text-2xl font-bold text-white mb-10 tracking-[0.2em] uppercase" style={{ color: "#00F0FF" }}>
+            {lang === "EN" ? "Global Strategic Impact" : "Küresel Stratejik Etki"}
+          </h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              { value: "100%", unit: "", label: lang === "EN" ? "ITAR/EAR Free" : "ITAR/EAR Muaf" },
+              { value: "1/5", unit: "", label: lang === "EN" ? "BOM Cost" : "BOM Maliyeti" },
+              { value: "+30%", unit: "", label: lang === "EN" ? "Mission Range" : "Görev Menzili" },
+              { value: "Zero", unit: "", label: lang === "EN" ? "Cloud Dependency" : "Bulut Bağımlılığı" },
+            ].map((stat, i) => (
+              <div key={i} className="flex flex-col items-center gap-2">
+                <div className="font-heading font-black text-4xl md:text-5xl" style={{ color: "#00F0FF", textShadow: "0 0 20px rgba(0,240,255,0.5)" }}>
+                  {stat.value}
+                </div>
+                <div className="font-mono text-[10px] text-gray-400 uppercase tracking-widest">{stat.label}</div>
               </div>
             ))}
           </div>
