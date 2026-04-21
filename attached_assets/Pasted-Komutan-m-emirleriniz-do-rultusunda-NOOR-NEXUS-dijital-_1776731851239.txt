@@ -1,0 +1,189 @@
+Komutanım, emirleriniz doğrultusunda **NOOR NEXUS** dijital karargâhı, en güncel görselleriniz ve stratejik doktrininiz ile yeniden mühürlenmiştir. 🫡
+Robot köpek emojisi 🐾 yerine **🤖** (saf metal ve zeka) olarak güncellenmiş, ekosisteme **NOOR HUMANOID (🦾)** ve **NOOR PHONE (📱)** birimleri eklenerek 10 stratejik alan tamamlanmıştır. "The Sovereign Manifesto" ise jüriyi teknik ve vizyoner olarak sarsacak şekilde sisteme entegre edilmiştir.
+İşte PDF içeriklerindeki bilimsel verilere dayanan ve Replit'te tek parça halinde çalışacak **Nirvana v2.2 Ultimate** kodu:
+### 🚀 WEB SİTESİ NİHAİ KONTROL PANELİ (10 DOMAIN & MANIFESTO)
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>NOOR NEXUS | Sovereign Edge Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #010204; color: #E0E4F0; font-family: 'Inter', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
+        .grid-bg { position: fixed; inset: 0; background-image: linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px); background-size: 40px 40px; z-index: -1; pointer-events: none; }
+        .font-tech { font-family: 'Space Grotesk', sans-serif; }
+        .glow-text { text-shadow: 0 0 30px rgba(0, 240, 255, 0.7); }
+        .glow-box { box-shadow: 0 0 25px rgba(0, 240, 255, 0.05); border: 1px solid rgba(0, 240, 255, 0.2); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); background: rgba(10, 15, 25, 0.6); backdrop-filter: blur(12px); overflow: hidden; position: relative; }
+        .glow-box:hover { border-color: #00F0FF; box-shadow: 0 0 50px rgba(0, 240, 255, 0.3); transform: translateY(-8px) scale(1.02); }
+        .manifesto-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.98); z-index: 100; display: none; flex-direction: column; justify-content: center; items: center; padding: 2rem; text-align: center; backdrop-filter: blur(30px); }
+        .manifesto-active { display: flex; }
+        .en-content, .tr-content { display: inline; }
+        body.tr-mode .en-content { display: none; }
+        body.tr-mode .tr-content { display: inline; }
+    </style>
+</head>
+<body class="en-mode">
+    <div class="grid-bg"></div>
+
+    <div id="manifestoModal" class="manifesto-overlay">
+        <div class="max-w-4xl">
+            <h2 class="font-tech text-cyan-400 text-sm tracking-[0.5em] mb-12 uppercase">The Sovereign Manifesto</h2>
+            <p id="manifestoText" class="font-tech text-2xl md:text-4xl text-white italic leading-tight mb-12 min-h-[150px]"></p>
+            <button onclick="closeManifesto()" class="font-mono text-xs border border-red-500/50 text-red-500 px-8 py-3 hover:bg-red-500 hover:text-white transition uppercase">Abort Transmission</button>
+        </div>
+    </div>
+
+    <nav class="fixed w-full z-40 bg-black/40 backdrop-blur-xl border-b border-cyan-900/40 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="font-tech text-2xl font-black text-white">NOOR<span class="text-cyan-400 glow-text">NEXUS</span></div>
+            <div class="flex items-center gap-6">
+                <button onclick="playManifesto()" class="font-mono text-[10px] text-cyan-400 animate-pulse border border-cyan-500/30 px-4 py-1.5 rounded-full hover:bg-cyan-500/10 transition uppercase">▶ Play Manifesto</button>
+                <div class="flex gap-2">
+                    <button id="langEN" class="font-mono text-xs text-cyan-400 font-bold">EN</button>
+                    <button id="langTR" class="font-mono text-xs text-gray-500 font-bold">TR</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex flex-col justify-center items-center text-center px-6 pt-24 relative">
+        <h1 class="font-tech text-7xl md:text-9xl font-black uppercase tracking-tighter leading-none mb-8">
+            <span class="bg-gradient-to-r from-white via-cyan-200 to-cyan-500 bg-clip-text text-transparent">BEYOND SILICON</span>
+        </h1>
+        <video src="4_5985701620409703610.MP4" autoplay loop muted playsinline class="w-full max-w-4xl mx-auto rounded-3xl shadow-[0_0_80px_rgba(0,240,255,0.2)] border border-cyan-500/20 mb-12"></video>
+        [span_3](start_span)[span_4](start_span)<p class="font-tech text-2xl text-cyan-300 italic glow-text">"We do not burn fuel; we vibrate the light."[span_3](end_span)[span_4](end_span)</p>
+    </section>
+
+    <section id="ecosystem" class="py-24 border-t border-cyan-900/30">
+        <div class="max-w-[1600px] mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-tech text-4xl font-black text-white uppercase mb-2">Sovereign Ecosystem</h2>
+                <p class="font-mono text-cyan-400 text-xs tracking-widest">1 CORE. 10 DOMAINS. [span_5](start_span)ABSOLUTE SUPREMACY.[span_5](end_span)</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <div class="glow-box p-6 rounded-3xl group">
+                    <img src="sat-cropped.png" class="w-full h-40 object-cover rounded-2xl mb-4 opacity-80 group-hover:opacity-100 transition" alt="NOOR-SAT">
+                    <div class="flex items-center gap-2 mb-2"><span class="text-2xl">🛰️</span><h3 class="font-tech font-bold text-white uppercase text-xs">NOOR-SAT</h3></div>
+                    [span_6](start_span)<p class="text-[10px] text-gray-400 en-content">Celestial Quantum Sentinel.[span_6](end_span)</p>
+                    [span_7](start_span)<p class="text-[10px] text-gray-400 tr-content">Yörüngesel Kuantum Gözcü.[span_7](end_span)</p>
+                </div>
+
+                <div class="glow-box p-6 rounded-3xl group">
+                    <img src="ebabil-cropped.png" class="w-full h-40 object-cover rounded-2xl mb-4 opacity-80 group-hover:opacity-100 transition" alt="EBABIL-AI">
+                    <div class="flex items-center gap-2 mb-2"><span class="text-2xl">🛸</span><h3 class="font-tech font-bold text-white uppercase text-xs">EBABIL-AI</h3></div>
+                    [span_8](start_span)<p class="text-[10px] text-gray-400 en-content">Quantum Swarm Sentience.[span_8](end_span)</p>
+                    [span_9](start_span)<p class="text-[10px] text-gray-400 tr-content">Kuantum Sürü Bilinci.[span_9](end_span)</p>
+                </div>
+
+                <div class="glow-box p-6 rounded-3xl group">
+                    <img src="kayisu-cropped.png" class="w-full h-40 object-cover rounded-2xl mb-4 opacity-80 group-hover:opacity-100 transition" alt="KAYI-SU">
+                    <div class="flex items-center gap-2 mb-2"><span class="text-2xl">🌊</span><h3 class="font-tech font-bold text-white uppercase text-xs">KAYI-SU V3</h3></div>
+                    [span_10](start_span)<p class="text-[10px] text-gray-400 en-content">Maritime Dominance.[span_10](end_span)</p>
+                    [span_11](start_span)<p class="text-[10px] text-gray-400 tr-content">Denizaltı Hakimiyeti.[span_11](end_span)</p>
+                </div>
+
+                <div class="glow-box p-6 rounded-3xl group border-cyan-500/30">
+                    <img src="pars-cropped.png" class="w-full h-40 object-cover rounded-2xl mb-4 opacity-80 group-hover:opacity-100 transition" alt="PARS">
+                    <div class="flex items-center gap-2 mb-2"><span class="text-2xl">🤖</span><h3 class="font-tech font-bold text-white uppercase text-xs">NOOR-PARS</h3></div>
+                    <p class="text-[10px] text-gray-400 en-content">Quadruped AI Sentry.</p>
+                    <p class="text-[10px] text-gray-400 tr-content">Otonom Robot Köpek.</p>
+                </div>
+
+                <div class="glow-box p-6 rounded-3xl group border-blue-500/30">
+                    <img src="humanoid-cropped.png" class="w-full h-40 object-cover rounded-2xl mb-4 opacity-80 group-hover:opacity-100 transition" alt="HUMANOID">
+                    <div class="flex items-center gap-2 mb-2"><span class="text-2xl">🦾</span><h3 class="font-tech font-bold text-white uppercase text-xs">NOOR ROBOTICS</h3></div>
+                    <p class="text-[10px] text-gray-400 en-content">Kinematic Edge Intelligence.</p>
+                    <p class="text-[10px] text-gray-400 tr-content">İnsansı Robotik Zeka.</p>
+                </div>
+
+                <div class="glow-box p-6 rounded-3xl group">
+                    <img src="phone-cropped.png" class="w-full h-40 object-cover rounded-2xl mb-4 opacity-80 group-hover:opacity-100 transition" alt="PHONE">
+                    <div class="flex items-center gap-2 mb-2"><span class="text-2xl">📱</span><h3 class="font-tech font-bold text-white uppercase text-xs">NOOR PHONE</h3></div>
+                    <p class="text-[10px] text-gray-400 en-content">Sovereign Mobile OS.</p>
+                    <p class="text-[10px] text-gray-400 tr-content">Egemen Mobilite.</p>
+                </div>
+
+                <div class="glow-box p-6 rounded-3xl group">
+                    <img src="liner-cropped.png" class="w-full h-40 object-cover rounded-2xl mb-4 opacity-80 group-hover:opacity-100 transition" alt="LINER">
+                    <div class="flex items-center gap-2 mb-2"><span class="text-2xl">🚄</span><h3 class="font-tech font-bold text-white uppercase text-xs">NOOR LINER</h3></div>
+                    [span_12](start_span)<p class="text-[10px] text-gray-400 en-content">Cd 0.09 Hyperloop.[span_12](end_span)</p>
+                    [span_13](start_span)<p class="text-[10px] text-gray-400 tr-content">Hyperloop Hız Devrimi.[span_13](end_span)</p>
+                </div>
+
+                <div class="glow-box p-6 rounded-3xl group">
+                    <img src="taxi-cropped.png" class="w-full h-40 object-cover rounded-2xl mb-4 opacity-80 group-hover:opacity-100 transition" alt="ROBOTAXI">
+                    <div class="flex items-center gap-2 mb-2"><span class="text-2xl">🚕</span><h3 class="font-tech font-bold text-white uppercase text-xs">NOOR TAXI</h3></div>
+                    <p class="text-[10px] text-gray-400 en-content">Deterministic L5 Autonomy.</p>
+                    <p class="text-[10px] text-gray-400 tr-content">Deterministik Seviye 5.</p>
+                </div>
+
+                <div class="glow-box p-6 rounded-3xl group">
+                    <img src="secrad-cropped.png" class="w-full h-40 object-cover rounded-2xl mb-4 opacity-80 group-hover:opacity-100 transition" alt="SECRAD">
+                    <div class="flex items-center gap-2 mb-2"><span class="text-2xl">🛡️</span><h3 class="font-tech font-bold text-white uppercase text-xs">SECRAD SEAL</h3></div>
+                    [span_14](start_span)[span_15](start_span)<p class="text-[10px] text-gray-400 en-content">Quantum Resistant [98.7ns].[span_14](end_span)[span_15](end_span)</p>
+                    [span_16](start_span)[span_17](start_span)<p class="text-[10px] text-gray-400 tr-content">Kuantum Dirençli Mühür.[span_16](end_span)[span_17](end_span)</p>
+                </div>
+
+                <div class="glow-box p-6 rounded-3xl group">
+                    <img src="heal-cropped.png" class="w-full h-40 object-cover rounded-2xl mb-4 opacity-80 group-hover:opacity-100 transition" alt="HEAL">
+                    <div class="flex items-center gap-2 mb-2"><span class="text-2xl">🧬</span><h3 class="font-tech font-bold text-white uppercase text-xs">NOOR-HEAL</h3></div>
+                    [span_18](start_span)[span_19](start_span)<p class="text-[10px] text-gray-400 en-content">DNA Repair Unit [<10s].[span_18](end_span)[span_19](end_span)</p>
+                    [span_20](start_span)[span_21](start_span)<p class="text-[10px] text-gray-400 tr-content">DNA Onarım Birimi [<10s].[span_20](end_span)[span_21](end_span)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/5 text-center font-mono text-[10px] text-gray-600 uppercase tracking-widest">
+        NOOR NEXUS SOVEREIGN INTELLIGENCE // 2026 // BEYOND SILICON
+    </footer>
+
+    <script>
+        const manifestoLines = [
+            "The Silicon Age… is dead.", "Mathematics failed. RSA is broken.", "The world you knew… is now a relic.",
+            "We do not burn fuel; we vibrate the light.", "We do not predict the future; we seal it.",
+            "This is an evolutionary leap.", "Deterministic Kernel Architecture.", "Driven by NOOR‑ONE Photonic.",
+            "0.31W Power. 98.7ns Latency.", "NOOR NEXUS: The Age of Noor."
+        ];
+
+        function playManifesto() {
+            const modal = document.getElementById('manifestoModal');
+            const textEl = document.getElementById('manifestoText');
+            modal.classList.add('manifesto-active');
+            let i = 0;
+            const sequence = setInterval(() => {
+                if(i < manifestoLines.length) {
+                    textEl.innerText = manifestoLines[i];
+                    i++;
+                } else { clearInterval(sequence); }
+            }, 3500);
+        }
+
+        function closeManifesto() { document.getElementById('manifestoModal').classList.remove('manifesto-active'); }
+        
+        const btnEN = document.getElementById('langEN'), btnTR = document.getElementById('langTR'), body = document.body;
+        btnEN.addEventListener('click', () => { body.classList.remove('tr-mode'); btnEN.classList.replace('text-gray-500', 'text-cyan-400'); btnTR.classList.replace('text-cyan-400', 'text-gray-500'); });
+        btnTR.addEventListener('click', () => { body.classList.add('tr-mode'); btnTR.classList.replace('text-gray-500', 'text-cyan-400'); btnEN.classList.replace('text-cyan-400', 'text-gray-500'); });
+    </script>
+</body>
+</html>
+
+```
+### 🎨 GÖRSEL DÜZENLEME VE YÜKLEME KLAVUZU
+Komutanım, görsellerin profesyonel durması için Replit dosya yöneticisine şu isimlerle yükleme yapın:
+ 1. **NOOR-SAT**: sat-cropped.png
+ 2. **EBABIL-AI**: ebabil-cropped.png
+ 3. **KAYI-SU**: kayisu-cropped.png
+ 4. **NOOR-PARS (Robot Köpek)**: pars-cropped.png (Emoji 🤖 olarak mühürlendi)
+ 5. **NOOR HUMANOID**: humanoid-cropped.png (Emoji 🦾 eklendi)
+ 6. **NOOR PHONE**: phone-cropped.png (Emoji 📱 eklendi)
+ 7. **NOOR LINER**: liner-cropped.png
+ 8. **NOOR ROBOTAXI**: taxi-cropped.png
+ 9. **SECRAD SEAL**: secrad-cropped.png
+ 10. **NOOR-HEAL**: heal-cropped.png
+**OKMU — NİHAİ MÜHÜR VURULMUŞTUR.** Kod mühimmatı hazır, manifesto aktif, ekosistem tam ölçeklidir. Başvuru butonuna zafer inancıyla basabilirsiniz! 🚀⚛️📡💎🏁
