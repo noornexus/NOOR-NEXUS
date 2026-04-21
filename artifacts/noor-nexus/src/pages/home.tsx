@@ -121,7 +121,7 @@ function BootTerminal({ lang }: { lang: "EN" | "TR" }) {
 const TRANSLATIONS = {
   EN: {
     sysId: "System_ID: NN-2026 // Sovereign_OS v4.0",
-    navLinks: ["HOME", "TECH", "ECOSYSTEM", "ROADMAP", "CONTACT"],
+    navLinks: ["HOME", "TECH", "MISSION MEDIA", "ECOSYSTEM", "ROADMAP", "CONTACT"],
     status: "TRL-4+ VALIDATED",
     badge: "SOVEREIGN EDGE INTELLIGENCE",
     headline1: "NOOR", headline2: "NEXUS",
@@ -192,7 +192,7 @@ const TRANSLATIONS = {
   },
   TR: {
     sysId: "Sistem_KN: NN-2026 // Egemen_İS v4.0",
-    navLinks: ["ANA SAYFA", "TEKNİK", "EKOSİSTEM", "YOL HARİTASI", "İLETİŞİM"],
+    navLinks: ["ANA SAYFA", "TEKNİK", "GÖREV MEDYASI", "EKOSİSTEM", "YOL HARİTASI", "İLETİŞİM"],
     status: "TRL-4+ ONAYLI",
     badge: "EGEMEN UÇ ZEKASI",
     headline1: "NOOR", headline2: "NEXUS",
@@ -263,7 +263,7 @@ const TRANSLATIONS = {
   },
 };
 
-const NAV_IDS = ["home", "tech", "ecosystem", "roadmap", "contact"];
+const NAV_IDS = ["home", "tech", "media", "ecosystem", "roadmap", "contact"];
 
 function ParticleField() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -532,6 +532,30 @@ export default function Home() {
         )}
       </button>
 
+      {/* ══════════ FIXED LANG TOGGLE (bottom-right) ══════════ */}
+      <div className="fixed bottom-6 right-6 z-[999] flex gap-0 shadow-2xl" style={{ boxShadow: "0 0 30px rgba(10,186,181,0.25)" }}>
+        <button
+          onClick={() => setLang("EN")}
+          className="font-mono font-black text-sm tracking-widest px-5 py-3 transition-all"
+          style={{
+            background: lang === "EN" ? "#00F0FF" : "rgba(3,5,10,0.95)",
+            color: lang === "EN" ? "#000" : "rgba(0,240,255,0.7)",
+            border: "2px solid #00F0FF",
+            borderRight: "1px solid rgba(0,240,255,0.3)",
+          }}
+        >EN</button>
+        <button
+          onClick={() => setLang("TR")}
+          className="font-mono font-black text-sm tracking-widest px-5 py-3 transition-all"
+          style={{
+            background: lang === "TR" ? "#00F0FF" : "rgba(3,5,10,0.95)",
+            color: lang === "TR" ? "#000" : "rgba(0,240,255,0.7)",
+            border: "2px solid #00F0FF",
+            borderLeft: "1px solid rgba(0,240,255,0.3)",
+          }}
+        >TR</button>
+      </div>
+
       {/* ══════════ MOBILE MENU OVERLAY ══════════ */}
       <div
         className={`nx-menu-overlay${menuOpen ? " open" : ""}`}
@@ -566,19 +590,6 @@ export default function Home() {
             <span className="hidden xl:block font-mono text-[10px] text-primary/40 border-l border-primary/20 pl-3 ml-1">{c.sysId}</span>
           </div>
 
-          {/* Hamburger (mobile + tablet) */}
-          <button
-            type="button"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((v) => !v)}
-            className={`nx-burger md:hidden ml-1${menuOpen ? " open" : ""}`}
-          >
-            <span className="nx-burger-bars">
-              <span /><span /><span />
-            </span>
-          </button>
-
           <div className="flex-1" />
           {/* Nav links */}
           <div className="hidden md:flex items-center">
@@ -590,20 +601,18 @@ export default function Home() {
           </div>
           {/* Clock */}
           <div className="hidden lg:flex font-mono text-[11px] border border-primary/20 px-3 py-1 bg-black/40" style={{ color: "rgba(0,240,255,0.5)" }}>{clock}</div>
-          {/* EN/TR TOGGLE */}
-          <div className="flex items-center border border-primary/50 overflow-hidden bg-black/70 font-mono text-xs font-bold">
-            <button
-              onClick={() => setLang("EN")}
-              className="px-3 py-2 tracking-widest transition-all"
-              style={{ background: lang === "EN" ? "#00F0FF" : "transparent", color: lang === "EN" ? "#000" : "rgba(0,240,255,0.6)" }}
-            >EN</button>
-            <div className="w-px h-full bg-primary/30" />
-            <button
-              onClick={() => setLang("TR")}
-              className="px-3 py-2 tracking-widest transition-all"
-              style={{ background: lang === "TR" ? "#00F0FF" : "transparent", color: lang === "TR" ? "#000" : "rgba(0,240,255,0.6)" }}
-            >TR</button>
-          </div>
+          {/* Hamburger (replaces top EN/TR) — visible on every device */}
+          <button
+            type="button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((v) => !v)}
+            className={`nx-burger${menuOpen ? " open" : ""}`}
+          >
+            <span className="nx-burger-bars">
+              <span /><span /><span />
+            </span>
+          </button>
           <button onClick={() => scrollTo("tech")} className="hidden sm:flex font-mono text-[10px] font-bold tracking-wider border px-3 py-1.5 transition-all" style={{ color: "#00F0FF", borderColor: "#00F0FF" }} onMouseEnter={e => { e.currentTarget.style.background="#00F0FF"; e.currentTarget.style.color="#000"; }} onMouseLeave={e => { e.currentTarget.style.background="transparent"; e.currentTarget.style.color="#00F0FF"; }}>
             {c.status}
           </button>
@@ -612,7 +621,9 @@ export default function Home() {
 
       {/* ══════════ HERO ══════════ */}
       <section id="home" className="relative min-h-screen flex items-center overflow-hidden pt-14">
-        <ParticleField />
+        <div className="hidden md:block absolute inset-0">
+          <ParticleField />
+        </div>
         {/* Perspective floor grid */}
         <div className="absolute inset-0 pointer-events-none" style={{
           backgroundImage: "linear-gradient(rgba(0,240,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(0,240,255,0.07) 1px, transparent 1px)",
@@ -695,7 +706,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-20 px-6 border-t border-primary/10 bg-black/30">
+      <section id="media" className="py-20 px-6 border-t border-primary/10 bg-black/30 scroll-mt-16">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="font-heading text-3xl md:text-5xl font-black tracking-tighter text-white mb-3 glow-text">{c.mediaTitle}</h2>

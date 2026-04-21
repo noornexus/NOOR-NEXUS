@@ -467,18 +467,19 @@
   color: rgba(0, 240, 255, 0.5);
 }
 
-/* ═══════════ SOFT BRAND-TONED EMOJI ═══════════ */
+/* ═══════════ SOFT TIFFANY-BLUE EMOJI ═══════════ */
+/* Pure tone-on-tone Tiffany teal (#0ABAB5 / #81D8D0) */
 .soft-emoji {
   display: inline-block;
   filter:
-    grayscale(0.85)
-    saturate(0.35)
-    hue-rotate(150deg)
-    brightness(1.05)
-    contrast(0.85)
-    drop-shadow(0 0 4px rgba(0, 240, 255, 0.25));
-  opacity: 0.6;
-  mix-blend-mode: screen;
+    grayscale(1)
+    brightness(0.55)
+    sepia(1)
+    hue-rotate(118deg)
+    saturate(4)
+    brightness(1.15)
+    drop-shadow(0 0 5px rgba(10, 186, 181, 0.35));
+  opacity: 0.78;
 }
 
 /* ═══════════ VIBRATING LIGHT BRAND SYMBOL ═══════════ */
