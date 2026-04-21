@@ -168,7 +168,7 @@ const TRANSLATIONS = {
     ecosystemTitle: "SOVEREIGN ECOSYSTEM",
     ecosystemSub: "One Core. Twelve Domains. Total Dominance.",
     ecosystemItems: [
-      { icon: "🧠", title: "NOOR-FATİH AI", spec: "Cognitive Sovereign // Neural Conquest", desc: "Sovereign cognitive core of the entire NOOR stack. Universal-IQ engine — the conqueror of intelligence, processing context at deterministic edge speed." },
+      { icon: "🧠", title: "NOOR-FATH AI", spec: "Cognitive Sovereign // Neural Conquest", desc: "Sovereign cognitive core of the entire NOOR stack. Universal-IQ engine — the conqueror of intelligence, processing context at deterministic edge speed." },
       { icon: "🚁", title: "NOOR-AIR", spec: "VTOL // Urban Taxi // Autonomous Logistics", desc: "Autonomous VTOL urban air taxi and logistics robot. Silicon-agnostic flight control with 98.7ns deterministic response — zero human pilot dependency." },
       { icon: "🤖", title: "NOOR PARS", spec: "Quadruped // 98.7ns // EOD", desc: "Quadrupedal autonomous sentry. Real-time terrain adaptation and explosive ordnance disposal (EOD) intelligence powered by 98.7ns deterministic edge compute." },
       { icon: "📡", title: 'NOOR-EW "SHIELD"', spec: "Elec. Warfare // ns-class // AI-Driven", desc: "AI-driven Electronic Warfare. Sovereign signal dominance and stand-off jamming in contested electromagnetic environments — processed at the edge in nanoseconds." },
@@ -239,7 +239,7 @@ const TRANSLATIONS = {
     ecosystemTitle: "EGEMEN EKOSİSTEM",
     ecosystemSub: "Tek Çekirdek. On İki Alan. Mutlak Egemenlik.",
     ecosystemItems: [
-      { icon: "🧠", title: "NOOR-FATİH AI", spec: "Bilişsel Egemen // Nöral Fetih", desc: "Tüm NOOR yığınının egemen bilişsel çekirdeği. Evrensel-IQ motoru — zekanın fatihi, bağlamı deterministik uç hızında işler." },
+      { icon: "🧠", title: "NOOR-FATH AI", spec: "Bilişsel Egemen // Nöral Fetih", desc: "Tüm NOOR yığınının egemen bilişsel çekirdeği. Evrensel-IQ motoru — zekanın fatihi FATH, bağlamı deterministik uç hızında işler." },
       { icon: "🚁", title: "NOOR-AIR", spec: "VTOL // Uçan Taksi // Otonom Lojistik", desc: "Otonom VTOL kentsel uçan taksi ve lojistik robotu. 98.7ns deterministik tepki ile silikon-bağımsız uçuş kontrolü — sıfır insan pilot bağımlılığı." },
       { icon: "🤖", title: "NOOR PARS", spec: "Quadruped // 98.7ns // EOD", desc: "Dört ayaklı otonom nöbetçi. 98.7ns deterministik uç bilişim ile gerçek zamanlı arazi adaptasyonu ve patlayıcı madde imha (EOD) zekası." },
       { icon: "📡", title: 'NOOR-EW "SHIELD"', spec: "Elek. Harp // ns-sınıf // YZ-Güdümlü", desc: "Yapay Zeka tabanlı Elektronik Harp. Çekişmeli elektromanyetik ortamlarda egemen sinyal dominansı ve stand-off karıştırma — nanosaniyeler içinde uçta işleme." },
@@ -264,6 +264,156 @@ const TRANSLATIONS = {
 };
 
 const NAV_IDS = ["home", "tech", "ecosystem", "roadmap", "contact"];
+
+function ParticleField() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const mouseRef = useRef({ x: 0.5, y: 0.5 });
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let animFrame: number;
+    let W = canvas.parentElement?.clientWidth || 800;
+    let H = canvas.parentElement?.clientHeight || 700;
+
+    const resize = () => {
+      W = canvas.parentElement?.clientWidth || 800;
+      H = canvas.parentElement?.clientHeight || 700;
+      canvas.width = W;
+      canvas.height = H;
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    const onMouseMove = (e: MouseEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      mouseRef.current = {
+        x: (e.clientX - rect.left) / W,
+        y: (e.clientY - rect.top) / H,
+      };
+    };
+    canvas.addEventListener("mousemove", onMouseMove);
+
+    type P = { x: number; y: number; z: number; vx: number; vy: number; vz: number; size: number; baseX: number; baseY: number; baseZ: number; };
+    const N = 320;
+    const particles: P[] = [];
+
+    for (let i = 0; i < N; i++) {
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      const r = Math.cbrt(Math.random()) * 0.42;
+      const bx = Math.sin(phi) * Math.cos(theta) * r;
+      const by = Math.sin(phi) * Math.sin(theta) * r * 0.6;
+      const bz = Math.cos(phi) * r;
+      particles.push({
+        x: bx, y: by, z: bz,
+        baseX: bx, baseY: by, baseZ: bz,
+        vx: (Math.random() - 0.5) * 0.00025,
+        vy: (Math.random() - 0.5) * 0.00025,
+        vz: (Math.random() - 0.5) * 0.00025,
+        size: Math.random() * 1.6 + 0.5,
+      });
+    }
+
+    let t = 0;
+
+    const render = () => {
+      ctx.clearRect(0, 0, W, H);
+      t += 0.003;
+
+      const mx = (mouseRef.current.x - 0.5) * 0.08;
+      const my = (mouseRef.current.y - 0.5) * 0.05;
+      const rotY = t * 0.18 + mx;
+      const rotX = my;
+
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+      const cx = W * 0.6;
+      const cy = H * 0.5;
+      const scale = Math.min(W, H) * 0.52;
+
+      const projected: { sx: number; sy: number; rz: number; alpha: number; size: number; p: P }[] = [];
+
+      for (const p of particles) {
+        p.x += p.vx; p.y += p.vy; p.z += p.vz;
+        const bound = 0.5;
+        if (Math.abs(p.x) > bound) { p.vx *= -1; p.x = Math.sign(p.x) * bound; }
+        if (Math.abs(p.y) > bound) { p.vy *= -1; p.y = Math.sign(p.y) * bound; }
+        if (Math.abs(p.z) > bound) { p.vz *= -1; p.z = Math.sign(p.z) * bound; }
+
+        const x1 = p.x * cosY + p.z * sinY;
+        const z1 = -p.x * sinY + p.z * cosY;
+        const y1 = p.y * cosX - z1 * sinX;
+        const z2 = p.y * sinX + z1 * cosX;
+
+        const persp = 1 / (1.6 + z2 * 0.6);
+        const sx = cx + x1 * scale * persp;
+        const sy = cy + y1 * scale * persp;
+        const depth = (z2 + 0.5);
+        const alpha = Math.max(0.05, Math.min(0.95, depth * 0.75 + 0.15));
+        projected.push({ sx, sy, rz: z2, alpha, size: p.size * persp * 1.8, p });
+      }
+
+      projected.sort((a, b) => a.rz - b.rz);
+
+      for (let i = 0; i < projected.length; i++) {
+        for (let j = i + 1; j < projected.length; j++) {
+          const a = projected[i], b = projected[j];
+          const dx = a.sx - b.sx, dy = a.sy - b.sy;
+          const d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 55) {
+            const lineAlpha = (1 - d / 55) * 0.12 * a.alpha;
+            ctx.beginPath();
+            ctx.moveTo(a.sx, a.sy);
+            ctx.lineTo(b.sx, b.sy);
+            ctx.strokeStyle = `rgba(0,240,255,${lineAlpha})`;
+            ctx.lineWidth = 0.4;
+            ctx.stroke();
+          }
+          if (j > i + 60) break;
+        }
+      }
+
+      for (const { sx, sy, alpha, size } of projected) {
+        const glow = size * 4;
+        const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, glow);
+        g.addColorStop(0, `rgba(0,240,255,${alpha * 0.55})`);
+        g.addColorStop(0.35, `rgba(0,200,240,${alpha * 0.18})`);
+        g.addColorStop(1, `rgba(0,240,255,0)`);
+        ctx.beginPath();
+        ctx.arc(sx, sy, glow, 0, Math.PI * 2);
+        ctx.fillStyle = g;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(sx, sy, Math.max(0.5, size * 0.6), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(200,248,255,${alpha * 0.95})`;
+        ctx.fill();
+      }
+
+      animFrame = requestAnimationFrame(render);
+    };
+
+    render();
+    return () => {
+      cancelAnimationFrame(animFrame);
+      window.removeEventListener("resize", resize);
+      canvas.removeEventListener("mousemove", onMouseMove);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="absolute inset-0 w-full h-full pointer-events-none"
+      style={{ opacity: 0.9 }}
+    />
+  );
+}
 
 export default function Home() {
   const [lang, setLang] = useState<"EN" | "TR">("EN");
@@ -432,20 +582,30 @@ export default function Home() {
       </nav>
 
       {/* ══════════ HERO ══════════ */}
-      <section id="home" className="min-h-screen flex flex-col justify-center items-center text-center px-6 pt-14">
-        <div className="max-w-6xl mx-auto flex flex-col items-center gap-6">
-          <div className="inline-flex items-center gap-2 px-5 py-1.5 border border-primary/40 bg-primary/5 font-mono text-[11px] tracking-[0.35em] uppercase" style={{ color: "#00F0FF" }}>
+      <section id="home" className="relative min-h-screen flex items-center overflow-hidden pt-14">
+        <ParticleField />
+        {/* Perspective floor grid */}
+        <div className="absolute inset-0 pointer-events-none" style={{
+          backgroundImage: "linear-gradient(rgba(0,240,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(0,240,255,0.07) 1px, transparent 1px)",
+          backgroundSize: "60px 60px",
+          maskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 40%, rgba(0,0,0,0.15) 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 40%, rgba(0,0,0,0.15) 100%)",
+        }} />
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-8 md:px-12 flex flex-col md:flex-row items-center md:items-center gap-8">
+          {/* Left: text */}
+          <div className="flex flex-col items-start gap-5 md:w-1/2">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 border border-primary/40 bg-primary/5 font-mono text-[10px] tracking-[0.35em] uppercase" style={{ color: "#00F0FF" }}>
             <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
             {c.badge}
             <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
           </div>
-          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-8">
-            <h1 className="font-heading font-black uppercase tracking-tighter leading-none text-white" style={{ fontSize: "clamp(4rem, 14vw, 12rem)", textShadow: "0 0 10px rgba(0,68,255,0.5), 0 0 30px rgba(0,68,255,0.3)" }}>{c.headline1}</h1>
-            <h1 className="font-heading font-black uppercase tracking-tighter leading-none" style={{ fontSize: "clamp(4rem, 14vw, 12rem)", color: "#00F0FF", textShadow: "0 0 10px rgba(0,240,255,0.6), 0 0 30px rgba(0,240,255,0.3)" }}>{c.headline2}</h1>
+          <div className="flex flex-col gap-0">
+            <h1 className="font-heading font-black uppercase tracking-tighter leading-none text-white" style={{ fontSize: "clamp(3.5rem, 10vw, 9rem)", textShadow: "0 0 10px rgba(0,68,255,0.5), 0 0 40px rgba(0,68,255,0.2)" }}>{c.headline1}</h1>
+            <h1 className="font-heading font-black uppercase tracking-tighter leading-none" style={{ fontSize: "clamp(3.5rem, 10vw, 9rem)", color: "#00F0FF", textShadow: "0 0 10px rgba(0,240,255,0.7), 0 0 50px rgba(0,240,255,0.35)" }}>{c.headline2}</h1>
           </div>
-          <p className="text-xl md:text-2xl text-white/90 font-light tracking-wide">{c.sub}</p>
-          <p className="text-base md:text-lg font-mono" style={{ color: "rgba(0,240,255,0.7)" }}>{c.tagline}</p>
-          <div className="flex flex-col sm:flex-row items-center gap-4 mt-2">
+          <p className="text-lg md:text-xl text-white/85 font-light tracking-wide max-w-md">{c.sub}</p>
+          <p className="text-sm font-mono max-w-sm" style={{ color: "rgba(0,240,255,0.65)" }}>{c.tagline}</p>
+          <div className="flex flex-col sm:flex-row items-start gap-4 mt-1">
             <button onClick={() => scrollTo("tech")} className="font-mono font-bold text-sm tracking-[0.2em] uppercase px-8 py-4 text-black transition-all" style={{ background: "#00F0FF" }} onMouseEnter={e => e.currentTarget.style.boxShadow="0 0 30px rgba(0,240,255,0.5)"} onMouseLeave={e => e.currentTarget.style.boxShadow="none"}>
               {c.cta1}
             </button>
@@ -453,10 +613,14 @@ export default function Home() {
               {c.cta2}
             </button>
           </div>
+          </div>
+          {/* Right: empty — particle field fills this space */}
+          <div className="hidden md:block md:w-1/2" />
         </div>
-        <div className="mt-14 flex flex-col items-center gap-2 animate-bounce opacity-40">
-          <div className="w-px h-12 bg-primary"></div>
-          <div className="font-mono text-[10px] text-primary tracking-widest">SCROLL</div>
+        {/* Scroll indicator */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce opacity-35">
+          <div className="w-px h-10 bg-primary"></div>
+          <div className="font-mono text-[9px] text-primary tracking-widest">SCROLL</div>
         </div>
       </section>
 
