@@ -1,35 +1,24 @@
 import React, { useState, useEffect, useRef } from "react";
+import crystalLogo from "@assets/IMG_6261_1776516338506.jpeg";
 import noorLogo from "@assets/IMG_6261_1776456189076.jpeg";
-import heroVideo from "@assets/2026-03-27_19:31:40_1776731639813.mov";
-import telemetryVideo from "@assets/gemini_generated_video_6609AD20_1776731639813.mov";
-import engineVideo from "@assets/gemini_generated_video_848A0AD6_1776731639813.mov";
-import footerVideo from "@assets/2865399005429584683_1776731639813.mov";
+import manifestoVideo from "@assets/gemini_generated_video_021475F5_1776628630969.mov";
+import commandVideo from "@assets/gemini_generated_video_6609AD20_1776635394444.mp4";
+import axionVideo from "@assets/gemini_generated_video_AAA1E914_1776635411123.mp4";
+import ecosystemVideo from "@assets/2865399005429584683_1776635436000.mp4";
 
-const MANIFESTO_LINES = [
-  "The Silicon Age… is dead.",
-  "Mathematics failed. RSA is broken.",
-  "The world you knew… is now a fragile relic of a bypassed era.",
-  "We do not burn fuel; we vibrate the light.",
-  "We do not predict the future; we seal it.",
-  "This is not just an operating system.",
-  "This is an evolutionary leap.",
-  "Deterministic Kernel Architecture. RISC-V Optimized.",
-  "Driven by the NOOR‑ONE Photonic Engine.",
-  "Protected by the SECRAD Quantum Seal.",
-  "0.31W Power. 98.7ns Latency. Absolute Immunity.",
-  "NOOR NEXUS. Beyond Silicon.",
-  "Deep-Tech Sovereign Intelligence. The Age of Noor.",
-];
+const VIDEO_SRC = manifestoVideo;
+const MISSION_VIDEOS = [commandVideo, axionVideo, ecosystemVideo];
 
-const BOOT_LINES: Record<"EN" | "TR", string[]> = {
+const BOOT_LINES: Record<"EN"|"TR", string[]> = {
   EN: [
     "> System: Sovereign OS v1.0 | NOOR-1 Core Active",
     "> SECRAD Quantum Seal: ENGAGED",
     "> Latency: 98.7 ns (Deterministic) | Jitter: <5ms",
     "> Power Draw: 0.31W | Thermal Delta: +2.4°C",
     "> RISC-V Optimized | 16.8 µW/MHz/DMIPS",
+    "> NOOR-QUAD 'PARS': ONLINE | EOD & Terrain AI",
+    "> NOOR-EW 'SHIELD': ONLINE | Spectrum Dominance",
     "> Target: TEKNOFEST 1.000.000 TL Accelerator",
-    "> Gazi Uni. Photonics Link: STABLE",
     "> Sovereign Core: ONLINE",
   ],
   TR: [
@@ -38,8 +27,9 @@ const BOOT_LINES: Record<"EN" | "TR", string[]> = {
     "> Gecikme: 98.7 ns (Deterministik) | Sapma: <5ms",
     "> Güç Tüketimi: 0.31W | Isıl Artış: +2.4°C",
     "> RISC-V Optimize | 16.8 µW/MHz/DMIPS",
+    "> NOOR-QUAD 'PARS': ÇEVRİMİÇİ | EOD & Arazi Zekası",
+    "> NOOR-EW 'SHIELD': ÇEVRİMİÇİ | Spektrum Egemenliği",
     "> Hedef: TEKNOFEST 1.000.000 TL Hızlandırıcı",
-    "> Gazi Üni. Fotonik Bağlantısı: KARARLI",
     "> Egemen Çekirdek: ÇEVRİMİÇİ",
   ],
 };
@@ -49,9 +39,7 @@ function useClock() {
   useEffect(() => {
     const tick = () => {
       const n = new Date();
-      setTime(
-        `${String(n.getUTCHours()).padStart(2, "0")}:${String(n.getUTCMinutes()).padStart(2, "0")}:${String(n.getUTCSeconds()).padStart(2, "0")} UTC`
-      );
+      setTime(`${String(n.getUTCHours()).padStart(2,"0")}:${String(n.getUTCMinutes()).padStart(2,"0")}:${String(n.getUTCSeconds()).padStart(2,"0")} UTC`);
     };
     tick();
     const id = setInterval(tick, 1000);
@@ -67,15 +55,17 @@ function BootTerminal({ lang }: { lang: "EN" | "TR" }) {
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
+    // Reset on language change
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
     setLines([]);
     setDone(false);
     idx.current = 0;
+
     function next() {
       const msgs = BOOT_LINES[lang];
       if (idx.current < msgs.length) {
         const line = msgs[idx.current];
-        setLines((prev) => [...prev, line]);
+        setLines(prev => [...prev, line]);
         idx.current++;
         timeoutRef.current = setTimeout(next, Math.random() * 500 + 300);
       } else {
@@ -83,544 +73,585 @@ function BootTerminal({ lang }: { lang: "EN" | "TR" }) {
       }
     }
     timeoutRef.current = setTimeout(next, 600);
-    return () => {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    };
+    return () => { if (timeoutRef.current) clearTimeout(timeoutRef.current); };
   }, [lang]);
 
   return (
-    <div className="bg-[#0A0D14] border border-cyan-500/30 p-4 font-mono text-xs shadow-2xl min-h-[220px]">
-      <div className="flex gap-2 mb-3 border-b border-cyan-500/20 pb-2 items-center">
+    <div className="bg-[#0A0D14] border border-primary/30 p-4 font-mono text-xs shadow-2xl h-full min-h-[240px]">
+      <div className="flex gap-2 mb-3 border-b border-primary/20 pb-2 items-center">
         <div className="w-3 h-3 rounded-full bg-red-500/60"></div>
         <div className="w-3 h-3 rounded-full bg-yellow-500/60"></div>
         <div className="w-3 h-3 rounded-full bg-green-500/60"></div>
         <span className="text-gray-500 ml-2 text-[11px]">noor@nexus-terminal:~</span>
       </div>
-      <div className="text-cyan-400 flex flex-col gap-1">
+      <div className="text-primary flex flex-col gap-1">
         {lines.map((l, i) => (
-          <div key={`${lang}-${i}`} className={l.includes("ONLINE") || l.includes("ÇEVRİMİÇİ") || l.includes("STABLE") || l.includes("KARARLI") ? "text-green-400" : "text-cyan-400/90"}>{l}</div>
+          <div key={`${lang}-${i}`} className={l.includes("ONLINE") || l.includes("ÇEVRİMİÇİ") ? "text-green-400" : "text-primary/90"}>{l}</div>
         ))}
         {!done && (
           <div className="flex items-center gap-1">
-            <span className="w-2 h-3 bg-cyan-400/80 animate-pulse inline-block"></span>
+            <span className="w-2 h-3 bg-primary/80 animate-pulse inline-block"></span>
           </div>
         )}
-        {done && <div className="animate-pulse text-cyan-400/40">AES-256 GCM ENCRYPTED // MISSION READY _</div>}
+        {done && <div className="animate-pulse text-primary/50">_ </div>}
       </div>
     </div>
   );
 }
 
-const ECOSYSTEM_ITEMS: Record<"EN" | "TR", Array<{ icon: string; title: string; spec: string; desc: string; accent?: string }>> = {
-  EN: [
-    { icon: "🛰️", title: "NOOR-SAT", spec: "Quantum Sentinel", desc: "100 krad radiation hardened. Quantum-secure satellite operations on bare-metal RISC-V." },
-    { icon: "🛸", title: "EBABIL-AI", spec: "Swarm Sentience", desc: "Deterministic swarm sentience. Zero single-point failure in contested skies." },
-    { icon: "🌊", title: "KAYI-SU V3", spec: "Maritime Dominance", desc: "Maritime dominance. Deep-sea UUV autonomy with QUTSAL energy recovery." },
-    { icon: "🤖", title: "NOOR PARS", spec: "Quadruped // 98.7ns", desc: "Quadruped AI sentry. 98.7ns kinematic control loop for terrain adaptation & EOD.", accent: "cyan" },
-    { icon: "🦾", title: "NOOR CEZERİ", spec: "Humanoid Intelligence", desc: "The evolution of robotics. Islamic-DeepTech origin. Kinematic edge intelligence.", accent: "blue" },
-    { icon: "📱", title: "NOOR PHONE", spec: "Sovereign Mobile OS", desc: "Non-monolithic Mobile OS. Hardware-level SECRAD seal. 100% indigenous.", accent: "white" },
-    { icon: "🚄", title: "NOOR LINER", spec: "Hyperloop // 1,200 km/h", desc: "1,200 km/h vacuum tube transport. Deterministic low-latency control." },
-    { icon: "🚕", title: "NOOR TAXI", spec: "Level 5 Autonomy", desc: "Sultan Shield safety integration. 50ms emergency response. Sovereign L5 autonomy." },
-    { icon: "🛡️", title: "SECRAD SEAL", spec: "Quantum Isolation", desc: "Quantum-resistant hybrid cryptographic seal. Hardware accelerated AES-256 GCM." },
-    { icon: "🧬", title: "NOOR-HEAL", spec: "Bio-Defense", desc: "DNA anomaly detection in <10s. Edge-AI biological defense layer." },
-  ],
-  TR: [
-    { icon: "🛰️", title: "NOOR-SAT", spec: "Kuantum Gözcü", desc: "100 krad radyasyon dayanımlı. Bare-metal RISC-V üzerinde kuantum-güvenli uydu operasyonları." },
-    { icon: "🛸", title: "EBABIL-AI", spec: "Sürü Bilinci", desc: "Deterministik sürü bilinci. Çekişmeli gökyüzünde sıfır tek nokta hata riski." },
-    { icon: "🌊", title: "KAYI-SU V3", spec: "Deniz Hakimiyeti", desc: "Deniz hakimiyeti. QUTSAL enerji geri kazanımı ile derin deniz UUV otonomisi." },
-    { icon: "🤖", title: "NOOR PARS", spec: "Dört Ayaklı // 98.7ns", desc: "Otonom robot köpek. Arazi adaptasyonu ve EOD için 98.7ns kinematik kontrol döngüsü.", accent: "cyan" },
-    { icon: "🦾", title: "NOOR CEZERİ", spec: "İnsansı Zeka", desc: "Robotiğin evrimi. İslami-DeepTech kökeni. Kinematik uç zekası.", accent: "blue" },
-    { icon: "📱", title: "NOOR PHONE", spec: "Egemen Mobil İS", desc: "Monolitik olmayan Mobil İS. Donanım seviyesinde SECRAD mührü. %100 yerli.", accent: "white" },
-    { icon: "🚄", title: "NOOR LINER", spec: "Hyperloop // 1.200 km/s", desc: "1.200 km/s vakum tüp ulaşım. Deterministik düşük gecikmeli kontrol." },
-    { icon: "🚕", title: "NOOR TAXI", spec: "Seviye 5 Otonomi", desc: "Sultan Kalkanı güvenlik entegrasyonu. 50ms acil müdahale. Egemen L5 otonomi." },
-    { icon: "🛡️", title: "SECRAD MÜHÜR", spec: "Kuantum İzolasyon", desc: "Kuantum-dirençli hibrit kriptografik mühür. Donanım hızlandırmalı AES-256 GCM." },
-    { icon: "🧬", title: "NOOR-HEAL", spec: "Biyolojik Savunma", desc: "<10s içinde DNA anomali tespiti. Edge-AI biyolojik savunma katmanı." },
-  ],
-};
-
 const TRANSLATIONS = {
   EN: {
-    badge: "SOVEREIGN EDGE AI PROTOCOL",
-    headline: "BEYOND SILICON",
-    manifesto: '"We do not burn fuel; we vibrate the light."',
-    navLinks: ["HOME", "ECOSYSTEM", "TECH", "ROADMAP", "CONTACT"],
-    manifestoBtn: "MANIFESTO",
-    cta1: "EXPLORE TECHNOLOGY",
-    cta2: "JOIN MISSION",
-    metricTitle: "NOOR-1 CORE TELEMETRY",
-    lat: "LATENCY", latVal: "98.7ns", latDesc: "Deterministic execution\n*FPGA bare-metal ±5ns",
-    pwr: "ACTIVE POWER", pwrVal: "0.31W", pwrDesc: "10× more efficient than edge GPU",
-    eff: "EFFICIENCY", effVal: "16.8µW/MHz", effDesc: "RISC-V Optimized (UP201/301)",
-    sov: "SOVEREIGNTY", sovVal: "ITAR-FREE", sovDesc: "100% Indigenous IP",
-    telTitle: "Deterministic Execution",
-    telDesc: "The NOOR-ONE kernel operates at 98.7ns latency, eliminating jitter and heat. It is the heartbeat of the post-silicon era.",
-    ecosystemTitle: "SOVEREIGN ECOSYSTEM",
-    ecosystemSub: "1 CORE. 10 DOMAINS. ABSOLUTE SUPREMACY.",
-    engineTitle: "NOOR-ONE Engine",
-    engineSub: "PROVABLY SOVEREIGN HARDWARE",
-    roadTitle: "TARGET MILESTONES",
-    roadSub: "From TRL-4+ to global leadership",
-    m1y: "2026", m1t: "TRL-6 & Incorporation", m1d: "1,000,000 TL TEKNOFEST Accelerator. RISC-V field validation, NOOR AXION wind-tunnel plan with ITU Trisonic Lab, and first B2B pilot licensing.",
-    m2y: "2029", m2t: "Hybrid Photonic Edge", m2d: "CPO-based NOOR-1 Edge photonic acceleration with domestic Germanium infrastructure, +30% UAV range target, and NOORLINER sub-scale demo.",
-    m3y: "2035+", m3t: "NOOR-1 Quantum Core", m3d: "All-optical computing, zero-thermal signature, quantum mesh network.",
-    contactTitle: "JOIN THE SOVEREIGN MISSION",
-    contactSub: "Embedded (TinyML), RF, mechanical engineers and strategic investors — let's build the photonic future together.",
-    teamCta: "APPLY FOR TEAM",
-    investCta: "INVESTOR RELATIONS",
-    footer: "NOOR NEXUS SOVEREIGN INTELLIGENCE // 2026",
+    sysId: "System_ID: NN-2026 // Sovereign_OS v4.0",
+    navLinks: ["HOME", "TECH", "ECOSYSTEM", "ROADMAP", "CONTACT"],
+    status: "TRL-4+ VALIDATED",
+    badge: "SOVEREIGN EDGE INTELLIGENCE",
+    headline1: "NOOR", headline2: "NEXUS",
+    sub: "Deterministic. Lightweight. Sovereign.",
+    tagline: "98.7 ns edge AI for next-gen autonomous systems.",
+    cta1: "EXPLORE TECHNOLOGY", cta2: "JOIN MISSION",
+    beyondSilicon: "BEYOND SILICON",
+    manifesto: "We do not burn fuel; we vibrate the light.",
+    mediaTitle: "MISSION MEDIA",
+    mediaSub: "Three live assets from the final NOOR NEXUS briefing package.",
+    mediaItems: [
+      { label: "NOOR COMMAND", desc: "Sovereign command atmosphere for investor and jury presentation." },
+      { label: "AXION VECTOR", desc: "Autonomous mobility vision powered by NOOR-1 deterministic control." },
+      { label: "ECOSYSTEM FIELD", desc: "Eight-domain expansion narrative for TEKNOFEST 2026 outreach." },
+    ],
+    lat: "LATENCY", latDesc: "Deterministic execution",
+    pwr: "ACTIVE POWER", pwrDesc: "10× edge GPU efficiency",
+    eff: "EFFICIENCY", effDesc: "RISC-V Optimized (UP201/301)",
+    techTitle: "THE NOOR-1 CORE",
+    techSub: "Hardware-agnostic, deterministic RTOS + hybrid photonic roadmap",
+    n1t: "Sovereign OS", n1d: "100% indigenous real-time kernel. ITAR/EAR-exempt, runs on any RISC-V/ARM/COTS hardware.", n1f: "98.7 ns deterministic latency",
+    n2t: "NOOR-1 Edge", n2d: "Co-Packaged Optics (CPO) hybrid accelerator. +30% UAV range on same battery.", n2f: "2027–2030 roadmap",
+    n3t: "SECRAD Shield", n3d: "Quantum-resistant hybrid security (classical + post-quantum). Hardware accelerated AES-256.", n3f: "NIST ML-KEM ready",
+    compTitle: "COMPETITIVE EDGE",
+    c1: "1/5 BOM COST", c1s: "vs NVIDIA Jetson solutions",
+    c2: "35% EFFICIENCY GAIN", c2s: "From existing silicon via software optimisation",
+    c3: "ITAR/EAR EXEMPT", c3s: "100% indigenous IP, no export restrictions",
+    arch: "SYSTEM ARCHITECTURE",
+    core: "NOOR-1 CORE", coreDesc: "Sovereign Edge OS\nRISC-V / Bare-metal",
+    secrad: "SECRAD SHIELD", secradDesc: "AES-256 GCM Engine\nQuantum Resistance",
+    ebabil: "EBABIL SWARM", ebabilDesc: "Decentralized Mesh\nUAV Synchronization",
     teknofestLabel: "TEKNOFEST 2026: 1,000,000 TL Accelerator Target",
-    teknofestSub: "TRL-4 validated → TRL-6 field tests with RISC-V",
-    p1: "GAZI UNIVERSITY PHOTONICS CENTER",
-    p2: "DOMESTIC GERMANIUM (ASELSAN RQ)",
+    teknofestSub: "TRL-4 validated \u2192 TRL-6 field tests with RISC-V",
+    roadTitle: "TARGET MILESTONES", roadSub: "From TRL-4+ to global leadership",
+    axiomTitle: "NOOR AXIOM",
+    axiomSub: "Software buys time. Photonics wins performance.",
+    axiomTodayTitle: "TODAY: TRL-4+",
+    axiomToday: "ITAR/EAR-exempt Sovereign OS delivers 1/5 BOM cost, 1/10 power consumption and 98.7 ns deterministic response on existing COTS hardware.",
+    axiomTomorrowTitle: "TOMORROW: 2027–2030",
+    axiomTomorrow: "License revenue seeds NOOR-1 Edge: a CPO hybrid photonic accelerator using domestic Germanium infrastructure for +30% UAV range.",
+    axiomFutureTitle: "FUTURE: 2030+",
+    axiomFuture: "NOOR-1 Quantum Core processes data with photons, not electrons, protected by SECRAD quantum-resistant security.",
+    m1y: "2026", m1t: "TRL-6 & Incorporation", m1d: "1,000,000 TL TEKNOFEST Accelerator. RISC-V field validation, NOOR AXION wind-tunnel plan with ITU Trisonic Lab, and first B2B pilot licensing.",
+    ecosystemTitle: "SOVEREIGN ECOSYSTEM",
+    ecosystemSub: "One Core. Eight Domains. Absolute Sovereignty.",
+    ecosystemItems: [
+      { icon: "🐾", title: 'NOOR-QUAD "PARS"', spec: "Quadruped // 98.7ns // EOD", desc: "Quadrupedal autonomous sentry. Real-time terrain adaptation and explosive ordnance disposal (EOD) intelligence powered by 98.7ns deterministic edge compute." },
+      { icon: "📡", title: 'NOOR-EW "SHIELD"', spec: "Elec. Warfare // ns-class // AI-Driven", desc: "AI-driven Electronic Warfare. Sovereign signal dominance and stand-off jamming in contested electromagnetic environments — processed at the edge in nanoseconds." },
+      { icon: "🛰️", title: "NOOR-SAT", spec: "Quantum Sentinel", desc: "Celestial quantum-secure satellite operations running on bare-metal RISC-V." },
+      { icon: "🛸", title: "EBABIL-AI", spec: "Swarm Sentience", desc: "Decentralized mesh intelligence for autonomous UAV swarms with zero single point of failure." },
+      { icon: "🌊", title: "KAYI-SU V3", spec: "Maritime Dominance", desc: "Underwater autonomy using QUTSAL energy recovery algorithms for extended deep-sea missions." },
+      { icon: "🚄", title: "NOOR LINER", spec: "Hyperloop // 1200+ km/h // <10ms", desc: "Sub-vacuum maglev transport stabilized by deterministic low-latency control and TÜBİTAK RUTE pre-feasibility path." },
+      { icon: "⛓️", title: "NOOR-LEDGER", spec: "Sovereign Finance", desc: "Sovereign financial fabric sealed with SECRAD quantum-resistant settlement logic." },
+      { icon: "🧬", title: "NOOR-HEAL", spec: "Bio-Defense", desc: "Edge-AI biological defense layer for rapid anomaly detection and autonomous response in under 10 seconds." },
+    ],
+    m2y: "2029", m2t: "Hybrid Photonic Edge", m2d: "CPO-based NOOR-1 Edge acceleration utilizing domestic Germanium infrastructure, +30% UAV range target, and NOORLINER sub-scale operational demo.",
+    m3y: "2035+", m3t: "NOOR-1 Quantum Core", m3d: "All-optical computing, zero-thermal signature, quantum mesh.",
+    contactTitle: "JOIN THE SOVEREIGN MISSION",
+    contactSub: "Embedded (TinyML), RF, mechanical engineers, and strategic investors — let's build the photonic future together.",
+    teamCta: "APPLY FOR TEAM", investCta: "INVESTOR RELATIONS",
+    alignment: "Strategic Research Alignment",
+    p1: "GAZI UNIVERSITY PHOTONICS CENTER", p2: "DOMESTIC GERMANIUM (ASELSAN RQ)", p3: "TEKNOFEST ACCELERATOR",
+    footer: "CLASSIFIED LEVEL 1 // NOOR NEXUS SOVEREIGN INTELLIGENCE // 2026",
   },
   TR: {
-    badge: "EGEMEN UÇ YAPAY ZEKA PROTOKOLİ",
-    headline: "SİLİKONUN ÖTESİNDE",
-    manifesto: '"Yakıt yakmıyoruz; ışığı titreştiriyoruz."',
-    navLinks: ["ANA SAYFA", "EKOSİSTEM", "TEKNİK", "YOL HARİTASI", "İLETİŞİM"],
-    manifestoBtn: "MANİFESTO",
-    cta1: "TEKNOLOJİYİ KEŞFET",
-    cta2: "MİSYONA KATIL",
-    metricTitle: "NOOR-1 ÇEKİRDEK TELEMETRY",
-    lat: "GECİKME", latVal: "98.7ns", latDesc: "Deterministik yürütme\n*FPGA bare-metal ±5ns",
-    pwr: "AKTİF GÜÇ", pwrVal: "0.31W", pwrDesc: "Uç GPU'ya 10× daha verimli",
-    eff: "VERİMLİLİK", effVal: "16.8µW/MHz", effDesc: "RISC-V Optimize (UP201/301)",
-    sov: "EGEMENLİK", sovVal: "ITAR-FREE", sovDesc: "%100 Yerli Fikri Mülkiyet",
-    telTitle: "Deterministik Yürütme",
-    telDesc: "NOOR-ONE çekirdeği 98.7ns gecikme ile çalışır, titreşim ve ısıyı ortadan kaldırır. Post-silikon çağın kalp atışıdır.",
-    ecosystemTitle: "EGEMEN EKOSİSTEM",
-    ecosystemSub: "TEK ÇEKİRDEK. ON ALAN. MUTLAK EGEMENLİK.",
-    engineTitle: "NOOR-ONE Motor",
-    engineSub: "KANITLANMIŞ EGEMEN DONANIM",
-    roadTitle: "HEDEF KİLOMETRE TAŞLARI",
-    roadSub: "TRL-4+'dan küresel liderliğe",
+    sysId: "Sistem_KN: NN-2026 // Egemen_İS v4.0",
+    navLinks: ["ANA SAYFA", "TEKNİK", "EKOSİSTEM", "YOL HARİTASI", "İLETİŞİM"],
+    status: "TRL-4+ ONAYLI",
+    badge: "EGEMEN UÇ ZEKASI",
+    headline1: "NOOR", headline2: "NEXUS",
+    sub: "Deterministik. Hafif. Egemen.",
+    tagline: "Yeni nesil otonom sistemler için 98.7 ns uç yapay zekası.",
+    cta1: "TEKNOLOJİYİ KEŞFET", cta2: "MİSYONA KATIL",
+    beyondSilicon: "SİLİKONUN ÖTESİNDE",
+    manifesto: "Yakıt yakmıyoruz; ışığı titreştiriyoruz.",
+    mediaTitle: "GÖREV MEDYASI",
+    mediaSub: "Nihai NOOR NEXUS brifing paketinden üç canlı medya varlığı.",
+    mediaItems: [
+      { label: "NOOR KOMUTA", desc: "Yatırımcı ve jüri sunumu için egemen komuta atmosferi." },
+      { label: "AXION VEKTÖRÜ", desc: "NOOR-1 deterministik kontrolüyle desteklenen otonom mobilite vizyonu." },
+      { label: "EKOSİSTEM SAHASI", desc: "TEKNOFEST 2026 iletişimi için sekiz alanlı genişleme anlatısı." },
+    ],
+    lat: "GECİKME", latDesc: "Deterministik yürütme",
+    pwr: "AKTİF GÜÇ", pwrDesc: "Uç GPU'ya 10× daha verimli",
+    eff: "VERİMLİLİK", effDesc: "RISC-V Optimize (UP201/301)",
+    techTitle: "NOOR-1 ÇEKİRDEK",
+    techSub: "Donanım-bağımsız, deterministik RTOS + hibrit fotonik yol haritası",
+    n1t: "Egemen İşletim Sistemi", n1d: "Tamamen yerli gerçek zamanlı çekirdek. ITAR/EAR muafiyeti, her RISC-V/ARM/COTS donanımda çalışır.", n1f: "98.7 ns deterministik gecikme",
+    n2t: "NOOR-1 Uç", n2d: "Birleşik Paketlenmiş Optik (CPO) hibrit hızlandırıcı. Aynı pille +%30 İHA menzili.", n2f: "2027–2030 yol haritası",
+    n3t: "SECRAD Kalkanı", n3d: "Kuantum dirençli hibrit güvenlik. Donanım hızlandırmalı AES-256.", n3f: "NIST ML-KEM hazır",
+    compTitle: "REKABETÇİ ÜSTÜNLÜK",
+    c1: "1/5 MALZEME MALİYETİ", c1s: "NVIDIA Jetson çözümlerine kıyasla",
+    c2: "%35 VERİMLİLİK ARTIŞI", c2s: "Yazılım optimizasyonu ile mevcut silikon üzerinde",
+    c3: "ITAR/EAR MUAFİYETİ", c3s: "Tamamen yerli fikri mülkiyet, ihracat kısıtı yok",
+    arch: "SİSTEM MİMARİSİ",
+    core: "NOOR-1 ÇEKİRDEK", coreDesc: "Egemen Uç İşletim Sistemi\nRISC-V / Bare-metal",
+    secrad: "SECRAD KALKANI", secradDesc: "AES-256 GCM Motoru\nKuantum Direnci",
+    ebabil: "EBABİL SÜRÜSÜ", ebabilDesc: "Merkeziyetsiz Mesh\nİHA Senkronizasyonu",
+    teknofestLabel: "TEKNOFEST 2026: 1.000.000 TL Hızlandırma Hedefi",
+    teknofestSub: "TRL-4 onaylı \u2192 RISC-V ile TRL-6 saha testleri",
+    roadTitle: "HEDEF KİLOMETRE TAŞLARI", roadSub: "TRL-4+'dan küresel liderliğe",
+    axiomTitle: "NOOR AXIOM",
+    axiomSub: "Yazılım zaman kazandırır. Fotonik performans kazandırır.",
+    axiomTodayTitle: "BUGÜN: TRL-4+",
+    axiomToday: "ITAR/EAR muaf Sovereign OS, mevcut COTS donanımlarda 1/5 BOM maliyeti, 1/10 güç tüketimi ve 98.7 ns deterministik tepki sunar.",
+    axiomTomorrowTitle: "YARIN: 2027–2030",
+    axiomTomorrow: "Lisans gelirleri NOOR-1 Edge'i tohumlar: yerli Germanyum altyapısıyla CPO tabanlı hibrit fotonik hızlandırıcı ve +%30 İHA menzili.",
+    axiomFutureTitle: "GELECEK: 2030+",
+    axiomFuture: "NOOR-1 Quantum Core veriyi elektronla değil fotonla işler; SECRAD kuantum-dirençli güvenlik mimarisiyle korunur.",
     m1y: "2026", m1t: "TRL-6 & Şirketleşme", m1d: "1.000.000 TL TEKNOFEST Hızlandırma. RISC-V saha validasyonu, İTÜ Trisonik Lab ile NOOR AXION rüzgar tüneli planı ve ilk B2B pilot lisanslama.",
-    m2y: "2029", m2t: "Hibrit Fotonik Uç", m2d: "Yerli Germanyum altyapısıyla CPO tabanlı NOOR-1 Edge fotonik hızlandırma, %30 İHA menzili hedefi ve NOORLINER alt-ölçek demo.",
+    ecosystemTitle: "EGEMEN EKOSİSTEM",
+    ecosystemSub: "Tek çekirdek. Sekiz alan. Mutlak egemenlik.",
+    ecosystemItems: [
+      { icon: "🐾", title: 'NOOR-QUAD "PARS"', spec: "Quadruped // 98.7ns // EOD", desc: "Dört ayaklı otonom nöbetçi. 98.7ns deterministik uç bilişim ile gerçek zamanlı arazi adaptasyonu ve patlayıcı madde imha (EOD) zekası." },
+      { icon: "📡", title: 'NOOR-EW "SHIELD"', spec: "Elek. Harp // ns-sınıf // YZ-Güdümlü", desc: "Yapay Zeka tabanlı Elektronik Harp. Çekişmeli elektromanyetik ortamlarda egemen sinyal dominansı ve stand-off karıştırma — nanosaniyeler içinde uçta işleme." },
+      { icon: "🛰️", title: "NOOR-SAT", spec: "Quantum Sentinel", desc: "Bare-metal RISC-V üzerinde çalışan kuantum-güvenli model uydu operasyonları." },
+      { icon: "🛸", title: "EBABIL-AI", spec: "Swarm Sentience", desc: "Otonom İHA sürüleri için merkeziyetsiz ağ zekası ve sıfır tek nokta hata riski." },
+      { icon: "🌊", title: "KAYI-SU V3", spec: "Maritime Dominance", desc: "Uzun süreli derin deniz görevleri için QUTSAL enerji geri kazanımlı su altı otonomisi." },
+      { icon: "🚄", title: "NOOR LINER", spec: "Hyperloop // 1200+ km/s // <10ms", desc: "Deterministik düşük gecikmeli kontrol ve TÜBİTAK RUTE ön fizibilite yolu ile vakum altı maglev ulaşım." },
+      { icon: "⛓️", title: "NOOR-LEDGER", spec: "Sovereign Finance", desc: "SECRAD kuantum-dirençli mutabakat mantığıyla mühürlenmiş egemen finansal ağ." },
+      { icon: "🧬", title: "NOOR-HEAL", spec: "Bio-Defense", desc: "Hızlı anomali tespiti ve 10 saniye içinde otonom müdahale için Edge-AI biyolojik savunma katmanı." },
+    ],
+    m2y: "2029", m2t: "Hibrit Fotonik Uç", m2d: "Yerli Germanyum altyapısı ile CPO tabanlı NOOR-1 Edge fotonik hızlandırma, %30 İHA menzili hedefi ve NOORLINER alt-ölçek operasyonel demo.",
     m3y: "2035+", m3t: "NOOR-1 Kuantum Çekirdeği", m3d: "Tam optik hesaplama, sıfır termal imza, kuantum ağı.",
     contactTitle: "EGEMEN MİSYONA KATIL",
     contactSub: "Gömülü (TinyML), RF, mekanik mühendisler ve stratejik yatırımcılar — fotonik geleceği birlikte inşa edelim.",
-    teamCta: "EKİBE BAŞVUR",
-    investCta: "YATIRIMCI İLİŞKİLERİ",
-    footer: "NOOR NEXUS EGEMEN ZEKA // 2026",
-    teknofestLabel: "TEKNOFEST 2026: 1.000.000 TL Hızlandırma Hedefi",
-    teknofestSub: "TRL-4 onaylı → RISC-V ile TRL-6 saha testleri",
-    p1: "GAZİ ÜNİVERSİTESİ FOTONİK MERKEZİ",
-    p2: "YERLİ GERMANYUM (ASELSAN RQ)",
+    teamCta: "EKİBE BAŞVUR", investCta: "YATIRIMCI İLİŞKİLERİ",
+    alignment: "Stratejik Araştırma Uyumu",
+    p1: "GAZİ ÜNİVERSİTESİ FOTONİK MERKEZİ", p2: "YERLİ GERMANYUM (ASELSAN RQ)", p3: "TEKNOFEST HIZLANDIRICI",
+    footer: "GİZLİLİK SEVİYESİ 1 // NOOR NEXUS EGEMEN ZEKA // 2026",
   },
 };
 
-const NAV_IDS = ["home", "ecosystem", "tech", "roadmap", "contact"];
+const NAV_IDS = ["home", "tech", "ecosystem", "roadmap", "contact"];
 
 export default function Home() {
   const [lang, setLang] = useState<"EN" | "TR">("EN");
-  const [entryDone, setEntryDone] = useState(false);
-  const [showManifesto, setShowManifesto] = useState(false);
-  const [manifestoLine, setManifestoLine] = useState("");
-  const [manifestoIdx, setManifestoIdx] = useState(0);
-  const [abortVisible, setAbortVisible] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [spotlight, setSpotlight] = useState({ x: 0, y: 0, visible: false });
   const clock = useClock();
   const c = TRANSLATIONS[lang];
-  const speechRef = useRef<boolean>(false);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-    setMenuOpen(false);
   };
 
-  function startManifesto() {
-    setShowManifesto(true);
-    setManifestoIdx(0);
-    setManifestoLine("");
-    setAbortVisible(false);
-    speechRef.current = true;
-    speakSequence(0);
-  }
-
-  function speakSequence(i: number) {
-    if (!speechRef.current) return;
-    if (i >= MANIFESTO_LINES.length) {
-      setAbortVisible(true);
-      setTimeout(() => {
-        if (speechRef.current) closeManifesto();
-      }, 5000);
-      return;
-    }
-    const line = MANIFESTO_LINES[i];
-    setManifestoLine(line);
-    setManifestoIdx(i);
-
-    if ("speechSynthesis" in window) {
-      const u = new SpeechSynthesisUtterance(line);
-      u.lang = "en-US";
-      u.rate = 0.82;
-      u.pitch = 0.7;
-      window.speechSynthesis.speak(u);
-    }
-
-    const delay = 3000 + line.length * 35;
-    setTimeout(() => {
-      if (speechRef.current) speakSequence(i + 1);
-    }, delay);
-  }
-
-  function closeManifesto() {
-    speechRef.current = false;
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    setShowManifesto(false);
-    setManifestoLine("");
-    setManifestoIdx(0);
-    setAbortVisible(false);
-  }
-
-  function initSystem() {
-    setEntryDone(true);
-    setTimeout(() => startManifesto(), 600);
-  }
-
   return (
-    <div className="min-h-screen text-[#e0e4f0] relative overflow-x-hidden cursor-crosshair" style={{ background: "#010204" }}>
+    <div className="min-h-screen bg-[#030508] text-[#e0e4f0] relative overflow-x-hidden" onMouseMove={(e) => setSpotlight({ x: e.clientX, y: e.clientY, visible: true })} onMouseLeave={() => setSpotlight(prev => ({ ...prev, visible: false }))}>
 
-      {/* Grid BG */}
-      <div className="fixed inset-0 pointer-events-none z-0" style={{ backgroundImage: "linear-gradient(rgba(0,240,255,0.03) 1px, transparent 1px),linear-gradient(90deg, rgba(0,240,255,0.03) 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
-
-      {/* Scanline */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div style={{ width: "100%", height: "150px", background: "linear-gradient(0deg, rgba(0,240,255,0) 0%, rgba(0,240,255,0.08) 50%, rgba(0,240,255,0) 100%)", opacity: 0.3, position: "absolute", animation: "scanline 6s linear infinite", bottom: "100%", left: 0 }} />
+      <div className="mouse-spotlight" style={{ left: spotlight.x, top: spotlight.y, opacity: spotlight.visible ? 0.65 : 0 }} />
+      <div className="tech-rings">
+        <div className="tech-ring tech-ring-1" />
+        <div className="tech-ring tech-ring-2" />
+        <div className="tech-ring tech-ring-3" />
+      </div>
+      <div className="fixed inset-0 pointer-events-none z-0" style={{ backgroundImage: "linear-gradient(rgba(0,240,255,0.04) 1px, transparent 1px),linear-gradient(90deg, rgba(0,240,255,0.04) 1px, transparent 1px)", backgroundSize: "50px 50px" }} />
+      <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden mix-blend-screen">
+        <div className="w-full animate-scanline" style={{ height: "120px", background: "linear-gradient(0deg, rgba(0,240,255,0) 0%, rgba(0,240,255,0.06) 50%, rgba(0,240,255,0) 100%)" }} />
       </div>
 
-      <style>{`
-        @keyframes scanline { 0% { bottom: 100%; } 100% { bottom: -150px; } }
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes glowPulse { 0%,100% { text-shadow: 0 0 20px rgba(0,240,255,0.5); } 50% { text-shadow: 0 0 50px rgba(0,240,255,0.9); } }
-        .glow-text { animation: glowPulse 3s ease-in-out infinite; }
-        .fade-in { animation: fadeInUp 0.8s ease forwards; }
-        .waveform { display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 30px; }
-        .waveform span { width: 4px; background: #00F0FF; border-radius: 2px; animation: wave 1.5s ease-in-out infinite; }
-        @keyframes wave { 0%,100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
-      `}</style>
+      {/* ══════════ FIXED LANG TOGGLE (always visible) ══════════ */}
+      <div className="fixed bottom-6 right-6 z-[999] flex gap-0 shadow-2xl" style={{ boxShadow: "0 0 30px rgba(0,240,255,0.25)" }}>
+        <button
+          onClick={() => setLang("EN")}
+          className="font-mono font-black text-sm tracking-widest px-5 py-3 transition-all border-r-0"
+          style={{
+            background: lang === "EN" ? "#00F0FF" : "rgba(3,5,10,0.95)",
+            color: lang === "EN" ? "#000" : "rgba(0,240,255,0.7)",
+            border: "2px solid #00F0FF",
+            borderRight: "1px solid rgba(0,240,255,0.3)",
+          }}
+        >EN</button>
+        <button
+          onClick={() => setLang("TR")}
+          className="font-mono font-black text-sm tracking-widest px-5 py-3 transition-all"
+          style={{
+            background: lang === "TR" ? "#00F0FF" : "rgba(3,5,10,0.95)",
+            color: lang === "TR" ? "#000" : "rgba(0,240,255,0.7)",
+            border: "2px solid #00F0FF",
+            borderLeft: "1px solid rgba(0,240,255,0.3)",
+          }}
+        >TR</button>
+      </div>
 
-      {/* ══════════ ENTRY GUARD ══════════ */}
-      {!entryDone && (
-        <div className="fixed inset-0 z-[500] flex flex-col justify-center items-center" style={{ background: "#010204" }}>
-          <div className="font-mono text-5xl font-black text-white mb-12 tracking-tighter" style={{ textShadow: "0 0 30px rgba(0,240,255,0.7)" }}>
-            NOOR<span style={{ color: "#00F0FF" }}>NEXUS</span>
+      {/* ══════════ NAV ══════════ */}
+      <nav className="fixed top-0 left-0 right-0 z-40 border-b border-primary/20 px-4 md:px-8 h-14 flex items-center" style={{ background: "rgba(5,7,10,0.90)", backdropFilter: "blur(16px)" }}>
+        <div className="max-w-screen-xl mx-auto flex items-center w-full gap-3">
+          {/* Logo */}
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <img src={noorLogo} alt="N" className="w-8 h-8 object-contain" style={{ filter: "drop-shadow(0 0 6px rgba(0,240,255,0.7))" }} />
+            <span className="font-heading font-black text-lg tracking-widest" style={{ textShadow: "0 0 12px rgba(0,240,255,0.4)" }}>
+              NOOR<span style={{ color: "#00F0FF" }}>NEXUS</span>
+            </span>
+            <span className="hidden xl:block font-mono text-[10px] text-primary/40 border-l border-primary/20 pl-3 ml-1">{c.sysId}</span>
           </div>
-          <button
-            onClick={initSystem}
-            className="group relative overflow-hidden transition-all"
-            style={{ padding: "24px 64px", background: "transparent", border: "2px solid rgba(0,240,255,0.5)" }}
-            onMouseEnter={e => (e.currentTarget.style.borderColor = "#00F0FF")}
-            onMouseLeave={e => (e.currentTarget.style.borderColor = "rgba(0,240,255,0.5)")}
-          >
-            <div className="absolute inset-0 transition-all" style={{ background: "rgba(0,240,255,0.08)" }} />
-            <span className="relative font-mono text-sm font-bold tracking-[0.6em]" style={{ color: "#00F0FF" }}>INITIATE SYSTEM</span>
-          </button>
-          <p className="mt-8 font-mono text-[10px] uppercase tracking-widest animate-pulse" style={{ color: "rgba(0,240,255,0.3)" }}>
-            Sovereign Encryption Level 1 Active // TRL-4 Validated
-          </p>
-        </div>
-      )}
-
-      {/* ══════════ MANIFESTO MODAL ══════════ */}
-      {showManifesto && (
-        <div className="fixed inset-0 z-[200] flex flex-col justify-center items-center p-8 text-center" style={{ background: "rgba(0,0,0,0.98)", backdropFilter: "blur(40px)" }}>
-          <div className="max-w-4xl w-full">
-            <h2 className="font-mono text-cyan-400 text-xs tracking-[1em] mb-16 uppercase animate-pulse">
-              Incoming Transmission // Future Revealed
-            </h2>
-            <p className="font-mono text-3xl md:text-5xl text-white italic font-light leading-tight mb-16 fade-in" style={{ minHeight: "250px", textShadow: "0 0 20px rgba(0,240,255,0.4)", transition: "all 0.5s" }}>
-              {manifestoLine}
-            </p>
-            <div className="waveform mb-16">
-              {[0.4, 0.7, 0.5, 0.8, 0.6].map((d, i) => (
-                <span key={i} style={{ animationDelay: `${i * 0.1}s`, animationDuration: `${d + 0.3}s` }} />
-              ))}
-            </div>
-            <div className="flex justify-center gap-4 flex-wrap">
-              <button
-                onClick={closeManifesto}
-                className="font-mono text-[10px] px-10 py-4 uppercase tracking-widest transition-all"
-                style={{ border: "1px solid rgba(239,68,68,0.3)", color: "#ef4444" }}
-                onMouseEnter={e => { e.currentTarget.style.background = "#ef4444"; e.currentTarget.style.color = "#fff"; }}
-                onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#ef4444"; }}
-              >
-                Abort Broadcast
+          <div className="flex-1" />
+          {/* Nav links */}
+          <div className="hidden md:flex items-center">
+            {c.navLinks.map((label, i) => (
+              <button key={i} onClick={() => scrollTo(NAV_IDS[i])} className="font-mono text-[11px] font-bold tracking-widest px-3 py-1 transition-colors" style={{ color: "rgba(0,240,255,0.6)" }} onMouseEnter={e => (e.currentTarget.style.color = "#00F0FF")} onMouseLeave={e => (e.currentTarget.style.color = "rgba(0,240,255,0.6)")}>
+                {label}
               </button>
-            </div>
-            {abortVisible && (
-              <p className="mt-6 font-mono text-xs text-cyan-400/40 animate-pulse">Transmission complete. Closing in 5s...</p>
-            )}
+            ))}
           </div>
-        </div>
-      )}
-
-      {/* ══════════ NAVIGATION ══════════ */}
-      <nav className="fixed w-full z-40 border-b px-6 md:px-10 py-4 flex justify-between items-center" style={{ background: "rgba(0,0,0,0.6)", backdropFilter: "blur(20px)", borderColor: "rgba(0,240,255,0.15)" }}>
-        <div className="flex items-center gap-3">
-          <img src={noorLogo} alt="N" className="w-8 h-8 object-contain rounded" style={{ filter: "drop-shadow(0 0 6px rgba(0,240,255,0.7))" }} />
-          <span className="font-mono text-xl font-black tracking-tighter text-white">
-            NOOR<span style={{ color: "#00F0FF" }}>NEXUS</span>
-          </span>
-        </div>
-
-        {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-6">
-          {c.navLinks.map((label, i) => (
-            <button key={i} onClick={() => scrollTo(NAV_IDS[i])} className="font-mono text-[11px] font-bold tracking-widest transition-colors" style={{ color: "rgba(0,240,255,0.6)" }} onMouseEnter={e => (e.currentTarget.style.color = "#00F0FF")} onMouseLeave={e => (e.currentTarget.style.color = "rgba(0,240,255,0.6)")}>
-              {label}
-            </button>
-          ))}
-          <button
-            onClick={startManifesto}
-            className="font-mono text-[11px] px-5 py-2 transition-all"
-            style={{ color: "#00F0FF", border: "1px solid rgba(0,240,255,0.3)", borderRadius: "9999px" }}
-            onMouseEnter={e => (e.currentTarget.style.background = "rgba(0,240,255,0.1)")}
-            onMouseLeave={e => (e.currentTarget.style.background = "transparent")}
-          >
-            {c.manifestoBtn}
+          {/* Clock */}
+          <div className="hidden lg:flex font-mono text-[11px] border border-primary/20 px-3 py-1 bg-black/40" style={{ color: "rgba(0,240,255,0.5)" }}>{clock}</div>
+          {/* EN/TR TOGGLE */}
+          <div className="flex items-center border border-primary/50 overflow-hidden bg-black/70 font-mono text-xs font-bold">
+            <button
+              onClick={() => setLang("EN")}
+              className="px-3 py-2 tracking-widest transition-all"
+              style={{ background: lang === "EN" ? "#00F0FF" : "transparent", color: lang === "EN" ? "#000" : "rgba(0,240,255,0.6)" }}
+            >EN</button>
+            <div className="w-px h-full bg-primary/30" />
+            <button
+              onClick={() => setLang("TR")}
+              className="px-3 py-2 tracking-widest transition-all"
+              style={{ background: lang === "TR" ? "#00F0FF" : "transparent", color: lang === "TR" ? "#000" : "rgba(0,240,255,0.6)" }}
+            >TR</button>
+          </div>
+          <button onClick={() => scrollTo("tech")} className="hidden sm:flex font-mono text-[10px] font-bold tracking-wider border px-3 py-1.5 transition-all" style={{ color: "#00F0FF", borderColor: "#00F0FF" }} onMouseEnter={e => { e.currentTarget.style.background="#00F0FF"; e.currentTarget.style.color="#000"; }} onMouseLeave={e => { e.currentTarget.style.background="transparent"; e.currentTarget.style.color="#00F0FF"; }}>
+            {c.status}
           </button>
-          <div className="font-mono text-[11px] border border-cyan-500/20 px-3 py-1 bg-black/40" style={{ color: "rgba(0,240,255,0.5)" }}>{clock}</div>
-          <div className="flex">
-            <button onClick={() => setLang("EN")} className="font-mono text-xs font-bold px-3 py-2 transition-all" style={{ background: lang === "EN" ? "#00F0FF" : "rgba(3,5,10,0.95)", color: lang === "EN" ? "#000" : "rgba(0,240,255,0.6)", border: "2px solid #00F0FF", borderRight: "1px solid rgba(0,240,255,0.3)" }}>EN</button>
-            <button onClick={() => setLang("TR")} className="font-mono text-xs font-bold px-3 py-2 transition-all" style={{ background: lang === "TR" ? "#00F0FF" : "rgba(3,5,10,0.95)", color: lang === "TR" ? "#000" : "rgba(0,240,255,0.6)", border: "2px solid #00F0FF", borderLeft: "1px solid rgba(0,240,255,0.3)" }}>TR</button>
-          </div>
         </div>
-
-        {/* Mobile hamburger */}
-        <button className="md:hidden text-white focus:outline-none" onClick={() => setMenuOpen(!menuOpen)}>
-          <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            {menuOpen
-              ? <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              : <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            }
-          </svg>
-        </button>
       </nav>
 
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div className="fixed top-[64px] left-0 right-0 z-30 border-b border-cyan-500/20 p-6 font-mono flex flex-col gap-4 text-center" style={{ background: "rgba(0,0,0,0.96)" }}>
-          {c.navLinks.map((label, i) => (
-            <button key={i} onClick={() => scrollTo(NAV_IDS[i])} className="text-white py-2 text-sm tracking-widest hover:text-cyan-400 transition-colors">{label}</button>
-          ))}
-          <button onClick={() => { startManifesto(); setMenuOpen(false); }} className="text-cyan-400 py-2 text-sm tracking-widest animate-pulse">{c.manifestoBtn}</button>
-          <div className="flex justify-center gap-2 mt-2">
-            <button onClick={() => setLang("EN")} className="font-mono text-xs font-bold px-4 py-2 transition-all" style={{ background: lang === "EN" ? "#00F0FF" : "transparent", color: lang === "EN" ? "#000" : "rgba(0,240,255,0.7)", border: "1px solid #00F0FF" }}>EN</button>
-            <button onClick={() => setLang("TR")} className="font-mono text-xs font-bold px-4 py-2 transition-all" style={{ background: lang === "TR" ? "#00F0FF" : "transparent", color: lang === "TR" ? "#000" : "rgba(0,240,255,0.7)", border: "1px solid #00F0FF" }}>TR</button>
-          </div>
-        </div>
-      )}
-
       {/* ══════════ HERO ══════════ */}
-      <section id="home" className="min-h-screen flex flex-col justify-center items-center text-center px-6 pt-24 pb-20 relative">
-        <div className="max-w-6xl relative z-10 w-full">
-          <div className="mb-8 px-6 py-2 inline-block font-mono text-[10px] tracking-[0.4em] uppercase" style={{ border: "1px solid rgba(0,240,255,0.3)", background: "rgba(0,240,255,0.05)", color: "#00F0FF", borderRadius: "9999px" }}>
+      <section id="home" className="min-h-screen flex flex-col justify-center items-center text-center px-6 pt-14">
+        <div className="max-w-6xl mx-auto flex flex-col items-center gap-6">
+          <div className="inline-flex items-center gap-2 px-5 py-1.5 border border-primary/40 bg-primary/5 font-mono text-[11px] tracking-[0.35em] uppercase" style={{ color: "#00F0FF" }}>
+            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
             {c.badge}
+            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
           </div>
-          <h1 className="font-black uppercase tracking-tighter leading-none mb-10" style={{ fontSize: "clamp(3.5rem, 12vw, 10rem)", background: "linear-gradient(180deg, #fff 0%, #6be8ff 60%, #00F0FF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
-            {c.headline}
-          </h1>
-
-          <div className="w-full max-w-5xl mx-auto mb-14" style={{ position: "relative", padding: "4px", background: "linear-gradient(135deg, #00F0FF, #0066FF, #00F0FF)", borderRadius: "2rem", boxShadow: "0 0 80px rgba(0,240,255,0.2)" }}>
-            <div style={{ position: "absolute", top: "-14px", left: "30px", background: "#010204", color: "#00F0FF", fontFamily: "monospace", fontSize: "11px", padding: "4px 20px", border: "1.5px solid #00F0FF", borderRadius: "30px", zIndex: 10 }}>
-              ⬤ REC ● LIVE
-            </div>
-            <video src={heroVideo} autoPlay loop muted playsInline className="w-full h-auto" style={{ borderRadius: "calc(2rem - 4px)", display: "block" }} />
+          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-8">
+            <h1 className="font-heading font-black uppercase tracking-tighter leading-none text-white" style={{ fontSize: "clamp(4rem, 14vw, 12rem)", textShadow: "0 0 10px rgba(0,68,255,0.5), 0 0 30px rgba(0,68,255,0.3)" }}>{c.headline1}</h1>
+            <h1 className="font-heading font-black uppercase tracking-tighter leading-none" style={{ fontSize: "clamp(4rem, 14vw, 12rem)", color: "#00F0FF", textShadow: "0 0 10px rgba(0,240,255,0.6), 0 0 30px rgba(0,240,255,0.3)" }}>{c.headline2}</h1>
           </div>
-
-          <p className="font-mono text-2xl md:text-3xl text-cyan-300 font-light italic tracking-wide glow-text">
-            {c.manifesto}
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
-            <button onClick={() => scrollTo("tech")} className="font-mono font-bold text-sm tracking-[0.2em] uppercase px-8 py-4 text-black transition-all" style={{ background: "#00F0FF" }} onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 0 30px rgba(0,240,255,0.5)")} onMouseLeave={e => (e.currentTarget.style.boxShadow = "none")}>
+          <p className="text-xl md:text-2xl text-white/90 font-light tracking-wide">{c.sub}</p>
+          <p className="text-base md:text-lg font-mono" style={{ color: "rgba(0,240,255,0.7)" }}>{c.tagline}</p>
+          <div className="flex flex-col sm:flex-row items-center gap-4 mt-2">
+            <button onClick={() => scrollTo("tech")} className="font-mono font-bold text-sm tracking-[0.2em] uppercase px-8 py-4 text-black transition-all" style={{ background: "#00F0FF" }} onMouseEnter={e => e.currentTarget.style.boxShadow="0 0 30px rgba(0,240,255,0.5)"} onMouseLeave={e => e.currentTarget.style.boxShadow="none"}>
               {c.cta1}
             </button>
-            <button onClick={() => scrollTo("contact")} className="font-mono font-bold text-sm tracking-[0.2em] uppercase px-8 py-4 transition-all" style={{ color: "#00F0FF", border: "2px solid #00F0FF" }} onMouseEnter={e => { e.currentTarget.style.background = "#00F0FF"; e.currentTarget.style.color = "#000"; }} onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#00F0FF"; }}>
+            <button onClick={() => scrollTo("contact")} className="font-mono font-bold text-sm tracking-[0.2em] uppercase px-8 py-4 border transition-all" style={{ color: "#00F0FF", borderColor: "#00F0FF" }} onMouseEnter={e => { e.currentTarget.style.background="#00F0FF"; e.currentTarget.style.color="#000"; }} onMouseLeave={e => { e.currentTarget.style.background="transparent"; e.currentTarget.style.color="#00F0FF"; }}>
               {c.cta2}
             </button>
           </div>
         </div>
-        <div className="mt-10 flex flex-col items-center gap-2 animate-bounce opacity-40">
-          <div className="w-px h-10 bg-cyan-400"></div>
-          <div className="font-mono text-[10px] text-cyan-400 tracking-widest">SCROLL</div>
+        <div className="mt-14 flex flex-col items-center gap-2 animate-bounce opacity-40">
+          <div className="w-px h-12 bg-primary"></div>
+          <div className="font-mono text-[10px] text-primary tracking-widest">SCROLL</div>
         </div>
       </section>
 
-      {/* ══════════ METRICS STRIP ══════════ */}
-      <section className="py-12 border-t border-b border-cyan-900/30" style={{ background: "rgba(0,0,0,0.6)" }}>
-        <div className="max-w-7xl mx-auto px-6">
-          <p className="text-center font-mono text-cyan-400 text-xs tracking-[0.5em] mb-10 uppercase">{c.metricTitle}</p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {[
-              { label: c.lat, val: c.latVal, desc: c.latDesc },
-              { label: c.pwr, val: c.pwrVal, desc: c.pwrDesc },
-              { label: c.eff, val: c.effVal, desc: c.effDesc },
-              { label: c.sov, val: c.sovVal, desc: c.sovDesc },
-            ].map((m, i) => (
-              <div key={i} className="p-6 text-center" style={{ background: "rgba(10,15,25,0.6)", border: "1px solid rgba(0,240,255,0.2)", backdropFilter: "blur(8px)" }}>
-                <div className="font-mono text-cyan-400 text-[10px] tracking-[0.3em] mb-2">{m.label}</div>
-                <div className="font-black text-white text-4xl md:text-5xl mb-2" style={{ fontFamily: "Space Grotesk, sans-serif" }}>{m.val}</div>
-                <div className="waveform mb-2">
-                  {[0.4, 0.7, 0.5, 0.8].map((d, j) => (
-                    <span key={j} style={{ animationDelay: `${j * 0.15}s`, animationDuration: `${d + 0.3}s` }} />
-                  ))}
+      {/* ══════════ VIDEO / BEYOND SILICON ══════════ */}
+      <section className="py-20 px-6 border-t border-primary/10">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+          {/* LEFT: text + terminal */}
+          <div className="flex flex-col gap-6">
+            <h2
+              className="font-heading font-black uppercase tracking-tighter leading-none"
+              style={{ fontSize: "clamp(3rem, 7vw, 6rem)", background: "linear-gradient(90deg,#fff 0%,#b2f5ff 50%,#00F0FF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}
+            >{c.beyondSilicon}</h2>
+            <p className="text-xl md:text-2xl text-gray-300 font-light border-l-2 pl-4" style={{ borderColor: "#00F0FF", textShadow: "0 0 20px rgba(0,240,255,0.3)" }}>
+              {c.manifesto}
+            </p>
+            <BootTerminal lang={lang} />
+            {/* AES status badge */}
+            <div className="flex items-center gap-2 font-mono text-[10px] tracking-widest border border-primary/30 bg-black/60 px-4 py-2 w-fit" style={{ color: "#00F0FF", backdropFilter: "blur(4px)" }}>
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+              {lang === "EN" ? "AES-256 GCM ENCRYPTED // MISSION READY" : "AES-256 GCM ŞİFRELİ // GÖREVE HAZIR"}
+            </div>
+          </div>
+
+          {/* RIGHT: video HUD */}
+          <div className="video-hud shadow-2xl" style={{ boxShadow: "0 0 60px rgba(0,240,255,0.15)" }}>
+            <div className="bg-black overflow-hidden relative" style={{ aspectRatio: "16/9" }}>
+              <div className="absolute top-3 left-4 z-20 font-mono text-[9px] bg-black/90 px-3 py-1 border border-primary/50" style={{ color: "#00F0FF", letterSpacing: "3px" }}>
+                ◢ NOOR-1 CORE TELEMETRY ◣
+              </div>
+              <video
+                src={VIDEO_SRC}
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover"
+                style={{ display: "block" }}
+              />
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section className="py-20 px-6 border-t border-primary/10 bg-black/30">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="font-heading text-3xl md:text-5xl font-black tracking-tighter text-white mb-3 glow-text">{c.mediaTitle}</h2>
+            <p className="font-mono text-xs md:text-sm tracking-[0.2em] uppercase" style={{ color: "rgba(0,240,255,0.65)" }}>{c.mediaSub}</p>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {MISSION_VIDEOS.map((video, i) => (
+              <div key={video} className="mission-video-card border border-primary/20 bg-[#05070d]/90 p-3 hover:border-primary/70 transition-all">
+                <div className="relative overflow-hidden bg-black" style={{ aspectRatio: "16/9" }}>
+                  <video src={video} autoPlay loop muted playsInline className="w-full h-full object-cover opacity-90" />
+                  <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(180deg, rgba(0,240,255,0.08), transparent 45%, rgba(0,0,0,0.35))" }} />
+                  <div className="absolute top-3 left-3 font-mono text-[9px] bg-black/80 border border-primary/40 px-2 py-1 tracking-[0.25em]" style={{ color: "#00F0FF" }}>REC // 0{i + 1}</div>
                 </div>
-                <div className="font-mono text-[10px] text-gray-500 whitespace-pre-line">{m.desc}</div>
+                <div className="p-4">
+                  <div className="font-heading text-lg font-bold text-white tracking-widest">{c.mediaItems[i].label}</div>
+                  <p className="text-gray-400 text-xs leading-relaxed mt-2">{c.mediaItems[i].desc}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ══════════ SOVEREIGN ECOSYSTEM (10 DOMAINS) ══════════ */}
-      <section id="ecosystem" className="py-24 border-t border-cyan-900/20">
-        <div className="max-w-[1800px] mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="font-black uppercase tracking-tighter mb-4" style={{ fontSize: "clamp(2rem, 6vw, 4rem)", color: "#fff", fontFamily: "Space Grotesk, sans-serif", textShadow: "0 0 30px rgba(0,240,255,0.3)" }}>
-              {c.ecosystemTitle}
-            </h2>
-            <p className="font-mono text-cyan-500 text-sm tracking-[0.6em]">{c.ecosystemSub}</p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-            {ECOSYSTEM_ITEMS[lang].map((item, i) => (
-              <div key={i} className="p-6 group transition-all duration-300 cursor-pointer" style={{
-                background: "rgba(10,15,25,0.7)",
-                backdropFilter: "blur(20px)",
-                border: item.accent === "cyan" ? "1px solid rgba(0,240,255,0.4)" : item.accent === "blue" ? "1px solid rgba(59,130,246,0.4)" : item.accent === "white" ? "1px solid rgba(255,255,255,0.2)" : "1px solid rgba(0,240,255,0.2)",
-                boxShadow: "0 0 20px rgba(0,240,255,0.05)",
-              }}
-                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = "translateY(-10px) scale(1.02)"; (e.currentTarget as HTMLElement).style.boxShadow = "0 0 50px rgba(0,240,255,0.25)"; (e.currentTarget as HTMLElement).style.borderColor = "#00F0FF"; }}
-                onMouseLeave={e => {
-                  (e.currentTarget as HTMLElement).style.transform = "";
-                  (e.currentTarget as HTMLElement).style.boxShadow = "0 0 20px rgba(0,240,255,0.05)";
-                  (e.currentTarget as HTMLElement).style.borderColor = item.accent === "cyan" ? "rgba(0,240,255,0.4)" : item.accent === "blue" ? "rgba(59,130,246,0.4)" : item.accent === "white" ? "rgba(255,255,255,0.2)" : "rgba(0,240,255,0.2)";
-                }}
-              >
-                <div className="text-4xl mb-4">{item.icon}</div>
-                <h3 className="font-mono font-bold text-xs tracking-widest uppercase mb-2" style={{ color: item.accent === "cyan" ? "#00F0FF" : item.accent === "blue" ? "#60a5fa" : "#fff" }}>
-                  {item.title}
-                </h3>
-                <div className="font-mono text-[9px] text-cyan-500/70 mb-3 tracking-wider">{item.spec}</div>
-                <p className="text-[10px] text-gray-500 font-mono leading-relaxed">{item.desc}</p>
+      {/* ══════════ METRICS ══════════ */}
+      <section className="border-t border-b border-primary/20 bg-black/40">
+        <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 divide-y-0 md:divide-x divide-primary/15">
+          {[
+            { label: c.lat, value: "98.7", unit: "ns", desc: c.latDesc },
+            { label: c.pwr, value: "0.31", unit: "W", desc: c.pwrDesc },
+            { label: c.eff, value: "16.8", unit: "µW/MHz", desc: c.effDesc },
+            { label: lang === "EN" ? "SOVEREIGNTY" : "EGEMENLİK", value: "ITAR", unit: "-FREE", desc: lang === "EN" ? "100% indigenous IP" : "%100 Yerli Fikri Mülkiyet" },
+          ].map((m, i) => (
+            <div key={i} className="p-6 md:p-8 text-center font-mono cursor-default hover:bg-primary/5 transition-colors border border-primary/10">
+              <div className="text-xs mb-3 tracking-widest" style={{ color: "#00F0FF" }}>{m.label}</div>
+              <div className="text-white font-black leading-none mb-1" style={{ fontSize: i === 3 ? "clamp(1.5rem, 3vw, 2.5rem)" : "clamp(2rem, 4vw, 3.5rem)" }}>
+                {m.value}<span style={{ color: "#00F0FF", fontSize: "clamp(0.75rem, 1.5vw, 1.2rem)" }}>{m.unit}</span>
               </div>
-            ))}
+              <div className="text-gray-500 text-xs mt-2">{m.desc}</div>
+              {i === 0 && <div className="font-mono text-[9px] text-gray-600 mt-1">*FPGA bare-metal ±5ns</div>}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="py-20 px-6 md:px-12 border-t border-primary/10 relative overflow-hidden">
+        <div className="absolute -right-40 top-10 w-[520px] h-[520px] rounded-full bg-blue-900/10 blur-[120px] pointer-events-none" />
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 items-start">
+            <div>
+              <div className="font-mono text-[11px] tracking-[0.35em] uppercase mb-4" style={{ color: "#00F0FF" }}>ZERO TRUST // ZERO LATENCY</div>
+              <h2 className="font-heading text-4xl md:text-6xl font-black text-white tracking-tighter glow-text">{c.axiomTitle}</h2>
+              <p className="font-mono text-sm mt-4 leading-relaxed" style={{ color: "rgba(0,240,255,0.72)" }}>{c.axiomSub}</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {[
+                { title: c.axiomTodayTitle, body: c.axiomToday },
+                { title: c.axiomTomorrowTitle, body: c.axiomTomorrow },
+                { title: c.axiomFutureTitle, body: c.axiomFuture },
+              ].map((item) => (
+                <div key={item.title} className="glow-box border border-primary/20 bg-black/55 p-6">
+                  <div className="font-heading text-lg font-bold text-white mb-3">{item.title}</div>
+                  <p className="text-gray-400 text-xs leading-relaxed">{item.body}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ══════════ CORE TELEMETRY + VIDEO ══════════ */}
-      <section id="tech" className="py-24 px-6 border-t border-cyan-900/20" style={{ background: "rgba(0,0,0,0.5)" }}>
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-          <div className="space-y-8">
-            <h2 className="font-black uppercase tracking-tighter text-white" style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", fontFamily: "Space Grotesk, sans-serif" }}>
-              {c.telTitle}<br /><span style={{ color: "#00F0FF" }}>NOOR-ONE</span>
-            </h2>
-            <p className="text-gray-400 text-lg leading-relaxed font-light">{c.telDesc}</p>
-            <div className="grid grid-cols-2 gap-6">
-              <div className="p-6" style={{ background: "rgba(0,240,255,0.03)", border: "1px solid rgba(0,240,255,0.2)" }}>
-                <div className="text-cyan-400 font-bold text-3xl mb-1">0.31W</div>
-                <div className="font-mono text-[10px] text-gray-500 uppercase tracking-[0.2em]">Active Core Power</div>
-              </div>
-              <div className="p-6" style={{ background: "rgba(0,240,255,0.03)", border: "1px solid rgba(0,240,255,0.2)" }}>
-                <div className="text-cyan-400 font-bold text-3xl mb-1">16.8µW</div>
-                <div className="font-mono text-[10px] text-gray-500 uppercase tracking-[0.2em]">Efficiency / MHz</div>
-              </div>
-              <div className="p-6" style={{ background: "rgba(0,240,255,0.03)", border: "1px solid rgba(0,240,255,0.2)" }}>
-                <div className="text-cyan-400 font-bold text-3xl mb-1">98.7ns</div>
-                <div className="font-mono text-[10px] text-gray-500 uppercase tracking-[0.2em]">Deterministic Latency</div>
-              </div>
-              <div className="p-6" style={{ background: "rgba(0,240,255,0.03)", border: "1px solid rgba(0,240,255,0.2)" }}>
-                <div className="text-cyan-400 font-bold text-3xl mb-1">ITAR<span className="text-xl">-FREE</span></div>
-                <div className="font-mono text-[10px] text-gray-500 uppercase tracking-[0.2em]">Indigenous IP</div>
+      {/* ══════════ TECH ══════════ */}
+      <section id="tech" className="py-20 px-6 md:px-12 max-w-7xl mx-auto">
+        <div className="text-center mb-14">
+          <h2 className="text-2xl md:text-3xl font-heading font-bold text-white tracking-widest mb-2">{c.techTitle}</h2>
+          <p className="font-mono text-sm" style={{ color: "rgba(0,240,255,0.55)" }}>{c.techSub}</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+          {[
+            { t: c.n1t, d: c.n1d, f: c.n1f, accent: "#00F0FF", border: "border-t-4 border-t-primary" },
+            { t: c.n2t, d: c.n2d, f: c.n2f, accent: "#93c5fd", border: "border-t-4 border-t-blue-400" },
+            { t: c.n3t, d: c.n3d, f: c.n3f, accent: "#00F0FF", border: "border-t-4 border-t-primary" },
+          ].map((n, i) => (
+            <div key={i} className={`bg-black/60 border border-primary/20 ${n.border} p-6 hover:border-primary/50 transition-all`} style={{ backdropFilter: "blur(4px)" }}>
+              <div className="font-heading font-bold text-lg mb-3" style={{ color: n.accent }}>{n.t}</div>
+              <p className="text-gray-400 text-sm mb-4 leading-relaxed">{n.d}</p>
+              <div className="flex items-center gap-2 font-mono text-xs border-t border-primary/15 pt-3" style={{ color: "rgba(0,240,255,0.65)" }}>
+                <span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>{n.f}
               </div>
             </div>
-            <BootTerminal lang={lang} />
+          ))}
+        </div>
+
+        {/* TEKNOFEST Highlight Card */}
+        <div className="mb-10 p-6 md:p-8" style={{ background: "linear-gradient(90deg, rgba(0,240,255,0.07) 0%, rgba(0,102,255,0.07) 100%)", borderLeft: "5px solid #00F0FF" }}>
+          <div className="font-heading font-bold text-xl text-white mb-1">{c.teknofestLabel}</div>
+          <div className="font-mono text-sm mb-3" style={{ color: "#aaccff" }}>{c.teknofestSub}</div>
+          <div className="border-t border-primary/20 pt-3 flex flex-wrap gap-4">
+            <div className="font-mono text-[10px] tracking-widest flex items-center gap-2" style={{ color: "#00F0FF" }}>
+              <span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>
+              {c.p1}
+            </div>
+            <div className="font-mono text-[10px] tracking-widest flex items-center gap-2" style={{ color: "#aaccff" }}>
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span>
+              {c.p2}
+            </div>
           </div>
-          <video src={telemetryVideo} autoPlay loop muted playsInline className="w-full" style={{ borderRadius: "1.5rem", border: "1px solid rgba(0,240,255,0.15)", boxShadow: "0 0 80px rgba(0,240,255,0.1)" }} />
+        </div>
+
+        {/* Competitive Edge */}
+        <div className="mb-16">
+          <h2 className="text-xl md:text-2xl font-heading font-bold text-center tracking-widest mb-8" style={{ color: "#00F0FF" }}>{c.compTitle}</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {[{ s: c.c1, sub: c.c1s }, { s: c.c2, sub: c.c2s }, { s: c.c3, sub: c.c3s }].map((item, i) => (
+              <div key={i} className="border border-primary/20 bg-black/40 p-6 text-center hover:border-primary transition-colors">
+                <div className="font-heading font-black text-white text-lg mb-2" style={{ textShadow: "0 0 10px rgba(0,240,255,0.4)" }}>{item.s}</div>
+                <div className="font-mono text-xs text-gray-400">{item.sub}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* System Architecture */}
+        <div>
+          <h2 className="text-xl md:text-2xl font-heading font-bold text-center tracking-widest mb-10" style={{ color: "#00F0FF" }}>{c.arch}</h2>
+          <div className="flex flex-col md:flex-row items-center justify-center">
+            {[
+              { l: c.core, d: c.coreDesc, accent: "#00F0FF", border: "4px solid transparent", borderLeft: "4px solid #00F0FF", bg: "#000" },
+              null,
+              { l: c.secrad, d: c.secradDesc, accent: "#93c5fd", border: "4px solid transparent", borderTop: "4px solid #3b82f6", bg: "rgba(0,240,255,0.04)" },
+              null,
+              { l: c.ebabil, d: c.ebabilDesc, accent: "#00F0FF", border: "4px solid transparent", borderRight: "4px solid #00F0FF", bg: "#000" },
+            ].map((node, i) => {
+              if (!node) return (
+                <React.Fragment key={i}>
+                  <div className="hidden md:block text-2xl mx-4 animate-pulse" style={{ color: "#00F0FF" }}>&#8594;</div>
+                  <div className="md:hidden text-2xl my-2 animate-pulse" style={{ color: "#00F0FF" }}>&#8595;</div>
+                </React.Fragment>
+              );
+              return (
+                <div key={i} className="w-full md:w-52 p-6 text-center font-mono border border-primary/20 hover:border-primary/50 transition-all" style={{ background: node.bg, borderLeftColor: node.borderLeft ? "#00F0FF" : undefined, borderTopColor: node.borderTop ? "#3b82f6" : undefined, borderRightColor: node.borderRight ? "#00F0FF" : undefined }}>
+                  <div className="font-heading font-bold text-base mb-2" style={{ color: node.accent }}>{node.l}</div>
+                  <div className="text-gray-400 text-xs whitespace-pre-line">{node.d}</div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* ══════════ NOOR-ONE ENGINE VIDEO ══════════ */}
-      <section className="py-24 border-t border-cyan-900/20" style={{ background: "#000" }}>
-        <div className="max-w-3xl mx-auto px-6 text-center">
-          <video src={engineVideo} autoPlay loop muted playsInline className="w-full mb-12" style={{ borderRadius: "50%", border: "4px solid rgba(0,240,255,0.2)", boxShadow: "0 0 100px rgba(0,240,255,0.2)" }} />
-          <h2 className="font-black uppercase tracking-tighter text-white mb-3" style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)", fontFamily: "Space Grotesk, sans-serif" }}>
-            {c.engineTitle}
+      <section id="ecosystem" className="py-24 px-6 md:px-12 border-t border-primary/10 bg-[#03050A]/80 relative overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 w-[650px] h-[650px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-900/10 blur-[120px] pointer-events-none" />
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="text-center mb-14">
+            <h2 className="font-heading text-3xl md:text-5xl font-black tracking-tighter text-white mb-4 glow-text">{c.ecosystemTitle}</h2>
+            <div className="h-1 w-24 mx-auto mb-5" style={{ background: "#00F0FF" }} />
+            <p className="font-mono text-xs md:text-sm tracking-[0.25em] uppercase" style={{ color: "#00F0FF" }}>{c.ecosystemSub}</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {c.ecosystemItems.map((item, i) => (
+              <div key={item.title} className={`group tilt-card glow-box border border-primary/15 bg-black/50 p-7 md:p-8 hover:border-primary/60 transition-all ${i === 0 ? "lg:col-span-2 border-primary/50" : ""}`} style={{ boxShadow: "0 0 25px rgba(0,240,255,0.08)", backdropFilter: "blur(5px)" }}>
+                <div className="text-4xl mb-5 grayscale group-hover:grayscale-0 transition-transform group-hover:scale-110 origin-left">{item.icon}</div>
+                <h3 className="font-heading text-xl font-bold text-white mb-3 tracking-wider">{item.title}</h3>
+                <div className="font-mono text-[10px] uppercase tracking-[0.2em] mb-3" style={{ color: "#00F0FF" }}>{item.spec}</div>
+                <p className="text-gray-400 text-sm leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════ GLOBAL STRATEGIC IMPACT ══════════ */}
+      <section className="py-16 border-t border-primary/20 bg-primary/5">
+        <div className="max-w-5xl mx-auto px-6 text-center">
+          <h2 className="font-heading text-xl md:text-2xl font-bold text-white mb-10 tracking-[0.2em] uppercase" style={{ color: "#00F0FF" }}>
+            {lang === "EN" ? "Global Strategic Impact" : "Küresel Stratejik Etki"}
           </h2>
-          <p className="font-mono text-cyan-400 text-xs tracking-[0.5em]">{c.engineSub}</p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              { value: "100%", unit: "", label: lang === "EN" ? "ITAR/EAR Free" : "ITAR/EAR Muaf" },
+              { value: "1/5", unit: "", label: lang === "EN" ? "BOM Cost" : "BOM Maliyeti" },
+              { value: "+30%", unit: "", label: lang === "EN" ? "Mission Range" : "Görev Menzili" },
+              { value: "Zero", unit: "", label: lang === "EN" ? "Cloud Dependency" : "Bulut Bağımlılığı" },
+            ].map((stat, i) => (
+              <div key={i} className="flex flex-col items-center gap-2">
+                <div className="font-heading font-black text-4xl md:text-5xl" style={{ color: "#00F0FF", textShadow: "0 0 20px rgba(0,240,255,0.5)" }}>
+                  {stat.value}
+                </div>
+                <div className="font-mono text-[10px] text-gray-400 uppercase tracking-widest">{stat.label}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ══════════ ROADMAP ══════════ */}
-      <section id="roadmap" className="py-24 px-6 border-t border-cyan-900/20">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="font-black uppercase tracking-tighter text-white mb-3" style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", fontFamily: "Space Grotesk, sans-serif" }}>
-              {c.roadTitle}
-            </h2>
-            <p className="font-mono text-cyan-400 text-xs tracking-[0.4em]">{c.roadSub}</p>
+      <section id="roadmap" className="py-20 bg-black border-t border-white/5">
+        <div className="max-w-6xl mx-auto px-6 md:px-12">
+          <div className="text-center mb-14">
+            <h2 className="text-2xl md:text-3xl font-heading font-bold text-white tracking-widest mb-2">{c.roadTitle}</h2>
+            <p className="font-mono text-sm" style={{ color: "rgba(0,240,255,0.55)" }}>{c.roadSub}</p>
           </div>
-
-          <div className="mb-12 p-6 text-center" style={{ background: "rgba(0,240,255,0.05)", border: "1px solid rgba(0,240,255,0.3)" }}>
-            <div className="font-mono text-[10px] text-cyan-400 tracking-[0.4em] mb-2 uppercase">{c.teknofestLabel}</div>
-            <div className="font-mono text-xs text-gray-500">{c.teknofestSub}</div>
-            <div className="flex justify-center gap-6 mt-4 flex-wrap">
-              <span className="font-mono text-[10px] text-cyan-500/70">{c.p1}</span>
-              <span className="font-mono text-[10px] text-cyan-500/70">|</span>
-              <span className="font-mono text-[10px] text-cyan-500/70">{c.p2}</span>
-            </div>
-          </div>
-
-          <div className="space-y-6">
-            {[
-              { year: c.m1y, title: c.m1t, desc: c.m1d },
-              { year: c.m2y, title: c.m2t, desc: c.m2d },
-              { year: c.m3y, title: c.m3t, desc: c.m3d },
-            ].map((m, i) => (
-              <div key={i} className="flex gap-6 items-start p-6" style={{ background: "rgba(10,15,25,0.6)", border: "1px solid rgba(0,240,255,0.15)", backdropFilter: "blur(8px)" }}>
-                <div className="font-black text-2xl flex-shrink-0" style={{ color: "#00F0FF", fontFamily: "Space Grotesk, sans-serif" }}>{m.year}</div>
-                <div>
-                  <div className="font-mono font-bold text-white text-sm tracking-wider mb-2">{m.title}</div>
-                  <div className="text-gray-400 text-sm leading-relaxed">{m.desc}</div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start">
+            {/* Timeline */}
+            <div className="space-y-8 border-l border-primary/20 pl-6">
+              {[
+                { y: c.m1y, t: c.m1t, d: c.m1d, active: true },
+                { y: c.m2y, t: c.m2t, d: c.m2d, active: false },
+                { y: c.m3y, t: c.m3t, d: c.m3d, active: false },
+              ].map((m, i) => (
+                <div key={i} className="relative">
+                  <div className={`absolute -left-[29px] top-1 w-3 h-3 rounded-full ${m.active ? "bg-primary" : "bg-gray-800 border border-gray-700"}`} style={m.active ? { boxShadow: "0 0 10px rgba(0,240,255,0.6)" } : {}} />
+                  <div className="font-mono text-xs mb-1 tracking-widest" style={{ color: m.active ? "#00F0FF" : "#4b5563" }}>{m.y}</div>
+                  <h3 className="font-heading text-xl font-bold mb-1" style={{ color: m.active ? "rgba(0,240,255,0.9)" : "#6b7280" }}>{m.t}</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: m.active ? "#9ca3af" : "#4b5563" }}>{m.d}</p>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+            {/* Boot Terminal */}
+            <BootTerminal lang={lang} />
           </div>
         </div>
       </section>
 
       {/* ══════════ CONTACT ══════════ */}
-      <section id="contact" className="py-24 px-6 border-t border-cyan-900/20" style={{ background: "rgba(0,0,0,0.6)" }}>
+      <section id="contact" className="py-20 px-6 md:px-12 border-t border-white/5">
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="font-black uppercase tracking-tighter text-white mb-4" style={{ fontSize: "clamp(2rem, 5vw, 3rem)", fontFamily: "Space Grotesk, sans-serif" }}>
-            {c.contactTitle}
-          </h2>
-          <p className="text-gray-400 text-lg leading-relaxed font-light mb-10">{c.contactSub}</p>
+          <h2 className="text-2xl md:text-3xl font-heading font-bold text-white tracking-widest mb-4">{c.contactTitle}</h2>
+          <p className="font-mono text-sm mb-10 max-w-xl mx-auto leading-relaxed" style={{ color: "rgba(0,240,255,0.65)" }}>{c.contactSub}</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
-            <a href="mailto:team@noornexus.com" className="font-mono font-bold text-sm tracking-[0.2em] uppercase px-8 py-4 text-black transition-all block" style={{ background: "#00F0FF" }} onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 0 30px rgba(0,240,255,0.5)")} onMouseLeave={e => (e.currentTarget.style.boxShadow = "none")}>
-              {c.teamCta}
-            </a>
-            <a href="mailto:invest@noornexus.com" className="font-mono font-bold text-sm tracking-[0.2em] uppercase px-8 py-4 transition-all block" style={{ color: "#00F0FF", border: "2px solid #00F0FF" }} onMouseEnter={e => { e.currentTarget.style.background = "#00F0FF"; e.currentTarget.style.color = "#000"; }} onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#00F0FF"; }}>
+            <a href="mailto:team@noornexus.com" className="inline-block font-mono font-bold text-xs tracking-[0.3em] uppercase px-8 py-4 text-black transition-all" style={{ background: "#00F0FF" }}>{c.teamCta}</a>
+            <a href="mailto:invest@noornexus.com" className="inline-block font-mono font-bold text-xs tracking-[0.3em] uppercase px-8 py-4 border transition-all" style={{ color: "#00F0FF", borderColor: "#00F0FF" }} onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.background="#00F0FF"; (e.currentTarget as HTMLAnchorElement).style.color="#000"; }} onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.background="transparent"; (e.currentTarget as HTMLAnchorElement).style.color="#00F0FF"; }}>
               {c.investCta}
             </a>
           </div>
-          <div className="font-mono text-[11px] text-gray-600 space-y-1">
-            <p>contact@noornexus.com · invest@noornexus.com · telemetry.noornexus.space</p>
+          <div className="font-mono text-[11px] text-gray-600 flex flex-wrap justify-center gap-3">
+            <span>contact@noornexus.com</span><span style={{ color: "rgba(0,240,255,0.2)" }}>·</span>
+            <span>invest@noornexus.com</span><span style={{ color: "rgba(0,240,255,0.2)" }}>·</span>
+            <span>telemetry.noornexus.space</span>
           </div>
         </div>
       </section>
 
-      {/* ══════════ FOOTER with video BG ══════════ */}
-      <footer className="py-16 border-t border-white/5 text-center relative overflow-hidden" style={{ background: "#000" }}>
-        <video src={footerVideo} autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover pointer-events-none" style={{ opacity: 0.15 }} />
-        <div className="relative z-10">
-          <div className="font-mono text-xl font-black text-white mb-3">NOOR<span style={{ color: "#00F0FF" }}>NEXUS</span></div>
-          <p className="font-mono text-[10px] text-gray-600 uppercase tracking-[0.8em]">{c.footer}</p>
-          <p className="font-mono text-[9px] text-gray-700 mt-2 tracking-widest">BEYOND SILICON // ZERO TRUST // ZERO LATENCY</p>
+      {/* ══════════ PARTNERS ══════════ */}
+      <section className="border-t border-primary/20 py-8 bg-black/80 text-center">
+        <div className="font-mono text-[10px] text-gray-500 tracking-[0.3em] uppercase mb-4">{c.alignment}</div>
+        <div className="flex flex-wrap justify-center items-center gap-3 md:gap-8 font-bold text-sm text-gray-400">
+          <span>{c.p1}</span><span style={{ color: "#00F0FF" }}>|</span>
+          <span>{c.p2}</span><span style={{ color: "#00F0FF" }}>|</span>
+          <span>{c.p3}</span>
         </div>
+      </section>
+      <footer className="bg-black py-6 border-t border-white/5 text-center">
+        <div className="font-mono text-[10px] text-gray-600 tracking-widest">{c.footer}</div>
       </footer>
     </div>
   );
