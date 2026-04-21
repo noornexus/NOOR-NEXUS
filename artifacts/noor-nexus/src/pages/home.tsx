@@ -532,30 +532,6 @@ export default function Home() {
         )}
       </button>
 
-      {/* ══════════ FIXED LANG TOGGLE (always visible) ══════════ */}
-      <div className="fixed bottom-6 right-6 z-[999] flex gap-0 shadow-2xl" style={{ boxShadow: "0 0 30px rgba(0,240,255,0.25)" }}>
-        <button
-          onClick={() => setLang("EN")}
-          className="font-mono font-black text-sm tracking-widest px-5 py-3 transition-all border-r-0"
-          style={{
-            background: lang === "EN" ? "#00F0FF" : "rgba(3,5,10,0.95)",
-            color: lang === "EN" ? "#000" : "rgba(0,240,255,0.7)",
-            border: "2px solid #00F0FF",
-            borderRight: "1px solid rgba(0,240,255,0.3)",
-          }}
-        >EN</button>
-        <button
-          onClick={() => setLang("TR")}
-          className="font-mono font-black text-sm tracking-widest px-5 py-3 transition-all"
-          style={{
-            background: lang === "TR" ? "#00F0FF" : "rgba(3,5,10,0.95)",
-            color: lang === "TR" ? "#000" : "rgba(0,240,255,0.7)",
-            border: "2px solid #00F0FF",
-            borderLeft: "1px solid rgba(0,240,255,0.3)",
-          }}
-        >TR</button>
-      </div>
-
       {/* ══════════ MOBILE MENU OVERLAY ══════════ */}
       <div
         className={`nx-menu-overlay${menuOpen ? " open" : ""}`}
@@ -657,14 +633,6 @@ export default function Home() {
             <h1 className="font-heading font-black uppercase tracking-tighter leading-none" style={{ fontSize: "clamp(3.5rem, 10vw, 9rem)", color: "#00F0FF", textShadow: "0 0 12px rgba(0,240,255,0.7), 0 0 50px rgba(0,240,255,0.35)" }}>{c.headline2}</h1>
           </div>
           <p className="text-lg md:text-xl text-white/85 font-light tracking-wide max-w-md">{c.sub}</p>
-          {/* Brand vibrating-light symbol — "we vibrate the light" */}
-          <svg className="nx-vibrate-symbol" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true">
-            <circle className="ring ring-1" cx="32" cy="32" r="10" />
-            <circle className="ring ring-2" cx="32" cy="32" r="10" />
-            <circle className="ring ring-3" cx="32" cy="32" r="10" />
-            <circle className="core" cx="32" cy="32" r="3.5" />
-            <path className="wave" d="M0,32 Q30,12 60,32 T120,32 T180,32 T240,32 T300,32 T360,32" />
-          </svg>
           <p className="text-sm font-mono max-w-sm" style={{ color: "rgba(0,240,255,0.65)" }}>{c.tagline}</p>
           <div className="flex flex-col sm:flex-row items-start gap-4 mt-1">
             <button onClick={() => scrollTo("tech")} className="font-mono font-bold text-sm tracking-[0.2em] uppercase px-8 py-4 text-black transition-all" style={{ background: "#00F0FF" }} onMouseEnter={e => e.currentTarget.style.boxShadow="0 0 30px rgba(0,240,255,0.5)"} onMouseLeave={e => e.currentTarget.style.boxShadow="none"}>
@@ -886,7 +854,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {c.ecosystemItems.map((item, i) => {
-              const isFeatured = i < 2;
+              const isFeatured = true;
               return (
                 <div
                   key={item.title}
