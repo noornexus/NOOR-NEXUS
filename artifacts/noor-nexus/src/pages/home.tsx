@@ -6,6 +6,7 @@ import footerVideo from "@assets/2026-03-27_19:31:40_1776735618942.mov";
 import missionVideo1 from "@assets/gemini_generated_video_848A0AD6_1776735063574.mov";
 import missionVideo2 from "@assets/gemini_generated_video_6609AD20_1776735063575.mov";
 import missionVideo3 from "@assets/2865399005429584683_1776735063575.mov";
+import manifestoAudioSrc from "@assets/ElevenLabs_2026-04-21T02_55_48_Marcus_-_Robotic,_Deep_and_Smoo_1776740176801.mp3";
 
 const VIDEO_SRC = telemetryVideo;
 const MISSION_VIDEOS = [missionVideo1, missionVideo2, missionVideo3];
@@ -134,7 +135,7 @@ const TRANSLATIONS = {
     mediaItems: [
       { label: "NOOR COMMAND", desc: "Sovereign command atmosphere for investor and jury presentation." },
       { label: "AXION VECTOR", desc: "Autonomous mobility vision powered by NOOR-1 deterministic control." },
-      { label: "ECOSYSTEM FIELD", desc: "Ten-domain expansion narrative for TEKNOFEST 2026 outreach." },
+      { label: "ECOSYSTEM FIELD", desc: "Twelve-domain expansion narrative for TEKNOFEST 2026 outreach." },
     ],
     lat: "LATENCY", latDesc: "Deterministic execution",
     pwr: "ACTIVE POWER", pwrDesc: "10× edge GPU efficiency",
@@ -165,8 +166,10 @@ const TRANSLATIONS = {
     axiomFuture: "NOOR-1 Quantum Core processes data with photons, not electrons, protected by SECRAD quantum-resistant security.",
     m1y: "2026", m1t: "TRL-6 & Incorporation", m1d: "1,000,000 TL TEKNOFEST Accelerator. RISC-V field validation, NOOR AXION wind-tunnel plan with ITU Trisonic Lab, and first B2B pilot licensing.",
     ecosystemTitle: "SOVEREIGN ECOSYSTEM",
-    ecosystemSub: "One Core. Ten Domains. Absolute Sovereignty.",
+    ecosystemSub: "One Core. Twelve Domains. Total Dominance.",
     ecosystemItems: [
+      { icon: "🧠", title: "NOOR-FATİH AI", spec: "Cognitive Sovereign // Neural Conquest", desc: "Sovereign cognitive core of the entire NOOR stack. Universal-IQ engine — the conqueror of intelligence, processing context at deterministic edge speed." },
+      { icon: "🚁", title: "NOOR-AIR", spec: "VTOL // Urban Taxi // Autonomous Logistics", desc: "Autonomous VTOL urban air taxi and logistics robot. Silicon-agnostic flight control with 98.7ns deterministic response — zero human pilot dependency." },
       { icon: "🤖", title: "NOOR PARS", spec: "Quadruped // 98.7ns // EOD", desc: "Quadrupedal autonomous sentry. Real-time terrain adaptation and explosive ordnance disposal (EOD) intelligence powered by 98.7ns deterministic edge compute." },
       { icon: "📡", title: 'NOOR-EW "SHIELD"', spec: "Elec. Warfare // ns-class // AI-Driven", desc: "AI-driven Electronic Warfare. Sovereign signal dominance and stand-off jamming in contested electromagnetic environments — processed at the edge in nanoseconds." },
       { icon: "🛰️", title: "NOOR-SAT", spec: "Quantum Sentinel", desc: "Celestial quantum-secure satellite operations running on bare-metal RISC-V." },
@@ -203,7 +206,7 @@ const TRANSLATIONS = {
     mediaItems: [
       { label: "NOOR KOMUTA", desc: "Yatırımcı ve jüri sunumu için egemen komuta atmosferi." },
       { label: "AXION VEKTÖRÜ", desc: "NOOR-1 deterministik kontrolüyle desteklenen otonom mobilite vizyonu." },
-      { label: "EKOSİSTEM SAHASI", desc: "TEKNOFEST 2026 iletişimi için on alanlı genişleme anlatısı." },
+      { label: "EKOSİSTEM SAHASI", desc: "TEKNOFEST 2026 iletişimi için on iki alanlı genişleme anlatısı." },
     ],
     lat: "GECİKME", latDesc: "Deterministik yürütme",
     pwr: "AKTİF GÜÇ", pwrDesc: "Uç GPU'ya 10× daha verimli",
@@ -234,8 +237,10 @@ const TRANSLATIONS = {
     axiomFuture: "NOOR-1 Quantum Core veriyi elektronla değil fotonla işler; SECRAD kuantum-dirençli güvenlik mimarisiyle korunur.",
     m1y: "2026", m1t: "TRL-6 & Şirketleşme", m1d: "1.000.000 TL TEKNOFEST Hızlandırma. RISC-V saha validasyonu, İTÜ Trisonik Lab ile NOOR AXION rüzgar tüneli planı ve ilk B2B pilot lisanslama.",
     ecosystemTitle: "EGEMEN EKOSİSTEM",
-    ecosystemSub: "Tek Çekirdek. On Alan. Mutlak Egemenlik.",
+    ecosystemSub: "Tek Çekirdek. On İki Alan. Mutlak Egemenlik.",
     ecosystemItems: [
+      { icon: "🧠", title: "NOOR-FATİH AI", spec: "Bilişsel Egemen // Nöral Fetih", desc: "Tüm NOOR yığınının egemen bilişsel çekirdeği. Evrensel-IQ motoru — zekanın fatihi, bağlamı deterministik uç hızında işler." },
+      { icon: "🚁", title: "NOOR-AIR", spec: "VTOL // Uçan Taksi // Otonom Lojistik", desc: "Otonom VTOL kentsel uçan taksi ve lojistik robotu. 98.7ns deterministik tepki ile silikon-bağımsız uçuş kontrolü — sıfır insan pilot bağımlılığı." },
       { icon: "🤖", title: "NOOR PARS", spec: "Quadruped // 98.7ns // EOD", desc: "Dört ayaklı otonom nöbetçi. 98.7ns deterministik uç bilişim ile gerçek zamanlı arazi adaptasyonu ve patlayıcı madde imha (EOD) zekası." },
       { icon: "📡", title: 'NOOR-EW "SHIELD"', spec: "Elek. Harp // ns-sınıf // YZ-Güdümlü", desc: "Yapay Zeka tabanlı Elektronik Harp. Çekişmeli elektromanyetik ortamlarda egemen sinyal dominansı ve stand-off karıştırma — nanosaniyeler içinde uçta işleme." },
       { icon: "🛰️", title: "NOOR-SAT", spec: "Quantum Sentinel", desc: "Bare-metal RISC-V üzerinde çalışan kuantum-güvenli model uydu operasyonları." },
@@ -263,54 +268,64 @@ const NAV_IDS = ["home", "tech", "ecosystem", "roadmap", "contact"];
 export default function Home() {
   const [lang, setLang] = useState<"EN" | "TR">("EN");
   const [spotlight, setSpotlight] = useState({ x: 0, y: 0, visible: false });
+  const [audioPlaying, setAudioPlaying] = useState(false);
+  const [audioMuted, setAudioMuted] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const clock = useClock();
   const c = TRANSLATIONS[lang];
-  const manifestoIndexRef = useRef(0);
-  const manifestoTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
-  // Auto-play manifesto speech on page load
+  // Auto-play manifesto MP3 on page load / first interaction
   useEffect(() => {
-    let cancelled = false;
-    const startDelay = setTimeout(() => {
-      if (cancelled) return;
-      manifestoIndexRef.current = 0;
+    const audio = new Audio(manifestoAudioSrc);
+    audio.loop = false;
+    audio.volume = 0.72;
+    audioRef.current = audio;
 
-      const speakNext = () => {
-        if (cancelled) return;
-        const i = manifestoIndexRef.current;
-        if (i < MANIFESTO_LINES.length && typeof window !== "undefined" && window.speechSynthesis) {
-          const line = MANIFESTO_LINES[i];
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(line);
-          utter.lang = "en-US";
-          utter.rate = 0.82;
-          utter.pitch = 0.55;
-          utter.volume = 1;
-          utter.onend = () => {
-            if (!cancelled) {
-              manifestoIndexRef.current++;
-              manifestoTimeoutRef.current = setTimeout(speakNext, 400);
-            }
-          };
-          window.speechSynthesis.speak(utter);
-        }
-      };
-      speakNext();
-    }, 1200);
+    const tryPlay = () => {
+      audio.play().then(() => setAudioPlaying(true)).catch(() => {});
+    };
+
+    tryPlay();
+
+    const handleInteraction = () => {
+      if (audio.paused) {
+        tryPlay();
+      }
+      document.removeEventListener("click", handleInteraction);
+      document.removeEventListener("keydown", handleInteraction);
+      document.removeEventListener("touchstart", handleInteraction);
+    };
+
+    document.addEventListener("click", handleInteraction);
+    document.addEventListener("keydown", handleInteraction);
+    document.addEventListener("touchstart", handleInteraction);
+
+    audio.onended = () => setAudioPlaying(false);
 
     return () => {
-      cancelled = true;
-      clearTimeout(startDelay);
-      if (manifestoTimeoutRef.current) clearTimeout(manifestoTimeoutRef.current);
-      if (typeof window !== "undefined" && window.speechSynthesis) {
-        window.speechSynthesis.cancel();
-      }
+      audio.pause();
+      document.removeEventListener("click", handleInteraction);
+      document.removeEventListener("keydown", handleInteraction);
+      document.removeEventListener("touchstart", handleInteraction);
     };
   }, []);
+
+  const toggleAudioMute = () => {
+    if (!audioRef.current) return;
+    if (audioRef.current.paused) {
+      audioRef.current.currentTime = 0;
+      audioRef.current.play().then(() => setAudioPlaying(true)).catch(() => {});
+      setAudioMuted(false);
+    } else {
+      audioRef.current.pause();
+      setAudioPlaying(false);
+      setAudioMuted(true);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#030508] text-[#e0e4f0] relative overflow-x-hidden" onMouseMove={(e) => setSpotlight({ x: e.clientX, y: e.clientY, visible: true })} onMouseLeave={() => setSpotlight(prev => ({ ...prev, visible: false }))}>
@@ -325,6 +340,30 @@ export default function Home() {
       <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden mix-blend-screen">
         <div className="w-full animate-scanline" style={{ height: "120px", background: "linear-gradient(0deg, rgba(0,240,255,0) 0%, rgba(0,240,255,0.06) 50%, rgba(0,240,255,0) 100%)" }} />
       </div>
+
+      {/* ══════════ AUDIO CONTROL ══════════ */}
+      <button
+        onClick={toggleAudioMute}
+        className="fixed bottom-6 left-6 z-[999] flex items-center gap-2 font-mono text-[10px] tracking-widest uppercase px-4 py-3 transition-all"
+        style={{
+          background: audioPlaying ? "rgba(0,240,255,0.12)" : "rgba(3,5,10,0.95)",
+          border: "1px solid",
+          borderColor: audioPlaying ? "#00F0FF" : "rgba(0,240,255,0.3)",
+          color: audioPlaying ? "#00F0FF" : "rgba(0,240,255,0.5)",
+          boxShadow: audioPlaying ? "0 0 20px rgba(0,240,255,0.2)" : "none",
+        }}
+        title={audioPlaying ? "Pause Manifesto" : "Play Manifesto"}
+      >
+        <span style={{ fontSize: "14px" }}>{audioPlaying ? "⏸" : "▶"}</span>
+        <span>{audioPlaying ? "MANIFESTO" : "PLAY"}</span>
+        {audioPlaying && (
+          <span className="flex gap-[2px] items-end" style={{ height: "12px" }}>
+            {[0.4, 0.7, 0.5, 0.6, 0.45].map((d, i) => (
+              <span key={i} className="inline-block w-[3px] bg-current animate-bounce" style={{ animationDuration: `${d}s`, height: `${6 + i * 2}px` }} />
+            ))}
+          </span>
+        )}
+      </button>
 
       {/* ══════════ FIXED LANG TOGGLE (always visible) ══════════ */}
       <div className="fixed bottom-6 right-6 z-[999] flex gap-0 shadow-2xl" style={{ boxShadow: "0 0 30px rgba(0,240,255,0.25)" }}>
@@ -620,15 +659,58 @@ export default function Home() {
             <div className="h-1 w-24 mx-auto mb-5" style={{ background: "#00F0FF" }} />
             <p className="font-mono text-xs md:text-sm tracking-[0.25em] uppercase" style={{ color: "#00F0FF" }}>{c.ecosystemSub}</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {c.ecosystemItems.map((item, i) => (
-              <div key={item.title} className={`group tilt-card glow-box border border-primary/15 bg-black/50 p-7 md:p-8 hover:border-primary/60 transition-all ${i === 0 ? "lg:col-span-2 border-primary/50" : ""}`} style={{ boxShadow: "0 0 25px rgba(0,240,255,0.08)", backdropFilter: "blur(5px)" }}>
-                <div className="text-4xl mb-5 grayscale group-hover:grayscale-0 transition-transform group-hover:scale-110 origin-left">{item.icon}</div>
-                <h3 className="font-heading text-xl font-bold text-white mb-3 tracking-wider">{item.title}</h3>
-                <div className="font-mono text-[10px] uppercase tracking-[0.2em] mb-3" style={{ color: "#00F0FF" }}>{item.spec}</div>
-                <p className="text-gray-400 text-sm leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {c.ecosystemItems.map((item, i) => {
+              const isFeatured = i < 2;
+              return (
+                <div
+                  key={item.title}
+                  className={`group relative overflow-hidden border bg-black/60 p-7 md:p-8 transition-all duration-500 cursor-default ${isFeatured ? "lg:col-span-1 border-primary/50" : "border-primary/15"}`}
+                  style={{
+                    boxShadow: isFeatured ? "0 0 50px rgba(0,240,255,0.18), inset 0 0 30px rgba(0,240,255,0.03)" : "0 0 20px rgba(0,240,255,0.05)",
+                    backdropFilter: "blur(10px)",
+                    transition: "all 0.4s ease",
+                  }}
+                  onMouseEnter={e => {
+                    (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 80px rgba(0,240,255,0.35), inset 0 0 40px rgba(0,240,255,0.06)";
+                    (e.currentTarget as HTMLDivElement).style.borderColor = "#00F0FF";
+                    (e.currentTarget as HTMLDivElement).style.transform = "translateY(-6px) scale(1.01)";
+                  }}
+                  onMouseLeave={e => {
+                    (e.currentTarget as HTMLDivElement).style.boxShadow = isFeatured ? "0 0 50px rgba(0,240,255,0.18), inset 0 0 30px rgba(0,240,255,0.03)" : "0 0 20px rgba(0,240,255,0.05)";
+                    (e.currentTarget as HTMLDivElement).style.borderColor = isFeatured ? "rgba(0,240,255,0.5)" : "rgba(0,240,255,0.15)";
+                    (e.currentTarget as HTMLDivElement).style.transform = "none";
+                  }}
+                >
+                  {/* Background grid accent */}
+                  <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    style={{ background: "radial-gradient(circle at 20% 30%, rgba(0,240,255,0.06) 0%, transparent 70%)" }} />
+
+                  {/* Domain number */}
+                  <div className="absolute top-4 right-4 font-mono text-[9px] tracking-[0.3em] opacity-30 group-hover:opacity-60 transition-opacity"
+                    style={{ color: "#00F0FF" }}>
+                    DOM-{String(i + 1).padStart(2, "0")}
+                  </div>
+
+                  {/* Status dot */}
+                  <div className="flex items-center gap-2 mb-5">
+                    <div className="w-2 h-2 rounded-full animate-pulse" style={{ background: isFeatured ? "#00F0FF" : "rgba(0,240,255,0.5)", boxShadow: isFeatured ? "0 0 8px #00F0FF" : "none" }} />
+                    <span className="font-mono text-[8px] tracking-[0.35em] uppercase" style={{ color: isFeatured ? "#00F0FF" : "rgba(0,240,255,0.45)" }}>
+                      {isFeatured ? "ACTIVE // ONLINE" : "STANDBY"}
+                    </span>
+                  </div>
+
+                  <div className="text-4xl mb-4 transition-transform duration-300 group-hover:scale-110 origin-left">{item.icon}</div>
+                  <h3 className="font-heading text-lg font-black text-white mb-2 tracking-wider group-hover:text-cyan-100 transition-colors">{item.title}</h3>
+                  <div className="font-mono text-[9px] uppercase tracking-[0.2em] mb-4 pb-3 border-b border-primary/10" style={{ color: "#00F0FF" }}>{item.spec}</div>
+                  <p className="text-gray-500 text-xs leading-relaxed group-hover:text-gray-300 transition-colors duration-300">{item.desc}</p>
+
+                  {/* Bottom scan line */}
+                  <div className="absolute bottom-0 left-0 right-0 h-[1px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    style={{ background: "linear-gradient(90deg, transparent, #00F0FF, transparent)" }} />
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
