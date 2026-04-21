@@ -6,7 +6,7 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 
 ## Artifacts
 
-- `artifacts/noor-nexus`: React/Vite web app for the NOOR NEXUS sovereign edge intelligence landing page. It includes EN/TR language switching, live terminal telemetry, imported manifesto and mission video media, NOOR AXIOM value proposition, metrics, NOOR-1 architecture, eight-domain sovereign ecosystem cards (including NOOR AXION and NOORLINER), roadmap, and contact sections.
+- `artifacts/noor-nexus`: React/Vite web app for the NOOR NEXUS sovereign edge intelligence landing page. Features: Entry Guard splash screen with "INITIATE SYSTEM" button; Sovereign Manifesto modal with Web Speech API TTS; hamburger mobile navigation; EN/TR language switching; hero video with HUD frame (2026-03-27 recording); 4 key videos embedded (hero, telemetry, NOOR-ONE engine, footer background); 10-domain ecosystem cards including NOOR PARS 🤖, NOOR CEZERİ 🦾, NOOR PHONE 📱; live terminal telemetry boot sequence; metrics strip (98.7ns, 0.31W, 16.8µW/MHz, ITAR-FREE); NOOR-ONE engine video; roadmap and contact sections.
 - `artifacts/data-app`: Data visualization dashboard for NOOR NEXUS telemetry at `/data-app/`. It uses generated API hooks, Recharts, CSV export, print/PDF export, dark mode, auto-refresh controls, KPI cards, telemetry charts, domain readiness, TRL roadmap, and milestone table views backed by shared API routes.
 - `artifacts/api-server`: Shared Express API service. It serves health checks and NOOR telemetry endpoints under `/api/noor/telemetry/*` for the dashboard.
 
