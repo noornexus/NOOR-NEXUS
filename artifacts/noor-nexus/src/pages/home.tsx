@@ -1,13 +1,31 @@
 import React, { useState, useEffect, useRef } from "react";
 import crystalLogo from "@assets/IMG_6261_1776516338506.jpeg";
 import noorLogo from "@assets/IMG_6261_1776456189076.jpeg";
-import manifestoVideo from "@assets/gemini_generated_video_021475F5_1776628630969.mov";
-import commandVideo from "@assets/gemini_generated_video_6609AD20_1776635394444.mp4";
+import heroVideo from "@assets/2026-03-27_19:31:40_1776733303676.mov";
+import commandVideo from "@assets/gemini_generated_video_6609AD20_1776733144255.mov";
+import photonicVideo from "@assets/gemini_generated_video_848A0AD6_1776733144255.mov";
 import axionVideo from "@assets/gemini_generated_video_AAA1E914_1776635411123.mp4";
 import ecosystemVideo from "@assets/2865399005429584683_1776635436000.mp4";
 
-const VIDEO_SRC = manifestoVideo;
 const MISSION_VIDEOS = [commandVideo, axionVideo, ecosystemVideo];
+
+const MANIFESTO_LINES = [
+  "The Silicon Age… is dead.",
+  "Mathematics failed. RSA is broken.",
+  "The world you knew… is now a fragile relic of a bypassed era.",
+  "We do not burn fuel; we vibrate the light.",
+  "We do not predict the future; we seal it.",
+  "This is not just an operating system.",
+  "This is an evolutionary leap.",
+  "Deterministic Kernel Architecture. RISC-V Optimized.",
+  "Driven by the NOOR‑ONE Photonic Engine.",
+  "Protected by the SECRAD Quantum Seal.",
+  "0.31W Power. 98.7ns Latency. Absolute Immunity.",
+  "NOOR NEXUS.",
+  "Beyond Silicon.",
+  "Deep-Tech Sovereign Intelligence.",
+  "The Age of Noor.",
+];
 
 const BOOT_LINES: Record<"EN"|"TR", string[]> = {
   EN: [
@@ -16,7 +34,7 @@ const BOOT_LINES: Record<"EN"|"TR", string[]> = {
     "> Latency: 98.7 ns (Deterministic) | Jitter: <5ms",
     "> Power Draw: 0.31W | Thermal Delta: +2.4°C",
     "> RISC-V Optimized | 16.8 µW/MHz/DMIPS",
-    "> NOOR-QUAD 'PARS': ONLINE | EOD & Terrain AI",
+    "> NOOR PARS: ONLINE | EOD & Terrain AI",
     "> NOOR-EW 'SHIELD': ONLINE | Spectrum Dominance",
     "> Target: TEKNOFEST 1.000.000 TL Accelerator",
     "> Sovereign Core: ONLINE",
@@ -27,7 +45,7 @@ const BOOT_LINES: Record<"EN"|"TR", string[]> = {
     "> Gecikme: 98.7 ns (Deterministik) | Sapma: <5ms",
     "> Güç Tüketimi: 0.31W | Isıl Artış: +2.4°C",
     "> RISC-V Optimize | 16.8 µW/MHz/DMIPS",
-    "> NOOR-QUAD 'PARS': ÇEVRİMİÇİ | EOD & Arazi Zekası",
+    "> NOOR PARS: ÇEVRİMİÇİ | EOD & Arazi Zekası",
     "> NOOR-EW 'SHIELD': ÇEVRİMİÇİ | Spektrum Egemenliği",
     "> Hedef: TEKNOFEST 1.000.000 TL Hızlandırıcı",
     "> Egemen Çekirdek: ÇEVRİMİÇİ",
@@ -55,7 +73,6 @@ function BootTerminal({ lang }: { lang: "EN" | "TR" }) {
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    // Reset on language change
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
     setLines([]);
     setDone(false);
@@ -147,13 +164,15 @@ const TRANSLATIONS = {
     axiomFuture: "NOOR-1 Quantum Core processes data with photons, not electrons, protected by SECRAD quantum-resistant security.",
     m1y: "2026", m1t: "TRL-6 & Incorporation", m1d: "1,000,000 TL TEKNOFEST Accelerator. RISC-V field validation, NOOR AXION wind-tunnel plan with ITU Trisonic Lab, and first B2B pilot licensing.",
     ecosystemTitle: "SOVEREIGN ECOSYSTEM",
-    ecosystemSub: "One Core. Eight Domains. Absolute Sovereignty.",
+    ecosystemSub: "One Core. Ten Domains. Absolute Sovereignty.",
     ecosystemItems: [
-      { icon: "🐾", title: 'NOOR-QUAD "PARS"', spec: "Quadruped // 98.7ns // EOD", desc: "Quadrupedal autonomous sentry. Real-time terrain adaptation and explosive ordnance disposal (EOD) intelligence powered by 98.7ns deterministic edge compute." },
+      { icon: "🤖", title: "NOOR PARS", spec: "Quadruped // 98.7ns // EOD", desc: "Quadrupedal autonomous sentry. Real-time terrain adaptation and explosive ordnance disposal (EOD) intelligence powered by 98.7ns deterministic edge compute." },
       { icon: "📡", title: 'NOOR-EW "SHIELD"', spec: "Elec. Warfare // ns-class // AI-Driven", desc: "AI-driven Electronic Warfare. Sovereign signal dominance and stand-off jamming in contested electromagnetic environments — processed at the edge in nanoseconds." },
       { icon: "🛰️", title: "NOOR-SAT", spec: "Quantum Sentinel", desc: "Celestial quantum-secure satellite operations running on bare-metal RISC-V." },
       { icon: "🛸", title: "EBABIL-AI", spec: "Swarm Sentience", desc: "Decentralized mesh intelligence for autonomous UAV swarms with zero single point of failure." },
       { icon: "🌊", title: "KAYI-SU V3", spec: "Maritime Dominance", desc: "Underwater autonomy using QUTSAL energy recovery algorithms for extended deep-sea missions." },
+      { icon: "🦾", title: "NOOR CEZERİ", spec: "Humanoid Intelligence", desc: "Full-body humanoid AI platform with advanced bipedal locomotion and sovereign-edge neural processing." },
+      { icon: "📱", title: "NOOR PHONE", spec: "Sovereign Mobile", desc: "Quantum-sealed mobile device running on the indigenous NOOR OS stack — zero cloud dependency, maximum privacy." },
       { icon: "🚄", title: "NOOR LINER", spec: "Hyperloop // 1200+ km/h // <10ms", desc: "Sub-vacuum maglev transport stabilized by deterministic low-latency control and TÜBİTAK RUTE pre-feasibility path." },
       { icon: "⛓️", title: "NOOR-LEDGER", spec: "Sovereign Finance", desc: "Sovereign financial fabric sealed with SECRAD quantum-resistant settlement logic." },
       { icon: "🧬", title: "NOOR-HEAL", spec: "Bio-Defense", desc: "Edge-AI biological defense layer for rapid anomaly detection and autonomous response in under 10 seconds." },
@@ -214,13 +233,15 @@ const TRANSLATIONS = {
     axiomFuture: "NOOR-1 Quantum Core veriyi elektronla değil fotonla işler; SECRAD kuantum-dirençli güvenlik mimarisiyle korunur.",
     m1y: "2026", m1t: "TRL-6 & Şirketleşme", m1d: "1.000.000 TL TEKNOFEST Hızlandırma. RISC-V saha validasyonu, İTÜ Trisonik Lab ile NOOR AXION rüzgar tüneli planı ve ilk B2B pilot lisanslama.",
     ecosystemTitle: "EGEMEN EKOSİSTEM",
-    ecosystemSub: "Tek çekirdek. Sekiz alan. Mutlak egemenlik.",
+    ecosystemSub: "Tek Çekirdek. On Alan. Mutlak Egemenlik.",
     ecosystemItems: [
-      { icon: "🐾", title: 'NOOR-QUAD "PARS"', spec: "Quadruped // 98.7ns // EOD", desc: "Dört ayaklı otonom nöbetçi. 98.7ns deterministik uç bilişim ile gerçek zamanlı arazi adaptasyonu ve patlayıcı madde imha (EOD) zekası." },
+      { icon: "🤖", title: "NOOR PARS", spec: "Quadruped // 98.7ns // EOD", desc: "Dört ayaklı otonom nöbetçi. 98.7ns deterministik uç bilişim ile gerçek zamanlı arazi adaptasyonu ve patlayıcı madde imha (EOD) zekası." },
       { icon: "📡", title: 'NOOR-EW "SHIELD"', spec: "Elek. Harp // ns-sınıf // YZ-Güdümlü", desc: "Yapay Zeka tabanlı Elektronik Harp. Çekişmeli elektromanyetik ortamlarda egemen sinyal dominansı ve stand-off karıştırma — nanosaniyeler içinde uçta işleme." },
       { icon: "🛰️", title: "NOOR-SAT", spec: "Quantum Sentinel", desc: "Bare-metal RISC-V üzerinde çalışan kuantum-güvenli model uydu operasyonları." },
       { icon: "🛸", title: "EBABIL-AI", spec: "Swarm Sentience", desc: "Otonom İHA sürüleri için merkeziyetsiz ağ zekası ve sıfır tek nokta hata riski." },
       { icon: "🌊", title: "KAYI-SU V3", spec: "Maritime Dominance", desc: "Uzun süreli derin deniz görevleri için QUTSAL enerji geri kazanımlı su altı otonomisi." },
+      { icon: "🦾", title: "NOOR CEZERİ", spec: "Humanoid Intelligence", desc: "Gelişmiş iki ayaklı hareket ve egemen uç nöral işleme ile tam vücut insansı YZ platformu." },
+      { icon: "📱", title: "NOOR PHONE", spec: "Sovereign Mobile", desc: "Yerli NOOR İS yığını üzerinde çalışan kuantum mühürlü mobil cihaz — sıfır bulut bağımlılığı, maksimum gizlilik." },
       { icon: "🚄", title: "NOOR LINER", spec: "Hyperloop // 1200+ km/s // <10ms", desc: "Deterministik düşük gecikmeli kontrol ve TÜBİTAK RUTE ön fizibilite yolu ile vakum altı maglev ulaşım." },
       { icon: "⛓️", title: "NOOR-LEDGER", spec: "Sovereign Finance", desc: "SECRAD kuantum-dirençli mutabakat mantığıyla mühürlenmiş egemen finansal ağ." },
       { icon: "🧬", title: "NOOR-HEAL", spec: "Bio-Defense", desc: "Hızlı anomali tespiti ve 10 saniye içinde otonom müdahale için Edge-AI biyolojik savunma katmanı." },
@@ -241,12 +262,74 @@ const NAV_IDS = ["home", "tech", "ecosystem", "roadmap", "contact"];
 export default function Home() {
   const [lang, setLang] = useState<"EN" | "TR">("EN");
   const [spotlight, setSpotlight] = useState({ x: 0, y: 0, visible: false });
+  const [showEntry, setShowEntry] = useState(true);
+  const [showManifesto, setShowManifesto] = useState(false);
+  const [manifestoText, setManifestoText] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
   const clock = useClock();
   const c = TRANSLATIONS[lang];
+  const manifestoIndexRef = useRef(0);
+  const manifestoTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
+
+  const speakLine = (text: string) => {
+    if (typeof window === "undefined" || !window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "en-US";
+    utter.rate = 0.82;
+    utter.pitch = 0.55;
+    utter.volume = 1;
+    window.speechSynthesis.speak(utter);
+  };
+
+  const runManifestoSequence = () => {
+    manifestoIndexRef.current = 0;
+    setManifestoText("");
+
+    const next = () => {
+      const i = manifestoIndexRef.current;
+      if (i < MANIFESTO_LINES.length) {
+        const line = MANIFESTO_LINES[i];
+        setManifestoText(line);
+        speakLine(line);
+        manifestoIndexRef.current++;
+        manifestoTimeoutRef.current = setTimeout(next, 3200);
+      } else {
+        manifestoTimeoutRef.current = setTimeout(() => {
+          closeManifesto();
+        }, 2000);
+      }
+    };
+    next();
+  };
+
+  const startSovereignSequence = () => {
+    setShowEntry(false);
+    setShowManifesto(true);
+    runManifestoSequence();
+  };
+
+  const closeManifesto = () => {
+    if (manifestoTimeoutRef.current) clearTimeout(manifestoTimeoutRef.current);
+    if (typeof window !== "undefined" && window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
+    setShowManifesto(false);
+    setManifestoText("");
+  };
+
+  useEffect(() => {
+    return () => {
+      if (manifestoTimeoutRef.current) clearTimeout(manifestoTimeoutRef.current);
+      if (typeof window !== "undefined" && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#030508] text-[#e0e4f0] relative overflow-x-hidden" onMouseMove={(e) => setSpotlight({ x: e.clientX, y: e.clientY, visible: true })} onMouseLeave={() => setSpotlight(prev => ({ ...prev, visible: false }))}>
@@ -261,6 +344,115 @@ export default function Home() {
       <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden mix-blend-screen">
         <div className="w-full animate-scanline" style={{ height: "120px", background: "linear-gradient(0deg, rgba(0,240,255,0) 0%, rgba(0,240,255,0.06) 50%, rgba(0,240,255,0) 100%)" }} />
       </div>
+
+      {/* ══════════ ENTRY GUARD ══════════ */}
+      {showEntry && (
+        <div className="fixed inset-0 z-[500] flex flex-col items-center justify-center" style={{ background: "#010204" }}>
+          <div className="flex flex-col items-center gap-8">
+            <div className="font-heading font-black text-white" style={{ fontSize: "clamp(3rem,10vw,5rem)", textShadow: "0 0 40px rgba(0,240,255,0.6)" }}>
+              NOOR<span style={{ color: "#00F0FF" }}>NEXUS</span>
+            </div>
+            <button
+              onClick={startSovereignSequence}
+              className="font-mono font-bold tracking-[0.4em] uppercase border-2 transition-all"
+              style={{ padding: "1.2rem 3.5rem", background: "transparent", borderColor: "#00F0FF", color: "#00F0FF", fontSize: "1rem", boxShadow: "0 0 40px rgba(0,240,255,0.3)" }}
+              onMouseEnter={e => { e.currentTarget.style.background = "#00F0FF"; e.currentTarget.style.color = "#000"; }}
+              onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#00F0FF"; }}
+            >
+              INITIATE SYSTEM
+            </button>
+            <p className="font-mono text-[0.65rem] tracking-[0.35em]" style={{ color: "rgba(0,240,255,0.5)" }}>TRL-4 VALIDATED // SECRAD ACTIVE</p>
+          </div>
+        </div>
+      )}
+
+      {/* ══════════ MANIFESTO MODAL ══════════ */}
+      {showManifesto && (
+        <div className="fixed inset-0 z-[400] flex flex-col items-center justify-center px-6 text-center" style={{ background: "#010204" }}>
+          <div className="max-w-4xl w-full flex flex-col items-center gap-8">
+            <p className="font-mono text-[0.75rem] tracking-[0.6em] uppercase" style={{ color: "#00F0FF" }}>
+              🎙️ THE SOVEREIGN MANIFESTO
+            </p>
+            <p className="font-heading font-black text-white leading-tight" style={{ fontSize: "clamp(1.6rem, 4vw, 2.8rem)", fontStyle: "italic", minHeight: "120px", textShadow: "0 0 30px rgba(0,240,255,0.4)" }}>
+              {manifestoText}
+            </p>
+            <div className="flex items-end justify-center gap-1" style={{ height: "48px" }}>
+              {[30, 50, 20, 40, 25, 45, 15, 35].map((h, i) => (
+                <div
+                  key={i}
+                  className="rounded-full"
+                  style={{
+                    width: "5px",
+                    height: `${h}px`,
+                    background: "#00F0FF",
+                    animation: `soundBar ${0.4 + i * 0.08}s ease-in-out infinite alternate`,
+                  }}
+                />
+              ))}
+            </div>
+            <button
+              onClick={closeManifesto}
+              className="font-mono text-xs tracking-[0.3em] border px-8 py-3 transition-all"
+              style={{ color: "#ff4444", borderColor: "#ff4444", background: "transparent" }}
+              onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,68,68,0.1)"; }}
+              onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}
+            >
+              ABORT
+            </button>
+          </div>
+          <style>{`@keyframes soundBar { 0%{transform:scaleY(0.4)} 100%{transform:scaleY(1.6)} }`}</style>
+        </div>
+      )}
+
+      {/* ══════════ HAMBURGER MENU OVERLAY ══════════ */}
+      {menuOpen && (
+        <div className="fixed inset-0 z-[300] flex flex-col items-center justify-center" style={{ background: "rgba(1,2,4,0.97)", backdropFilter: "blur(30px)" }}>
+          <button
+            onClick={() => setMenuOpen(false)}
+            className="absolute top-6 right-6 font-mono text-3xl transition-all"
+            style={{ color: "#00F0FF", background: "none", border: "none" }}
+            onMouseEnter={e => e.currentTarget.style.color = "#fff"}
+            onMouseLeave={e => e.currentTarget.style.color = "#00F0FF"}
+          >✕</button>
+          <div className="flex flex-col items-center gap-8 w-full max-w-lg px-6">
+            <video
+              src={ecosystemVideo}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full rounded-2xl"
+              style={{ border: "2px solid rgba(0,240,255,0.3)", boxShadow: "0 0 60px rgba(0,240,255,0.2)" }}
+            />
+            <div className="flex gap-6">
+              {c.navLinks.map((label, i) => (
+                <button
+                  key={i}
+                  onClick={() => { setMenuOpen(false); setTimeout(() => scrollTo(NAV_IDS[i]), 300); }}
+                  className="font-mono text-xs tracking-widest transition-all"
+                  style={{ color: "rgba(0,240,255,0.7)", background: "none", border: "none" }}
+                  onMouseEnter={e => e.currentTarget.style.color = "#00F0FF"}
+                  onMouseLeave={e => e.currentTarget.style.color = "rgba(0,240,255,0.7)"}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <p className="font-mono text-[0.6rem] tracking-[0.5em]" style={{ color: "rgba(0,240,255,0.4)" }}>THE AGE OF NOOR</p>
+          </div>
+        </div>
+      )}
+
+      {/* ══════════ HAMBURGER BUTTON ══════════ */}
+      <button
+        onClick={() => setMenuOpen(true)}
+        className="fixed top-4 right-4 z-[200] font-mono text-xl transition-all"
+        style={{ background: "rgba(0,240,255,0.1)", border: "1px solid rgba(0,240,255,0.5)", color: "#00F0FF", padding: "10px 16px", borderRadius: "8px" }}
+        onMouseEnter={e => { e.currentTarget.style.background = "rgba(0,240,255,0.2)"; e.currentTarget.style.boxShadow = "0 0 20px rgba(0,240,255,0.3)"; }}
+        onMouseLeave={e => { e.currentTarget.style.background = "rgba(0,240,255,0.1)"; e.currentTarget.style.boxShadow = "none"; }}
+      >
+        ☰
+      </button>
 
       {/* ══════════ FIXED LANG TOGGLE (always visible) ══════════ */}
       <div className="fixed bottom-6 right-6 z-[999] flex gap-0 shadow-2xl" style={{ boxShadow: "0 0 30px rgba(0,240,255,0.25)" }}>
@@ -289,7 +481,6 @@ export default function Home() {
       {/* ══════════ NAV ══════════ */}
       <nav className="fixed top-0 left-0 right-0 z-40 border-b border-primary/20 px-4 md:px-8 h-14 flex items-center" style={{ background: "rgba(5,7,10,0.90)", backdropFilter: "blur(16px)" }}>
         <div className="max-w-screen-xl mx-auto flex items-center w-full gap-3">
-          {/* Logo */}
           <div className="flex items-center gap-2 flex-shrink-0">
             <img src={noorLogo} alt="N" className="w-8 h-8 object-contain" style={{ filter: "drop-shadow(0 0 6px rgba(0,240,255,0.7))" }} />
             <span className="font-heading font-black text-lg tracking-widest" style={{ textShadow: "0 0 12px rgba(0,240,255,0.4)" }}>
@@ -298,7 +489,6 @@ export default function Home() {
             <span className="hidden xl:block font-mono text-[10px] text-primary/40 border-l border-primary/20 pl-3 ml-1">{c.sysId}</span>
           </div>
           <div className="flex-1" />
-          {/* Nav links */}
           <div className="hidden md:flex items-center">
             {c.navLinks.map((label, i) => (
               <button key={i} onClick={() => scrollTo(NAV_IDS[i])} className="font-mono text-[11px] font-bold tracking-widest px-3 py-1 transition-colors" style={{ color: "rgba(0,240,255,0.6)" }} onMouseEnter={e => (e.currentTarget.style.color = "#00F0FF")} onMouseLeave={e => (e.currentTarget.style.color = "rgba(0,240,255,0.6)")}>
@@ -306,9 +496,7 @@ export default function Home() {
               </button>
             ))}
           </div>
-          {/* Clock */}
           <div className="hidden lg:flex font-mono text-[11px] border border-primary/20 px-3 py-1 bg-black/40" style={{ color: "rgba(0,240,255,0.5)" }}>{clock}</div>
-          {/* EN/TR TOGGLE */}
           <div className="flex items-center border border-primary/50 overflow-hidden bg-black/70 font-mono text-xs font-bold">
             <button
               onClick={() => setLang("EN")}
@@ -357,35 +545,52 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ══════════ HERO VIDEO ══════════ */}
+      <section className="py-10 px-6 border-t border-primary/10">
+        <div className="max-w-5xl mx-auto">
+          <div className="relative overflow-hidden rounded-2xl" style={{ border: "1px solid rgba(0,240,255,0.3)", boxShadow: "0 0 80px rgba(0,240,255,0.15)" }}>
+            <video
+              src={heroVideo}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full"
+              style={{ display: "block" }}
+            />
+            <div className="absolute top-4 left-4 font-mono text-[9px] bg-black/80 px-3 py-1 border border-primary/40 tracking-[0.3em]" style={{ color: "#00F0FF" }}>
+              ◢ NOOR NEXUS SOVEREIGN FEED ◣
+            </div>
+          </div>
+          <p className="text-center font-mono text-lg md:text-xl mt-6 font-light border-l-2 pl-4 max-w-xl mx-auto" style={{ borderColor: "#00F0FF", color: "rgba(0,240,255,0.85)", fontStyle: "italic" }}>
+            "{c.manifesto}"
+          </p>
+        </div>
+      </section>
+
       {/* ══════════ VIDEO / BEYOND SILICON ══════════ */}
       <section className="py-20 px-6 border-t border-primary/10">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
 
-          {/* LEFT: text + terminal */}
           <div className="flex flex-col gap-6">
             <h2
               className="font-heading font-black uppercase tracking-tighter leading-none"
               style={{ fontSize: "clamp(3rem, 7vw, 6rem)", background: "linear-gradient(90deg,#fff 0%,#b2f5ff 50%,#00F0FF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}
             >{c.beyondSilicon}</h2>
-            <p className="text-xl md:text-2xl text-gray-300 font-light border-l-2 pl-4" style={{ borderColor: "#00F0FF", textShadow: "0 0 20px rgba(0,240,255,0.3)" }}>
-              {c.manifesto}
-            </p>
             <BootTerminal lang={lang} />
-            {/* AES status badge */}
             <div className="flex items-center gap-2 font-mono text-[10px] tracking-widest border border-primary/30 bg-black/60 px-4 py-2 w-fit" style={{ color: "#00F0FF", backdropFilter: "blur(4px)" }}>
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
               {lang === "EN" ? "AES-256 GCM ENCRYPTED // MISSION READY" : "AES-256 GCM ŞİFRELİ // GÖREVE HAZIR"}
             </div>
           </div>
 
-          {/* RIGHT: video HUD */}
           <div className="video-hud shadow-2xl" style={{ boxShadow: "0 0 60px rgba(0,240,255,0.15)" }}>
             <div className="bg-black overflow-hidden relative" style={{ aspectRatio: "16/9" }}>
               <div className="absolute top-3 left-4 z-20 font-mono text-[9px] bg-black/90 px-3 py-1 border border-primary/50" style={{ color: "#00F0FF", letterSpacing: "3px" }}>
                 ◢ NOOR-1 CORE TELEMETRY ◣
               </div>
               <video
-                src={VIDEO_SRC}
+                src={commandVideo}
                 autoPlay
                 loop
                 muted
@@ -396,6 +601,25 @@ export default function Home() {
             </div>
           </div>
 
+        </div>
+      </section>
+
+      {/* ══════════ PHOTONIC HEART ══════════ */}
+      <section className="py-16 px-6 border-t border-primary/10 text-center">
+        <div className="max-w-3xl mx-auto">
+          <p className="font-mono text-[0.7rem] tracking-[0.5em] mb-4" style={{ color: "#00F0FF" }}>NOOR-ONE ENGINE // PHOTONIC CORE</p>
+          <h2 className="font-heading font-black text-white text-3xl md:text-5xl tracking-tighter mb-8" style={{ textShadow: "0 0 30px rgba(0,240,255,0.4)" }}>THE PHOTONIC HEART</h2>
+          <div className="relative overflow-hidden mx-auto" style={{ borderRadius: "50%", maxWidth: "500px", border: "4px solid rgba(0,240,255,0.25)", boxShadow: "0 0 100px rgba(0,240,255,0.3)" }}>
+            <video
+              src={photonicVideo}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full"
+              style={{ display: "block" }}
+            />
+          </div>
         </div>
       </section>
 
@@ -491,7 +715,6 @@ export default function Home() {
           ))}
         </div>
 
-        {/* TEKNOFEST Highlight Card */}
         <div className="mb-10 p-6 md:p-8" style={{ background: "linear-gradient(90deg, rgba(0,240,255,0.07) 0%, rgba(0,102,255,0.07) 100%)", borderLeft: "5px solid #00F0FF" }}>
           <div className="font-heading font-bold text-xl text-white mb-1">{c.teknofestLabel}</div>
           <div className="font-mono text-sm mb-3" style={{ color: "#aaccff" }}>{c.teknofestSub}</div>
@@ -507,7 +730,6 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Competitive Edge */}
         <div className="mb-16">
           <h2 className="text-xl md:text-2xl font-heading font-bold text-center tracking-widest mb-8" style={{ color: "#00F0FF" }}>{c.compTitle}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -520,16 +742,15 @@ export default function Home() {
           </div>
         </div>
 
-        {/* System Architecture */}
         <div>
           <h2 className="text-xl md:text-2xl font-heading font-bold text-center tracking-widest mb-10" style={{ color: "#00F0FF" }}>{c.arch}</h2>
           <div className="flex flex-col md:flex-row items-center justify-center">
             {[
-              { l: c.core, d: c.coreDesc, accent: "#00F0FF", border: "4px solid transparent", borderLeft: "4px solid #00F0FF", bg: "#000" },
+              { l: c.core, d: c.coreDesc, accent: "#00F0FF", borderLeft: "4px solid #00F0FF", bg: "#000" },
               null,
-              { l: c.secrad, d: c.secradDesc, accent: "#93c5fd", border: "4px solid transparent", borderTop: "4px solid #3b82f6", bg: "rgba(0,240,255,0.04)" },
+              { l: c.secrad, d: c.secradDesc, accent: "#93c5fd", borderTop: "4px solid #3b82f6", bg: "rgba(0,240,255,0.04)" },
               null,
-              { l: c.ebabil, d: c.ebabilDesc, accent: "#00F0FF", border: "4px solid transparent", borderRight: "4px solid #00F0FF", bg: "#000" },
+              { l: c.ebabil, d: c.ebabilDesc, accent: "#00F0FF", borderRight: "4px solid #00F0FF", bg: "#000" },
             ].map((node, i) => {
               if (!node) return (
                 <React.Fragment key={i}>
@@ -548,6 +769,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ══════════ ECOSYSTEM ══════════ */}
       <section id="ecosystem" className="py-24 px-6 md:px-12 border-t border-primary/10 bg-[#03050A]/80 relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 w-[650px] h-[650px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-900/10 blur-[120px] pointer-events-none" />
         <div className="max-w-7xl mx-auto relative z-10">
@@ -601,7 +823,6 @@ export default function Home() {
             <p className="font-mono text-sm" style={{ color: "rgba(0,240,255,0.55)" }}>{c.roadSub}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start">
-            {/* Timeline */}
             <div className="space-y-8 border-l border-primary/20 pl-6">
               {[
                 { y: c.m1y, t: c.m1t, d: c.m1d, active: true },
@@ -616,7 +837,6 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            {/* Boot Terminal */}
             <BootTerminal lang={lang} />
           </div>
         </div>
@@ -650,8 +870,27 @@ export default function Home() {
           <span>{c.p3}</span>
         </div>
       </section>
-      <footer className="bg-black py-6 border-t border-white/5 text-center">
-        <div className="font-mono text-[10px] text-gray-600 tracking-widest">{c.footer}</div>
+
+      {/* ══════════ FOOTER WITH CLOSING VIDEO ══════════ */}
+      <footer className="bg-black border-t border-white/5 relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none" style={{ opacity: 0.18 }}>
+          <video
+            src={ecosystemVideo}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover"
+            style={{ display: "block" }}
+          />
+        </div>
+        <div className="relative z-10 py-10 text-center">
+          <div className="font-heading font-black text-2xl mb-3" style={{ color: "#00F0FF", textShadow: "0 0 30px rgba(0,240,255,0.5)" }}>
+            NOOR<span className="text-white">NEXUS</span>
+          </div>
+          <div className="font-mono text-[10px] text-gray-500 tracking-widest mb-2">{c.footer}</div>
+          <div className="font-mono text-[10px] tracking-[0.3em]" style={{ color: "rgba(0,240,255,0.4)" }}>THE AGE OF NOOR HAS BEGUN.</div>
+        </div>
       </footer>
     </div>
   );
