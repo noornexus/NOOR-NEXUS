@@ -134,7 +134,7 @@ const TRANSLATIONS = {
     mediaItems: [
       { label: "NOOR COMMAND", desc: "Sovereign command atmosphere for investor and jury presentation." },
       { label: "AXION VECTOR", desc: "Autonomous mobility vision powered by NOOR-1 deterministic control." },
-      { label: "ECOSYSTEM FIELD", desc: "Eight-domain expansion narrative for TEKNOFEST 2026 outreach." },
+      { label: "ECOSYSTEM FIELD", desc: "Ten-domain expansion narrative for TEKNOFEST 2026 outreach." },
     ],
     lat: "LATENCY", latDesc: "Deterministic execution",
     pwr: "ACTIVE POWER", pwrDesc: "10× edge GPU efficiency",
@@ -171,7 +171,7 @@ const TRANSLATIONS = {
       { icon: "📡", title: 'NOOR-EW "SHIELD"', spec: "Elec. Warfare // ns-class // AI-Driven", desc: "AI-driven Electronic Warfare. Sovereign signal dominance and stand-off jamming in contested electromagnetic environments — processed at the edge in nanoseconds." },
       { icon: "🛰️", title: "NOOR-SAT", spec: "Quantum Sentinel", desc: "Celestial quantum-secure satellite operations running on bare-metal RISC-V." },
       { icon: "🛸", title: "EBABIL-AI", spec: "Swarm Sentience", desc: "Decentralized mesh intelligence for autonomous UAV swarms with zero single point of failure." },
-      { icon: "🌊", title: "KAYI-SU V3", spec: "Maritime Dominance", desc: "Underwater autonomy using QUTSAL energy recovery algorithms for extended deep-sea missions." },
+      { icon: "🌊", title: "KAYI-SU V3", spec: "Maritime Dominance", desc: "Underwater autonomy using Q-UTS (Quasi-Ultra Transient Standby) energy recovery algorithms for extended deep-sea missions." },
       { icon: "🦾", title: "NOOR CEZERİ", spec: "Humanoid Intelligence", desc: "Full-body humanoid AI platform with advanced bipedal locomotion and sovereign-edge neural processing." },
       { icon: "📱", title: "NOOR PHONE", spec: "Sovereign Mobile", desc: "Quantum-sealed mobile device running on the indigenous NOOR OS stack — zero cloud dependency, maximum privacy." },
       { icon: "🚄", title: "NOOR LINER", spec: "Hyperloop // 1200+ km/h // <10ms", desc: "Sub-vacuum maglev transport stabilized by deterministic low-latency control and TÜBİTAK RUTE pre-feasibility path." },
@@ -203,7 +203,7 @@ const TRANSLATIONS = {
     mediaItems: [
       { label: "NOOR KOMUTA", desc: "Yatırımcı ve jüri sunumu için egemen komuta atmosferi." },
       { label: "AXION VEKTÖRÜ", desc: "NOOR-1 deterministik kontrolüyle desteklenen otonom mobilite vizyonu." },
-      { label: "EKOSİSTEM SAHASI", desc: "TEKNOFEST 2026 iletişimi için sekiz alanlı genişleme anlatısı." },
+      { label: "EKOSİSTEM SAHASI", desc: "TEKNOFEST 2026 iletişimi için on alanlı genişleme anlatısı." },
     ],
     lat: "GECİKME", latDesc: "Deterministik yürütme",
     pwr: "AKTİF GÜÇ", pwrDesc: "Uç GPU'ya 10× daha verimli",
@@ -240,7 +240,7 @@ const TRANSLATIONS = {
       { icon: "📡", title: 'NOOR-EW "SHIELD"', spec: "Elek. Harp // ns-sınıf // YZ-Güdümlü", desc: "Yapay Zeka tabanlı Elektronik Harp. Çekişmeli elektromanyetik ortamlarda egemen sinyal dominansı ve stand-off karıştırma — nanosaniyeler içinde uçta işleme." },
       { icon: "🛰️", title: "NOOR-SAT", spec: "Quantum Sentinel", desc: "Bare-metal RISC-V üzerinde çalışan kuantum-güvenli model uydu operasyonları." },
       { icon: "🛸", title: "EBABIL-AI", spec: "Swarm Sentience", desc: "Otonom İHA sürüleri için merkeziyetsiz ağ zekası ve sıfır tek nokta hata riski." },
-      { icon: "🌊", title: "KAYI-SU V3", spec: "Maritime Dominance", desc: "Uzun süreli derin deniz görevleri için QUTSAL enerji geri kazanımlı su altı otonomisi." },
+      { icon: "🌊", title: "KAYI-SU V3", spec: "Maritime Dominance", desc: "Uzun süreli derin deniz görevleri için Q-UTS (Quasi-Ultra Transient Standby) enerji geri kazanımlı su altı otonomisi." },
       { icon: "🦾", title: "NOOR CEZERİ", spec: "Humanoid Intelligence", desc: "Gelişmiş iki ayaklı hareket ve egemen uç nöral işleme ile tam vücut insansı YZ platformu." },
       { icon: "📱", title: "NOOR PHONE", spec: "Sovereign Mobile", desc: "Yerli NOOR İS yığını üzerinde çalışan kuantum mühürlü mobil cihaz — sıfır bulut bağımlılığı, maksimum gizlilik." },
       { icon: "🚄", title: "NOOR LINER", spec: "Hyperloop // 1200+ km/s // <10ms", desc: "Deterministik düşük gecikmeli kontrol ve TÜBİTAK RUTE ön fizibilite yolu ile vakum altı maglev ulaşım." },
@@ -717,15 +717,17 @@ export default function Home() {
 
       {/* ══════════ FOOTER WITH CLOSING VIDEO ══════════ */}
       <footer className="bg-black border-t border-white/5">
-        <video
-          src={footerVideo}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full"
-          style={{ display: "block" }}
-        />
+        <div className="max-w-4xl mx-auto px-6 py-8">
+          <video
+            src={footerVideo}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full rounded-xl"
+            style={{ display: "block", border: "1px solid rgba(0,240,255,0.15)", boxShadow: "0 0 40px rgba(0,240,255,0.08)" }}
+          />
+        </div>
         <div className="py-6 text-center bg-black">
           <div className="font-mono text-[10px] text-gray-500 tracking-widest">{c.footer}</div>
         </div>
