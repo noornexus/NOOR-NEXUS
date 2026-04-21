@@ -475,14 +475,14 @@
   filter:
     brightness(0)
     saturate(100%)
-    invert(58%)
-    sepia(72%)
-    saturate(420%)
-    hue-rotate(135deg)
-    brightness(92%)
+    invert(82%)
+    sepia(48%)
+    saturate(620%)
+    hue-rotate(125deg)
+    brightness(108%)
     contrast(95%)
-    drop-shadow(0 0 6px rgba(10, 186, 181, 0.45));
-  opacity: 0.85;
+    drop-shadow(0 0 8px rgba(129, 216, 208, 0.55));
+  opacity: 1;
 }
 
 /* ═══════════ VIBRATING LIGHT BRAND SYMBOL ═══════════ */
