@@ -1,14 +1,14 @@
 import React, { useState, useEffect, useRef } from "react";
 import crystalLogo from "@assets/IMG_6261_1776516338506.jpeg";
 import noorLogo from "@assets/IMG_6261_1776456189076.jpeg";
+import topVideo from "@assets/gemini_generated_video_021475F5_1776734969497.mov";
 import heroVideo from "@assets/2026-03-27_19:31:40_1776733303676.mov";
-import commandVideo from "@assets/gemini_generated_video_6609AD20_1776733144255.mov";
-import photonicVideo from "@assets/gemini_generated_video_848A0AD6_1776733144255.mov";
-import axionVideo from "@assets/gemini_generated_video_AAA1E914_1776635411123.mp4";
-import ecosystemVideo from "@assets/2865399005429584683_1776635436000.mp4";
+import missionVideo1 from "@assets/gemini_generated_video_848A0AD6_1776735063574.mov";
+import missionVideo2 from "@assets/gemini_generated_video_6609AD20_1776735063575.mov";
+import missionVideo3 from "@assets/2865399005429584683_1776735063575.mov";
 
 const VIDEO_SRC = heroVideo;
-const MISSION_VIDEOS = [commandVideo, axionVideo, ecosystemVideo];
+const MISSION_VIDEOS = [missionVideo1, missionVideo2, missionVideo3];
 
 const MANIFESTO_LINES = [
   "The Silicon Age… is dead.",
@@ -392,6 +392,19 @@ export default function Home() {
         </div>
       </nav>
 
+      {/* ══════════ TOP VIDEO ══════════ */}
+      <section className="w-full pt-14">
+        <video
+          src={topVideo}
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full"
+          style={{ display: "block", maxHeight: "100vh", objectFit: "cover" }}
+        />
+      </section>
+
       {/* ══════════ HERO ══════════ */}
       <section id="home" className="min-h-screen flex flex-col justify-center items-center text-center px-6 pt-14">
         <div className="max-w-6xl mx-auto flex flex-col items-center gap-6">
@@ -716,25 +729,18 @@ export default function Home() {
       </section>
 
       {/* ══════════ FOOTER WITH CLOSING VIDEO ══════════ */}
-      <footer className="bg-black border-t border-white/5 relative overflow-hidden" style={{ minHeight: "320px" }}>
+      <footer className="bg-black border-t border-white/5">
         <video
-          src={photonicVideo}
+          src={missionVideo3}
           autoPlay
           loop
           muted
           playsInline
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ opacity: 0.25, display: "block" }}
+          className="w-full"
+          style={{ display: "block" }}
         />
-        <div className="relative z-10 py-10 text-center flex flex-col items-center justify-center" style={{ minHeight: "320px" }}>
-          <div className="font-heading font-black mb-4" style={{ fontSize: "clamp(2rem,6vw,3.5rem)", color: "#00F0FF", textShadow: "0 0 40px rgba(0,240,255,0.6)" }}>
-            NOOR<span className="text-white">NEXUS</span>
-          </div>
-          <p className="font-mono text-base md:text-lg mb-6 font-light" style={{ color: "rgba(0,240,255,0.8)", fontStyle: "italic" }}>
-            "Beyond Silicon."
-          </p>
-          <div className="font-mono text-[10px] text-gray-500 tracking-widest mb-2">{c.footer}</div>
-          <div className="font-mono text-[10px] tracking-[0.4em]" style={{ color: "rgba(0,240,255,0.35)" }}>THE AGE OF NOOR HAS BEGUN.</div>
+        <div className="py-6 text-center bg-black">
+          <div className="font-mono text-[10px] text-gray-500 tracking-widest">{c.footer}</div>
         </div>
       </footer>
     </div>
