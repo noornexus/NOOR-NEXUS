@@ -467,19 +467,22 @@
   color: rgba(0, 240, 255, 0.5);
 }
 
-/* ═══════════ SOFT TIFFANY-BLUE EMOJI ═══════════ */
-/* Pure tone-on-tone Tiffany teal (#0ABAB5 / #81D8D0) */
+/* ═══════════ UNIFORM TIFFANY & CO. TURQUOISE EMOJI ═══════════ */
+/* Force every emoji to the exact same soft Tiffany teal silhouette (#0ABAB5) */
 .soft-emoji {
   display: inline-block;
+  /* brightness(0) flattens emoji to black, then the recipe tints to Tiffany teal */
   filter:
-    grayscale(1)
-    brightness(0.55)
-    sepia(1)
-    hue-rotate(118deg)
-    saturate(4)
-    brightness(1.15)
-    drop-shadow(0 0 5px rgba(10, 186, 181, 0.35));
-  opacity: 0.78;
+    brightness(0)
+    saturate(100%)
+    invert(58%)
+    sepia(72%)
+    saturate(420%)
+    hue-rotate(135deg)
+    brightness(92%)
+    contrast(95%)
+    drop-shadow(0 0 6px rgba(10, 186, 181, 0.45));
+  opacity: 0.85;
 }
 
 /* ═══════════ VIBRATING LIGHT BRAND SYMBOL ═══════════ */
