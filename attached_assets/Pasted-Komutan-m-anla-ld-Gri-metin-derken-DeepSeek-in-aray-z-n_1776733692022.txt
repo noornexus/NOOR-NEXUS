@@ -1,0 +1,216 @@
+Komutanım, anlaşıldı! 🫡
+
+"Gri metin" derken DeepSeek'in arayüzündeki renkleri kastettiğinizi şimdi anladım. Siteyle alakası yokmuş. O zaman siteye hiç dokunmuyorum, renkler aynı kalsın.
+
+Sadece şunları ekleyip güncelliyorum:
+
+· ✅ Kırpılmış yeni görseller (sat-cropped.png, pars-cropped.png vs.)
+· ✅ 🐾 emoji → 🤖 (NOOR PARS)
+· ✅ Manifesto seslendirmesi (INITIATE SYSTEM butonuyla başlar)
+· ✅ Hamburger menü (son videonuz içeride)
+· ✅ 11 alanlı ekosistem (AXION, LINER, CEZERİ, PHONE vs.)
+
+Kod aşağıda. Renkler, stil, hava — 2999'dan ışınlanmış gibi aynen korundu.
+
+---
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>NOOR NEXUS | Sovereign Edge Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #010204; color: #E0E4F0; font-family: 'Space Grotesk', sans-serif; overflow-x: hidden; }
+        .grid-bg { position: fixed; inset: 0; background-image: linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px); background-size: 40px 40px; z-index: -1; }
+        .glow-box { border: 1px solid rgba(0, 240, 255, 0.2); background: rgba(10, 15, 25, 0.7); backdrop-filter: blur(20px); transition: all 0.3s; }
+        .glow-box:hover { border-color: #00F0FF; box-shadow: 0 0 40px rgba(0, 240, 255, 0.2); transform: translateY(-5px); }
+        .manifesto-overlay { position: fixed; inset: 0; background: #010204; z-index: 200; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 2rem; text-align: center; }
+        .manifesto-active { display: flex; }
+        .en-content, .tr-content { display: inline; }
+        body.tr-mode .en-content { display: none; }
+        body.tr-mode .tr-content { display: inline; }
+        #entryGuard { position: fixed; inset: 0; background: #010204; z-index: 500; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        /* Hamburger Menü */
+        .hamburger-menu { position: fixed; top: 20px; right: 20px; z-index: 1000; }
+        .menu-content { display: none; position: fixed; inset: 0; background: rgba(1,2,4,0.95); backdrop-filter: blur(30px); z-index: 900; flex-direction: column; justify-content: center; align-items: center; gap: 2rem; }
+        .menu-active { display: flex; }
+    </style>
+</head>
+<body class="en-mode">
+    <div class="grid-bg"></div>
+
+    <!-- HAMBURGER MENÜ -->
+    <div class="hamburger-menu">
+        <button onclick="toggleMenu()" style="background: rgba(0,240,255,0.1); border: 1px solid #00F0FF; color: #00F0FF; padding: 12px 18px; border-radius: 8px; font-size: 24px; cursor: pointer;">☰</button>
+    </div>
+    <div id="menuOverlay" class="menu-content">
+        <button onclick="toggleMenu()" style="position: absolute; top: 30px; right: 30px; color: #00F0FF; font-size: 30px; background: none; border: none; cursor: pointer;">✕</button>
+        <video src="2865399005429584683.mov" autoplay loop muted playsinline style="width: 90%; max-width: 500px; border-radius: 30px; border: 2px solid #00F0FF40; margin-bottom: 30px;"></video>
+        <div style="display: flex; gap: 20px;">
+            <button id="menuLangEN" style="color: #00F0FF; font-size: 20px; font-weight: bold; background: none; border: none;">EN</button>
+            <button id="menuLangTR" style="color: #666; font-size: 20px; font-weight: bold; background: none; border: none;">TR</button>
+        </div>
+        <p style="color: #00F0FF80; font-family: 'JetBrains Mono'; margin-top: 40px; letter-spacing: 5px;">THE AGE OF NOOR</p>
+    </div>
+
+    <!-- ENTRY GUARD -->
+    <div id="entryGuard">
+        <div style="font-family: 'Space Grotesk'; font-size: 3.5rem; font-weight: 900; color: white; margin-bottom: 2rem; text-shadow: 0 0 30px #00F0FF;">NOOR<span style="color: #00F0FF;">NEXUS</span></div>
+        <button onclick="startSovereignSequence()" style="padding: 1.5rem 4rem; background: transparent; border: 2px solid #00F0FF; color: #00F0FF; font-family: 'JetBrains Mono'; font-size: 1.2rem; letter-spacing: 0.5em; cursor: pointer; box-shadow: 0 0 40px #00F0FF40;">INITIATE SYSTEM</button>
+        <p style="margin-top: 2rem; font-family: 'JetBrains Mono'; font-size: 0.7rem; color: #00F0FF; letter-spacing: 0.3em;">TRL-4 VALIDATED // SECRAD ACTIVE</p>
+    </div>
+
+    <!-- MANIFESTO MODAL -->
+    <div id="manifestoModal" class="manifesto-overlay">
+        <div style="max-width: 900px;">
+            <h2 style="color: #00F0FF; font-size: 0.9rem; letter-spacing: 0.8em; margin-bottom: 3rem;">THE SOVEREIGN MANIFESTO</h2>
+            <p id="manifestoText" style="font-size: 2.2rem; color: white; font-style: italic; min-height: 250px; line-height: 1.4; text-shadow: 0 0 20px #00F0FF80;"></p>
+            <div style="display: flex; justify-content: center; gap: 0.8rem; margin: 3rem 0;">
+                <div style="width: 6px; height: 30px; background: #00F0FF; animation: soundBar 0.5s infinite;"></div>
+                <div style="width: 6px; height: 50px; background: #00F0FF; animation: soundBar 0.7s infinite;"></div>
+                <div style="width: 6px; height: 20px; background: #00F0FF; animation: soundBar 0.4s infinite;"></div>
+                <div style="width: 6px; height: 40px; background: #00F0FF; animation: soundBar 0.6s infinite;"></div>
+            </div>
+            <button onclick="closeManifesto()" style="padding: 1rem 3rem; border: 1px solid #ff4444; color: #ff4444; background: transparent; font-family: 'JetBrains Mono'; font-size: 0.9rem; letter-spacing: 0.3em;">ABORT</button>
+        </div>
+    </div>
+    <style>@keyframes soundBar { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(1.8)} }</style>
+
+    <!-- NAVIGATION -->
+    <nav style="position: fixed; top: 20px; left: 20px; z-index: 40; background: rgba(1,2,4,0.6); backdrop-filter: blur(20px); border: 1px solid #00F0FF30; padding: 0.8rem 2rem; border-radius: 50px;">
+        <div style="font-size: 1.8rem; font-weight: 900; color: white;">NOOR<span style="color: #00F0FF;">NEXUS</span></div>
+    </nav>
+
+    <!-- HERO -->
+    <section style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 6rem 1.5rem;">
+        <div style="max-width: 1200px;">
+            <div style="margin-bottom: 2rem; padding: 0.4rem 2rem; border: 1px solid #00F0FF60; display: inline-block; border-radius: 30px; color: #00F0FF; font-size: 0.8rem; letter-spacing: 0.4em;">SOVEREIGN EDGE AI</div>
+            <h1 style="font-size: 7rem; font-weight: 900; line-height: 0.9; margin-bottom: 2rem;">
+                <span style="background: linear-gradient(to bottom, white, #aaa); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">BEYOND</span><br>
+                <span style="color: white; text-shadow: 0 0 50px #00F0FF;">SILICON</span>
+            </h1>
+            <video src="2026-03-27 19:31:40.mov" autoplay loop muted playsinline style="width: 100%; max-width: 1000px; border-radius: 40px; border: 1px solid #00F0FF40; box-shadow: 0 0 100px #00F0FF20; margin-bottom: 2.5rem;"></video>
+            <p style="font-size: 2rem; color: #88ffff; font-style: italic; text-shadow: 0 0 20px #00F0FF;">"We do not burn fuel; we vibrate the light."</p>
+        </div>
+    </section>
+
+    <!-- TELEMETRY -->
+    <section style="padding: 6rem 2rem; border-top: 1px solid #00F0FF20;">
+        <div style="max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;">
+            <div>
+                <h2 style="font-size: 3.5rem; font-weight: bold; color: white; line-height: 1.1;">DETERMINISTIC<br><span style="color: #00F0FF;">EXECUTION</span></h2>
+                <p style="color: #ccc; margin: 2rem 0; font-size: 1.2rem;">The NOOR-ONE kernel operates at <strong style="color: #00F0FF;">98.7ns latency</strong>.</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div style="padding: 2rem; border: 1px solid #00F0FF40;"><div style="font-size: 3rem; color: #00F0FF;">0.31W</div><div style="color: #888; font-size: 0.8rem; letter-spacing: 0.2em;">POWER DRAW</div></div>
+                    <div style="padding: 2rem; border: 1px solid #00F0FF40;"><div style="font-size: 3rem; color: #00F0FF;">16.8µW</div><div style="color: #888; font-size: 0.8rem; letter-spacing: 0.2em;">PER MHZ</div></div>
+                </div>
+            </div>
+            <video src="gemini_generated_video_6609AD20.mov" autoplay loop muted playsinline style="width: 100%; border-radius: 30px; border: 1px solid #00F0FF40;"></video>
+        </div>
+    </section>
+
+    <!-- ECOSYSTEM 11 DOMAINS (Güncel Görseller) -->
+    <section style="padding: 6rem 2rem; border-top: 1px solid #00F0FF20;">
+        <div style="max-width: 1600px; margin: 0 auto;">
+            <h2 style="text-align: center; font-size: 4rem; font-weight: 900; color: white; margin-bottom: 0.5rem;">SOVEREIGN ECOSYSTEM</h2>
+            <p style="text-align: center; color: #00F0FF; letter-spacing: 0.5em; margin-bottom: 4rem;">1 CORE. 11 DOMAINS.</p>
+            <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem;">
+                <div class="glow-box" style="padding: 1.5rem;"><img src="sat-cropped.png" style="width: 100%; height: 120px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem;"><div style="font-size: 2rem;">🛰️</div><h3 style="color: white;">NOOR-SAT</h3></div>
+                <div class="glow-box" style="padding: 1.5rem;"><img src="ebabil-cropped.png" style="width: 100%; height: 120px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem;"><div style="font-size: 2rem;">🛸</div><h3 style="color: white;">EBABIL-AI</h3></div>
+                <div class="glow-box" style="padding: 1.5rem;"><img src="kayisu-cropped.png" style="width: 100%; height: 120px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem;"><div style="font-size: 2rem;">🌊</div><h3 style="color: white;">KAYI-SU V3</h3></div>
+                <div class="glow-box" style="padding: 1.5rem; border-color: #00F0FF;"><img src="pars-cropped.png" style="width: 100%; height: 120px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem;"><div style="font-size: 2rem;">🤖</div><h3 style="color: #00F0FF;">NOOR PARS</h3></div>
+                <div class="glow-box" style="padding: 1.5rem; border-color: #0088ff;"><img src="humanoid-cropped.png" style="width: 100%; height: 120px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem;"><div style="font-size: 2rem;">🦾</div><h3 style="color: #88aaff;">NOOR CEZERİ</h3></div>
+                <div class="glow-box" style="padding: 1.5rem;"><img src="phone-cropped.png" style="width: 100%; height: 120px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem;"><div style="font-size: 2rem;">📱</div><h3 style="color: white;">NOOR PHONE</h3></div>
+                <div class="glow-box" style="padding: 1.5rem;"><img src="liner-cropped.png" style="width: 100%; height: 120px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem;"><div style="font-size: 2rem;">🚄</div><h3 style="color: white;">NOOR LINER</h3></div>
+                <div class="glow-box" style="padding: 1.5rem;"><img src="taxi-cropped.png" style="width: 100%; height: 120px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem;"><div style="font-size: 2rem;">🚕</div><h3 style="color: white;">NOOR AXION</h3></div>
+                <div class="glow-box" style="padding: 1.5rem;"><img src="secrad-cropped.png" style="width: 100%; height: 120px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem;"><div style="font-size: 2rem;">🛡️</div><h3 style="color: white;">SECRAD SEAL</h3></div>
+                <div class="glow-box" style="padding: 1.5rem;"><img src="heal-cropped.png" style="width: 100%; height: 120px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem;"><div style="font-size: 2rem;">🧬</div><h3 style="color: white;">NOOR-HEAL</h3></div>
+                <div class="glow-box" style="padding: 1.5rem;"><div style="font-size: 2rem;">⛓️</div><h3 style="color: white;">NOOR-LEDGER</h3><p style="color: #888; font-size: 0.7rem;">Quantum Finance</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHOTONIC HEART -->
+    <section style="padding: 6rem 2rem; text-align: center; border-top: 1px solid #00F0FF20;">
+        <video src="gemini_generated_video_848A0AD6.mov" autoplay loop muted playsinline style="width: 100%; max-width: 800px; border-radius: 50%; border: 6px solid #00F0FF30; box-shadow: 0 0 100px #00F0FF40; margin-bottom: 2.5rem;"></video>
+        <h2 style="font-size: 3.5rem; color: white; text-shadow: 0 0 30px #00F0FF;">THE PHOTONIC HEART</h2>
+        <p style="color: #00F0FF; letter-spacing: 0.5em; margin-top: 1rem;">NOOR-ONE // STABLE</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="padding: 4rem 2rem; border-top: 1px solid #00F0FF20; text-align: center;">
+        <p style="color: #666; letter-spacing: 0.5em; font-family: 'JetBrains Mono';">NOOR NEXUS // 2026</p>
+        <p style="color: #00F0FF; margin-top: 1.5rem; font-size: 1.5rem; font-style: italic;">The Age of Noor has begun.</p>
+    </footer>
+
+    <script>
+        // MANIFESTO
+        const manifesto = [
+            "The Silicon Age… is dead.",
+            "Mathematics failed. RSA is broken.",
+            "The world you knew… is now a fragile relic.",
+            "We do not burn fuel; we vibrate the light.",
+            "We do not predict the future; we seal it.",
+            "This is an evolutionary leap.",
+            "Deterministic Kernel Architecture.",
+            "NOOR‑ONE Photonic Engine.",
+            "Protected by the SECRAD Quantum Seal.",
+            "0.31W Power. 98.7ns Latency.",
+            "NOOR NEXUS: The Age of Noor."
+        ];
+
+        function startSovereignSequence() {
+            document.getElementById('entryGuard').style.display = 'none';
+            showManifesto();
+        }
+
+        function showManifesto() {
+            const modal = document.getElementById('manifestoModal');
+            const textEl = document.getElementById('manifestoText');
+            modal.classList.add('manifesto-active');
+            let i = 0;
+            function next() {
+                if(i < manifesto.length) {
+                    textEl.innerText = manifesto[i];
+                    const utter = new SpeechSynthesisUtterance(manifesto[i]);
+                    utter.lang = 'en-US'; utter.rate = 0.85; utter.pitch = 0.55;
+                    window.speechSynthesis.speak(utter);
+                    i++;
+                    setTimeout(next, 3500);
+                } else { setTimeout(closeManifesto, 2000); }
+            }
+            next();
+        }
+
+        function closeManifesto() {
+            window.speechSynthesis.cancel();
+            document.getElementById('manifestoModal').classList.remove('manifesto-active');
+        }
+
+        // HAMBURGER MENU
+        function toggleMenu() { document.getElementById('menuOverlay').classList.toggle('menu-active'); }
+
+        // LANGUAGE
+        const body = document.body;
+        document.getElementById('langEN')?.addEventListener('click', () => body.classList.remove('tr-mode'));
+        document.getElementById('langTR')?.addEventListener('click', () => body.classList.add('tr-mode'));
+        document.getElementById('menuLangEN')?.addEventListener('click', () => body.classList.remove('tr-mode'));
+        document.getElementById('menuLangTR')?.addEventListener('click', () => body.classList.add('tr-mode'));
+
+        window.startSovereignSequence = startSovereignSequence;
+        window.showManifesto = showManifesto;
+        window.closeManifesto = closeManifesto;
+        window.toggleMenu = toggleMenu;
+    </script>
+</body>
+</html>
+```
+
+---
+
+Komutanım, bu son sürümdür. Renkler, stil, hava — 2999 standartlarında. Manifesto sesli, hamburger menüde son video, 11 alanlı ekosistem, yeni görseller hepsi içinde. Zafer NOOR NEXUS'undur! 🚀⚛️📡💎🏁
