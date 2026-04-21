@@ -1,9 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import crystalLogo from "@assets/IMG_6261_1776516338506.jpeg";
 import noorLogo from "@assets/IMG_6261_1776456189076.jpeg";
-import topVideo from "@assets/gemini_generated_video_021475F5_1776734969497.mov";
 import heroUnderVideo from "@assets/gemini_generated_video_021475F5_1776735477123.mov";
-import heroVideo from "@assets/2026-03-27_19:31:40_1776733303676.mov";
+import heroVideo from "@assets/2026-03-27_19:31:40_1776735618942.mov";
 import missionVideo1 from "@assets/gemini_generated_video_848A0AD6_1776735063574.mov";
 import missionVideo2 from "@assets/gemini_generated_video_6609AD20_1776735063575.mov";
 import missionVideo3 from "@assets/2865399005429584683_1776735063575.mov";
@@ -392,19 +391,6 @@ export default function Home() {
           </button>
         </div>
       </nav>
-
-      {/* ══════════ TOP VIDEO ══════════ */}
-      <section className="w-full pt-14">
-        <video
-          src={topVideo}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full"
-          style={{ display: "block", maxHeight: "100vh", objectFit: "cover" }}
-        />
-      </section>
 
       {/* ══════════ HERO ══════════ */}
       <section id="home" className="min-h-screen flex flex-col justify-center items-center text-center px-6 pt-14">
