@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import crystalLogo from "@assets/IMG_6261_1776516338506.jpeg";
 import noorLogo from "@assets/IMG_6261_1776456189076.jpeg";
 import topVideo from "@assets/gemini_generated_video_021475F5_1776734969497.mov";
+import heroUnderVideo from "@assets/gemini_generated_video_021475F5_1776735477123.mov";
 import heroVideo from "@assets/2026-03-27_19:31:40_1776733303676.mov";
 import missionVideo1 from "@assets/gemini_generated_video_848A0AD6_1776735063574.mov";
 import missionVideo2 from "@assets/gemini_generated_video_6609AD20_1776735063575.mov";
@@ -416,6 +417,17 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-8">
             <h1 className="font-heading font-black uppercase tracking-tighter leading-none text-white" style={{ fontSize: "clamp(4rem, 14vw, 12rem)", textShadow: "0 0 10px rgba(0,68,255,0.5), 0 0 30px rgba(0,68,255,0.3)" }}>{c.headline1}</h1>
             <h1 className="font-heading font-black uppercase tracking-tighter leading-none" style={{ fontSize: "clamp(4rem, 14vw, 12rem)", color: "#00F0FF", textShadow: "0 0 10px rgba(0,240,255,0.6), 0 0 30px rgba(0,240,255,0.3)" }}>{c.headline2}</h1>
+          </div>
+          <div className="w-full max-w-4xl">
+            <video
+              src={heroUnderVideo}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full rounded-2xl"
+              style={{ display: "block", border: "1px solid rgba(0,240,255,0.25)", boxShadow: "0 0 60px rgba(0,240,255,0.15)" }}
+            />
           </div>
           <p className="text-xl md:text-2xl text-white/90 font-light tracking-wide">{c.sub}</p>
           <p className="text-base md:text-lg font-mono" style={{ color: "rgba(0,240,255,0.7)" }}>{c.tagline}</p>
