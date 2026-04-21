@@ -333,3 +333,190 @@
 }
 .video-hud::before { top: -5px; left: -5px; border-right: none; border-bottom: none; }
 .video-hud::after  { bottom: -5px; right: -5px; border-left: none; border-top: none; }
+
+/* ═══════════ HAMBURGER MENU (iOS-style, universal) ═══════════ */
+.nx-burger {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 240, 255, 0.04);
+  border: 1px solid rgba(0, 240, 255, 0.45);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.nx-burger:hover, .nx-burger:active {
+  background: rgba(0, 240, 255, 0.12);
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+  border-color: #00F0FF;
+}
+.nx-burger-bars {
+  position: relative;
+  width: 22px;
+  height: 16px;
+}
+.nx-burger-bars span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #00F0FF;
+  border-radius: 2px;
+  box-shadow: 0 0 6px rgba(0, 240, 255, 0.6);
+  transition: transform 0.42s cubic-bezier(0.65, 0.05, 0.36, 1),
+              opacity 0.25s ease,
+              top 0.42s cubic-bezier(0.65, 0.05, 0.36, 1),
+              width 0.42s cubic-bezier(0.65, 0.05, 0.36, 1);
+  transform-origin: center;
+}
+.nx-burger-bars span:nth-child(1) { top: 0; }
+.nx-burger-bars span:nth-child(2) { top: 7px; width: 70%; }
+.nx-burger-bars span:nth-child(3) { top: 14px; width: 85%; }
+.nx-burger.open .nx-burger-bars span:nth-child(1) {
+  top: 7px;
+  transform: rotate(45deg);
+}
+.nx-burger.open .nx-burger-bars span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.nx-burger.open .nx-burger-bars span:nth-child(3) {
+  top: 7px;
+  width: 100%;
+  transform: rotate(-45deg);
+}
+
+/* Fullscreen overlay menu */
+.nx-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: radial-gradient(ellipse at center, rgba(5, 12, 20, 0.96) 0%, rgba(2, 4, 8, 0.99) 70%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.nx-menu-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.nx-menu-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  pointer-events: none;
+}
+.nx-menu-link {
+  font-family: var(--app-font-mono), 'JetBrains Mono', monospace;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 6vw, 2.4rem);
+  letter-spacing: 0.18em;
+  color: #ffffff;
+  padding: 10px 24px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  position: relative;
+  opacity: 0;
+  transform: translateY(18px);
+  text-transform: uppercase;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.nx-menu-overlay.open .nx-menu-link {
+  animation: nxLinkIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.nx-menu-link:hover, .nx-menu-link:active {
+  color: #00F0FF;
+  text-shadow: 0 0 18px rgba(0, 240, 255, 0.7);
+}
+.nx-menu-link::before {
+  content: attr(data-num);
+  position: absolute;
+  top: 4px;
+  left: -8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  color: rgba(0, 240, 255, 0.55);
+}
+@keyframes nxLinkIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+.nx-menu-tag {
+  margin-top: 24px;
+  font-family: var(--app-font-mono), 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  color: rgba(0, 240, 255, 0.5);
+}
+
+/* ═══════════ SOFT BRAND-TONED EMOJI ═══════════ */
+.soft-emoji {
+  display: inline-block;
+  filter: saturate(0.55) hue-rotate(140deg) brightness(0.95) contrast(0.95) drop-shadow(0 0 6px rgba(0, 240, 255, 0.35));
+  opacity: 0.92;
+}
+
+/* ═══════════ VIBRATING LIGHT BRAND SYMBOL ═══════════ */
+.nx-vibrate-symbol {
+  width: 100%;
+  max-width: 360px;
+  height: 64px;
+  display: block;
+  overflow: visible;
+}
+.nx-vibrate-symbol .ring {
+  fill: none;
+  stroke: #00F0FF;
+  stroke-width: 1.2;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.nx-vibrate-symbol .ring-1 { animation: nxRing 4.2s ease-in-out infinite; }
+.nx-vibrate-symbol .ring-2 { animation: nxRing 4.2s ease-in-out infinite -0.9s; opacity: 0.6; }
+.nx-vibrate-symbol .ring-3 { animation: nxRing 4.2s ease-in-out infinite -1.8s; opacity: 0.35; }
+@keyframes nxRing {
+  0%   { transform: scale(0.55); opacity: 0; stroke-width: 2; }
+  35%  { opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; stroke-width: 0.4; }
+}
+.nx-vibrate-symbol .wave {
+  fill: none;
+  stroke: #00F0FF;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.6));
+  animation: nxWaveMorph 5.5s ease-in-out infinite;
+}
+@keyframes nxWaveMorph {
+  0%, 100% { d: path("M0,32 Q30,12 60,32 T120,32 T180,32 T240,32 T300,32 T360,32"); }
+  50%      { d: path("M0,32 Q30,52 60,32 T120,32 T180,32 T240,32 T300,32 T360,32"); }
+}
+.nx-vibrate-symbol .core {
+  fill: #00F0FF;
+  filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.95));
+  animation: nxCorePulse 2.4s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+@keyframes nxCorePulse {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50%      { transform: scale(1.35); opacity: 1; }
+}

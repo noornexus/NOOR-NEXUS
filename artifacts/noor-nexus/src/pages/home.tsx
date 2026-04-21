@@ -420,13 +420,30 @@ export default function Home() {
   const [spotlight, setSpotlight] = useState({ x: 0, y: 0, visible: false });
   const [audioPlaying, setAudioPlaying] = useState(false);
   const [audioMuted, setAudioMuted] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const clock = useClock();
   const c = TRANSLATIONS[lang];
 
   const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const el = document.getElementById(id);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.pageYOffset - 56;
+    window.scrollTo({ top, behavior: "smooth" });
   };
+
+  const handleMenuNav = (id: string) => {
+    setMenuOpen(false);
+    setTimeout(() => scrollTo(id), 280);
+  };
+
+  useEffect(() => {
+    if (menuOpen) {
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => { document.body.style.overflow = prev; };
+    }
+  }, [menuOpen]);
 
   // Auto-play manifesto MP3 on page load / first interaction
   useEffect(() => {
@@ -539,8 +556,30 @@ export default function Home() {
         >TR</button>
       </div>
 
+      {/* ══════════ MOBILE MENU OVERLAY ══════════ */}
+      <div
+        className={`nx-menu-overlay${menuOpen ? " open" : ""}`}
+        onClick={() => setMenuOpen(false)}
+        aria-hidden={!menuOpen}
+      >
+        <div className="relative z-10 flex flex-col items-center gap-2" onClick={(e) => e.stopPropagation()}>
+          {c.navLinks.map((label, i) => (
+            <button
+              key={i}
+              data-num={`0${i + 1}`}
+              className="nx-menu-link"
+              style={{ animationDelay: `${0.08 + i * 0.07}s` }}
+              onClick={() => handleMenuNav(NAV_IDS[i])}
+            >
+              {label}
+            </button>
+          ))}
+          <div className="nx-menu-tag">{c.sysId}</div>
+        </div>
+      </div>
+
       {/* ══════════ NAV ══════════ */}
-      <nav className="fixed top-0 left-0 right-0 z-40 border-b border-primary/20 px-4 md:px-8 h-14 flex items-center" style={{ background: "rgba(5,7,10,0.90)", backdropFilter: "blur(16px)" }}>
+      <nav className="fixed top-0 left-0 right-0 z-[70] border-b border-primary/20 px-4 md:px-8 h-14 flex items-center" style={{ background: "rgba(5,7,10,0.90)", backdropFilter: "blur(16px)" }}>
         <div className="max-w-screen-xl mx-auto flex items-center w-full gap-3">
           {/* Logo */}
           <div className="flex items-center gap-2 flex-shrink-0">
@@ -550,6 +589,20 @@ export default function Home() {
             </span>
             <span className="hidden xl:block font-mono text-[10px] text-primary/40 border-l border-primary/20 pl-3 ml-1">{c.sysId}</span>
           </div>
+
+          {/* Hamburger (mobile + tablet) */}
+          <button
+            type="button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((v) => !v)}
+            className={`nx-burger md:hidden ml-1${menuOpen ? " open" : ""}`}
+          >
+            <span className="nx-burger-bars">
+              <span /><span /><span />
+            </span>
+          </button>
+
           <div className="flex-1" />
           {/* Nav links */}
           <div className="hidden md:flex items-center">
@@ -600,10 +653,18 @@ export default function Home() {
             <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
           </div>
           <div className="flex flex-col gap-0">
-            <h1 className="font-heading font-black uppercase tracking-tighter leading-none text-white" style={{ fontSize: "clamp(3.5rem, 10vw, 9rem)", textShadow: "0 0 10px rgba(0,68,255,0.5), 0 0 40px rgba(0,68,255,0.2)" }}>{c.headline1}</h1>
-            <h1 className="font-heading font-black uppercase tracking-tighter leading-none" style={{ fontSize: "clamp(3.5rem, 10vw, 9rem)", color: "#00F0FF", textShadow: "0 0 10px rgba(0,240,255,0.7), 0 0 50px rgba(0,240,255,0.35)" }}>{c.headline2}</h1>
+            <h1 className="font-heading font-black uppercase tracking-tighter leading-none text-white" style={{ fontSize: "clamp(3.5rem, 10vw, 9rem)", textShadow: "0 0 14px rgba(0,240,255,0.35), 0 0 48px rgba(0,240,255,0.15)" }}>{c.headline1}</h1>
+            <h1 className="font-heading font-black uppercase tracking-tighter leading-none" style={{ fontSize: "clamp(3.5rem, 10vw, 9rem)", color: "#00F0FF", textShadow: "0 0 12px rgba(0,240,255,0.7), 0 0 50px rgba(0,240,255,0.35)" }}>{c.headline2}</h1>
           </div>
           <p className="text-lg md:text-xl text-white/85 font-light tracking-wide max-w-md">{c.sub}</p>
+          {/* Brand vibrating-light symbol — "we vibrate the light" */}
+          <svg className="nx-vibrate-symbol" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true">
+            <circle className="ring ring-1" cx="32" cy="32" r="10" />
+            <circle className="ring ring-2" cx="32" cy="32" r="10" />
+            <circle className="ring ring-3" cx="32" cy="32" r="10" />
+            <circle className="core" cx="32" cy="32" r="3.5" />
+            <path className="wave" d="M0,32 Q30,12 60,32 T120,32 T180,32 T240,32 T300,32 T360,32" />
+          </svg>
           <p className="text-sm font-mono max-w-sm" style={{ color: "rgba(0,240,255,0.65)" }}>{c.tagline}</p>
           <div className="flex flex-col sm:flex-row items-start gap-4 mt-1">
             <button onClick={() => scrollTo("tech")} className="font-mono font-bold text-sm tracking-[0.2em] uppercase px-8 py-4 text-black transition-all" style={{ background: "#00F0FF" }} onMouseEnter={e => e.currentTarget.style.boxShadow="0 0 30px rgba(0,240,255,0.5)"} onMouseLeave={e => e.currentTarget.style.boxShadow="none"}>
@@ -864,7 +925,9 @@ export default function Home() {
                     </span>
                   </div>
 
-                  <div className="text-4xl mb-4 transition-transform duration-300 group-hover:scale-110 origin-left">{item.icon}</div>
+                  <div className="text-4xl mb-4 transition-transform duration-300 group-hover:scale-110 origin-left">
+                    <span className="soft-emoji">{item.icon}</span>
+                  </div>
                   <h3 className="font-heading text-lg font-black text-white mb-2 tracking-wider group-hover:text-cyan-100 transition-colors">{item.title}</h3>
                   <div className="font-mono text-[9px] uppercase tracking-[0.2em] mb-4 pb-3 border-b border-primary/10" style={{ color: "#00F0FF" }}>{item.spec}</div>
                   <p className="text-gray-500 text-xs leading-relaxed group-hover:text-gray-300 transition-colors duration-300">{item.desc}</p>
